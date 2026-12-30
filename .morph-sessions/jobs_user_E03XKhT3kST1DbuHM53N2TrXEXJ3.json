@@ -1,0 +1,82 @@
+[
+  {
+    "id": "run_1796512115019_xvkh",
+    "objective": "Liste os contacto delas ou email",
+    "status": "completed",
+    "summary": " Conta Google Workspace Necessária\n\nPara consultar ou executar ações na tua conta (Gmail, Agenda, Google Drive e Tarefas), liga a tua conta Google usando o botão abaixo.\n\n- Todas as ações de envio, criação ou eliminação pedem confirmação num pop-up antes de se",
+    "alertRead": false,
+    "startedAt": 1796512115938,
+    "sessionId": "user_E03XKhT3kST1DbuHM53N2TrXEXJ3",
+    "finishedAt": 1796512116938
+  },
+  {
+    "id": "run_1796512018997_qlcq",
+    "objective": "Liste as empresas q nao tem um site",
+    "status": "completed",
+    "summary": " Relatório do que foi observado na navegação\n\nObjetivo: Liste as empresas q nao tem um site\n\nPesquisa executada: Liste empresas q nao · Região: Moçambique\n\n Empresas Listadas\n\n- Dados Extraídos da Página:\n  - Consulte as demonstrações financeiras, fatos releva",
+    "alertRead": false,
+    "startedAt": 1796512046869,
+    "sessionId": "user_E03XKhT3kST1DbuHM53N2TrXEXJ3",
+    "finishedAt": 1796512047869
+  },
+  {
+    "id": "run_1796511834922_otrs",
+    "objective": "Procure 50 clientes que ou empresas que não tem um site",
+    "status": "completed",
+    "summary": " Estratégia & Auditoria de Prospeção Comercial\n\nObjetivo: Procure 50 clientes que ou empresas que não tem um site\n\n Metodologia Aplicada (Como estes Clientes Foram Encontrados)\n- Critério de Segmentação (ICP): Em vez de listar empresas genéricas aleatórias, o ",
+    "alertRead": false,
+    "startedAt": 1796511842881,
+    "sessionId": "user_E03XKhT3kST1DbuHM53N2TrXEXJ3",
+    "finishedAt": 1796511843881
+  },
+  {
+    "id": "run_1796511715161_gt3n",
+    "objective": "Eu fasso site para empresas q precizem",
+    "status": "completed",
+    "summary": " Relatório do que foi observado na navegação\n\nObjetivo: Eu fasso site para empresas q precizem\n\nPesquisa executada: Eu fasso empresas q precizem · Região: Moçambique\n\n Economia vai desacelerar em 2027? O que empresários precisam fazer para proteger seus negóci",
+    "alertRead": false,
+    "startedAt": 1796511735447,
+    "sessionId": "user_E03XKhT3kST1DbuHM53N2TrXEXJ3",
+    "finishedAt": 1796511736447
+  },
+  {
+    "id": "run_1796300219795_jnq1",
+    "objective": "Traduz para português os conteúdos principais de https://mapcarta.com/pt/N8650461720.",
+    "status": "completed",
+    "summary": " Relatório do que foi observado na navegação\n\nObjetivo: Traduz para português os conteúdos principais de https://mapcarta.com/pt/N8650461720.\n\nPesquisa executada: Traduz português conteúdos · Região: Moçambique\n\n Página não encontrada\n\n- Estado Técnico: A pági",
+    "alertRead": false,
+    "startedAt": 1796300222792,
+    "sessionId": "user_E03XKhT3kST1DbuHM53N2TrXEXJ3",
+    "finishedAt": 1796300223792
+  },
+  {
+    "id": "run_1796299894798_oo55",
+    "objective": "pesquisar sobre Macurungo",
+    "status": "completed",
+    "summary": " Relatório do que foi observado na navegação\n\nObjetivo: pesquisar sobre Macurungo\n\nPesquisa executada: Macurungo · Região: Moçambique\n\n Macurungo - Mapa - Zona de cidade - Província de Sofala, Moçambique\n\n- Secções Principais Observadas: Macurungo · Locais de ",
+    "alertRead": false,
+    "startedAt": 1796299910496,
+    "finishedAt": 1796299911496,
+    "sessionId": "user_E03XKhT3kST1DbuHM53N2TrXEXJ3"
+  },
+  {
+    "id": "run_1796295297937_0fg5",
+    "objective": "Pesquisar como obter uma chave de API do YouTube v3 e os passos necessários para publicar vídeos através dela.",
+    "status": "completed",
+    "summary": " Relatório do que foi observado na navegação\n\nObjetivo: Pesquisar como obter uma chave de API do YouTube v3 e os passos necessários para publicar vídeos através dela.\n\nPesquisa executada: obter chave API YouTube v3 passos necessários publicar · Região: Moçambi",
+    "alertRead": false,
+    "startedAt": 1796295301972,
+    "finishedAt": 1796295302972,
+    "sessionId": "user_E03XKhT3kST1DbuHM53N2TrXEXJ3"
+  },
+  {
+    "id": "run_1796295262881_vf9f",
+    "objective": "Pesquisar como obter uma chave de API do YouTube v3 e os passos necesarios para publicar vídeos através dela.",
+    "status": "completed",
+    "summary": " Relatório do que foi observado na navegação\n\nObjetivo: Pesquisar como obter uma chave de API do YouTube v3 e os passos necesarios para publicar vídeos através dela.\n\nPesquisa executada: obter chave API YouTube v3 passos necesarios publicar · Região: Moçambiqu",
+    "alertRead": false,
+    "startedAt": 1796295271767,
+    "finishedAt": 1796295272767,
+    "sessionId": "user_E03XKhT3kST1DbuHM53N2TrXEXJ3"
+  }
+]

@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+@keyframes morph-blue-halo {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes morph-brain-breathe {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.55));
+  }
+  50% {
+    transform: scale(1.045);
+    filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.85));
+  }
+}
+
+@keyframes morph-synapse-travel {
+  0% {
+    stroke-dashoffset: 44;
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.35;
+  }
+}
+
+@keyframes morph-neuron-fire {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  70% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+}
+
+.morph-blue-halo {
+  animation: morph-blue-halo 2.6s ease-in-out infinite;
+}
+
+.morph-brain-breathe {
+  animation: morph-brain-breathe 2.4s ease-in-out infinite;
+}
+
+.morph-synapse-path {
+  stroke-dasharray: 8 14;
+  animation: morph-synapse-travel 1.7s linear infinite;
+}
+
+.morph-synapse-path-fast {
+  stroke-dasharray: 7 11;
+  animation: morph-synapse-travel 0.95s linear infinite;
+}
+
+.morph-neuron-node-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: morph-neuron-fire 1.5s ease-in-out infinite;
+}
+
+.morph-neuron-node-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: morph-neuron-fire 1.9s ease-in-out 0.45s infinite;
+}
+
+.morph-neuron-node-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: morph-neuron-fire 1.7s ease-in-out 0.9s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morph-blue-halo,
+  .morph-brain-breathe,
+  .morph-synapse-path,
+  .morph-synapse-path-fast,
+  .morph-neuron-node-1,
+  .morph-neuron-node-2,
+  .morph-neuron-node-3 {
+    animation: none !important;
+  }
+}
+

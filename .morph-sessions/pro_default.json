@@ -1,0 +1,320 @@
+{
+  "sessionId": "default",
+  "googleIdentity": {
+    "email": "",
+    "autoSignInWithGoogle": true,
+    "confirmNewAccountSignup": true,
+    "socialDirectSend": true,
+    "updatedAt": 1795636804915
+  },
+  "bridge": {
+    "secretToken": "mph_5f4c292d0fcb21f579aa77e4743a33214c7a3ce1b4346d97",
+    "connected": false,
+    "outboundWebhookUrl": ""
+  },
+  "plugins": {
+    "telegramBotToken": "",
+    "telegramDefaultChatId": "",
+    "customWebhookUrl": "",
+    "customWebhookLabel": "Automação n8n / Make",
+    "rssFeeds": [],
+    "workspaceConnectors": {
+      "email": "",
+      "drive": true,
+      "docs": true,
+      "calendar": true,
+      "gmail": true
+    }
+  },
+  "browserPrefs": {
+    "theme": "dark",
+    "wallpaper": "graphite-minimal",
+    "tabLayout": "list",
+    "searchEngine": "google",
+    "adBlockEnabled": true,
+    "trackerBlockEnabled": true,
+    "antiFingerprintEnabled": true,
+    "lowMemoryMode": true,
+    "lightweightSpeedMode": true,
+    "httpsFirst": true,
+    "safeBrowsingLevel": "enhanced",
+    "doNotTrack": true,
+    "thirdPartyCookies": "block",
+    "preloadPages": "standard",
+    "secureDnsMode": "cloudflare",
+    "jsSecurityMode": true,
+    "breachAlerts": true,
+    "lockIncognitoOnExit": true,
+    "siteIsolationEnabled": true,
+    "allowPaymentMethodsCheck": true,
+    "homePageEnabled": true,
+    "notificationsEnabled": true,
+    "tabGroupMode": true,
+    "javascriptEnabled": true,
+    "blockPopupsAndRedirects": true,
+    "soundEnabled": true,
+    "desktopSiteMode": false,
+    "autoRevokePermissions": true,
+    "sitePermissions": {
+      "location": "ask",
+      "camera": "ask",
+      "microphone": "ask",
+      "notifications": "ask",
+      "vr": "ask",
+      "ar": "ask",
+      "sensors": "ask",
+      "localNetwork": "ask",
+      "deviceApps": "ask",
+      "protectedContent": "allow",
+      "thirdPartySignIn": "allow",
+      "autoVerify": "allow",
+      "siteData": "allow",
+      "backgroundSync": "allow",
+      "autoDownloads": "ask"
+    },
+    "defaultZoomPercent": 100,
+    "showZoomInMenu": true,
+    "forceEnableZoom": false,
+    "simplifiedPageView": false,
+    "showHyperlinksInReader": true,
+    "caretBrowsing": false,
+    "swipeNavigation": true,
+    "preferredLanguages": [
+      "pt-PT",
+      "pt",
+      "en-US",
+      "en"
+    ],
+    "translateOfferEnabled": true,
+    "translateTargetLang": "pt",
+    "enabledExtensions": [
+      "ext_shield_plus",
+      "ext_page_summary",
+      "ext_translator",
+      "ext_video_summary",
+      "ext_doc_reader",
+      "ext_rss",
+      "ext_android"
+    ],
+    "homeShortcuts": [
+      {
+        "id": "hs_google",
+        "label": "Google",
+        "url": "https://www.google.com"
+      },
+      {
+        "id": "hs_wiki",
+        "label": "Wikipédia",
+        "url": "https://pt.wikipedia.org"
+      },
+      {
+        "id": "hs_youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com"
+      },
+      {
+        "id": "hs_github",
+        "label": "GitHub",
+        "url": "https://github.com"
+      }
+    ],
+    "voiceProfile": "Aoede",
+    "autoSaveCredentials": true,
+    "updatedAt": 1798403799212
+  },
+  "extensions": [
+    {
+      "id": "ext_shield_plus",
+      "name": "Escudo Anti-Anúncios & Rastreadores",
+      "description": "Bloqueia scripts de publicidade, telemetria invasiva e protege contra fingerprinting.",
+      "category": "privacy",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "webRequestBlocking",
+        "privacy"
+      ],
+      "version": "2.1.0"
+    },
+    {
+      "id": "ext_page_summary",
+      "name": "Resumo de Páginas & Artigos IA",
+      "description": "Extrai pontos-chave, tabelas comparativas e explicações de qualquer página aberta.",
+      "category": "ai",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ],
+      "version": "1.8.0"
+    },
+    {
+      "id": "ext_translator",
+      "name": "Tradutor Contextual Instantâneo",
+      "description": "Traduz páginas, artigos técnicos e termos mantendo estrutura e clareza em Português.",
+      "category": "ai",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "activeTab"
+      ],
+      "version": "1.4.2"
+    },
+    {
+      "id": "ext_video_summary",
+      "name": "Resumo de Vídeos & Multimédia",
+      "description": "Analisa capítulos, descrições e transcrições públicas de vídeos no YouTube e web.",
+      "category": "ai",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "activeTab",
+        "mediaMetadata"
+      ],
+      "version": "1.3.0"
+    },
+    {
+      "id": "ext_doc_reader",
+      "name": "Leitor de PDFs & Documentos",
+      "description": "Lê e resume documentos PDF, texto e links web diretamente sem autenticação.",
+      "category": "productivity",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "tabs",
+        "downloads"
+      ],
+      "version": "1.2.5"
+    },
+    {
+      "id": "ext_telegram",
+      "name": "Telegram Bot Messenger",
+      "description": "Envia resumos, alertas e mensagens programadas através do teu Bot Telegram.",
+      "category": "integration",
+      "installed": true,
+      "enabled": false,
+      "permissions": [
+        "notifications",
+        "externalWebhook"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "id": "ext_rss",
+      "name": "Monitor RSS & Feeds",
+      "description": "Acompanha blogs, notícias e atualizações em tempo real com resumo automático.",
+      "category": "productivity",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "alarms",
+        "network"
+      ],
+      "version": "1.0.4"
+    },
+    {
+      "id": "ext_webhook",
+      "name": "Automação Webhook (n8n / Make)",
+      "description": "Dispara fluxos externos no n8n, Make ou Home Assistant com payload estruturado.",
+      "category": "integration",
+      "installed": false,
+      "enabled": false,
+      "permissions": [
+        "externalWebhook"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "ext_android",
+      "name": "Ponte Android 24h",
+      "description": "Recebe notificações do telemóvel e envia comandos remotos em tempo real.",
+      "category": "integration",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "notifications",
+        "deviceBridge"
+      ],
+      "version": "2.0.0"
+    }
+  ],
+  "shortcuts": [
+    {
+      "id": "sc_resumir_aba",
+      "slash": "/resumir-aba",
+      "title": "Resumir Página Ativa",
+      "description": "Sintetiza os pontos principais e dados importantes da aba aberta.",
+      "promptTemplate": "Analisa a página atualmente aberta, lê o conteúdo visível e faz um resumo executivo estruturado em português com os pontos principais e factos verificados.",
+      "createdAt": 1795636804915,
+      "updatedAt": 1795636804915
+    },
+    {
+      "id": "sc_traduzir_pt",
+      "slash": "/traduzir-pt",
+      "title": "Traduzir para Português",
+      "description": "Traduz o conteúdo principal da aba aberta para Português claro.",
+      "promptTemplate": "Traduz integralmente e de forma natural para Português os títulos e o conteúdo principal da página atualmente aberta, preservando termos técnicos importantes.",
+      "createdAt": 1795636804915,
+      "updatedAt": 1795636804915
+    },
+    {
+      "id": "sc_comparar_abas",
+      "slash": "/comparar-abas",
+      "title": "Comparar Abas Abertas",
+      "description": "Cruza dados de todos os separadores abertos numa tabela comparativa.",
+      "promptTemplate": "Lê todos os separadores atualmente abertos no navegador, cruza as informações, preços, especificações ou pontos-chave de cada aba e apresenta uma tabela Markdown comparativa com recomendação.",
+      "createdAt": 1795636804915,
+      "updatedAt": 1795636804915
+    },
+    {
+      "id": "sc_auditar_privacidade",
+      "slash": "/auditar-privacidade",
+      "title": "Auditar Privacidade da Página",
+      "description": "Verifica anúncios/rastreadores bloqueados, cookies ativos e regras do domínio.",
+      "promptTemplate": "Faz uma auditoria completa de privacidade, rastreadores, cookies ativos e reputação de segurança da página aberta e resume as medidas de proteção recomendadas.",
+      "createdAt": 1795636804915,
+      "updatedAt": 1795636804915
+    }
+  ],
+  "siteRules": [],
+  "bookmarks": [],
+  "history": [
+    {
+      "id": "hist_1798497291473_5c1c96",
+      "url": "https://platform.openai.com/login?next=%2Fapi-keys",
+      "title": "OpenAI Platform",
+      "visitedAt": 1798497291473
+    },
+    {
+      "id": "hist_1798497287789_193810",
+      "url": "https://platform.openai.com/",
+      "title": "Um momento…",
+      "visitedAt": 1798497287789
+    },
+    {
+      "id": "hist_1798497266543_04b454",
+      "url": "https://typebot.com/",
+      "title": "Typebot",
+      "visitedAt": 1798497266543
+    },
+    {
+      "id": "hist_1798230976233_632deb",
+      "url": "https://accounts.google.com/v3/signin/identifier?flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-2147311601:1798230974662858",
+      "title": "Iniciar sessão – Contas Google",
+      "visitedAt": 1798230976233
+    },
+    {
+      "id": "hist_1798230973267_4a61f2",
+      "url": "https://accounts.google.com/v3/signin/identifier?flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-888664885:1798230971727193",
+      "title": "Iniciar sessão – Contas Google",
+      "visitedAt": 1798230973267
+    }
+  ],
+  "desktopTabs": [],
+  "desktopCommands": [],
+  "notifications": [],
+  "commands": [],
+  "memoryNotes": [],
+  "routines": []
+}

@@ -1,0 +1,108 @@
+[
+  {
+    "id": "run_1798497282187_gm3r",
+    "objective": "Abre platform.openai.com, entra com a minha conta e vai até API keys.",
+    "status": "running",
+    "summary": "Em execução em segundo plano no servidor...",
+    "alertRead": true,
+    "startedAt": 1798497282188,
+    "sessionId": "default"
+  },
+  {
+    "id": "run_1798497263335_rjez",
+    "objective": "Abre o Typebot (https://typebot.io) e avança até à página de login por mim.",
+    "status": "running",
+    "summary": "Em execução em segundo plano no servidor...",
+    "alertRead": true,
+    "startedAt": 1798497263336,
+    "sessionId": "default"
+  },
+  {
+    "id": "run_1798231063025_75bc",
+    "objective": "Fassa login com o Google, não por email",
+    "status": "running",
+    "summary": "Em execução em segundo plano no servidor...",
+    "alertRead": true,
+    "startedAt": 1798231063025,
+    "sessionId": "default"
+  },
+  {
+    "id": "run_1798231037754_9dqb",
+    "objective": "oy",
+    "status": "completed",
+    "summary": "Ora viva! Tudo bem? \n\nDiz-me, em que é que te posso ajudar hoje?",
+    "alertRead": false,
+    "startedAt": 1798231038693,
+    "sessionId": "default",
+    "finishedAt": 1798231039693
+  },
+  {
+    "id": "run_1798231003974_cxer",
+    "objective": "Fassa isso vc",
+    "status": "running",
+    "summary": "Em execução em segundo plano no servidor...",
+    "alertRead": true,
+    "startedAt": 1798231003974,
+    "sessionId": "default"
+  },
+  {
+    "id": "run_1798230966708_oeln",
+    "objective": "Fassa isso vc",
+    "status": "completed",
+    "summary": "Abri a página oficial de início de sessão da Conta Google na aba ativa. Podes agora prosseguir com o login usando as tuas credenciais Google diretamente no ecrã.",
+    "alertRead": false,
+    "startedAt": 1798230975234,
+    "sessionId": "default",
+    "finishedAt": 1798230976234
+  },
+  {
+    "id": "run_1798230941390_1vun",
+    "objective": "Fassa login com o Google, não por email",
+    "status": "completed",
+    "summary": "Como ainda não especificaste em qual plataforma ou site queres fazer o login, vou abrir a página de suporte e gestão de contas do Google para demonstrar o processo, ou se preferires podes dizer-me o nome da aplicação (como Canva, ChatGPT ou Notion) onde preten",
+    "alertRead": false,
+    "startedAt": 1798230949034,
+    "sessionId": "default",
+    "finishedAt": 1798230950034
+  },
+  {
+    "id": "run_1798230916066_inhv",
+    "objective": "oy",
+    "status": "completed",
+    "summary": "Ora viva! Como corre o dia por aí? Em que é que te posso ser útil hoje?",
+    "alertRead": false,
+    "startedAt": 1798230915542,
+    "sessionId": "default",
+    "finishedAt": 1798230916542
+  },
+  {
+    "id": "run_1798230897800_85n2",
+    "objective": "Fassa isso vc",
+    "status": "completed",
+    "summary": "Como ainda não me indicaste qual é o site onde pretendes fazer o login, não consigo abrir uma página nem executar uma ferramenta de navegação neste momento. \n\nPor favor, diz-me qual é o site ou serviço (por exemplo, \"ChatGPT\", \"Canva\", \"Notion\", etc.) e eu abr",
+    "alertRead": false,
+    "startedAt": 1798230905504,
+    "sessionId": "default",
+    "finishedAt": 1798230906504
+  },
+  {
+    "id": "run_1798230888155_3ibn",
+    "objective": "Fassa login com o Google, não por email",
+    "status": "completed",
+    "summary": "Para podermos avançar com o login usando o Google, preciso que me indiques qual é o site ou serviço onde pretendes entrar (por exemplo, Notion, ChatGPT, Canva, GitHub, etc.). \n\nAssim que me deres o nome ou o endereço web, abro a página imediatamente e trato de",
+    "alertRead": false,
+    "startedAt": 1798230895886,
+    "sessionId": "default",
+    "finishedAt": 1798230896886
+  },
+  {
+    "id": "run_1798230883316_6dfh",
+    "objective": "oy",
+    "status": "completed",
+    "summary": "Olá! Tudo bem? \n\nDiz-me, em que é que te posso ajudar hoje?",
+    "alertRead": false,
+    "startedAt": 1798230886163,
+    "sessionId": "default",
+    "finishedAt": 1798230887163
+  }
+]

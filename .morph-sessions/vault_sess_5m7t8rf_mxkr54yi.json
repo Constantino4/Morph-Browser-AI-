@@ -1,0 +1,71 @@
+{
+  "sessionId": "sess_5m7t8rf_mxkr54yi",
+  "seeded": true,
+  "notes": [
+    {
+      "id": "vnote_1797100344130_692d6f",
+      "title": "Pesquisa Jogos 3D",
+      "folder": "Notas",
+      "content": "Referência [[Guia Rápido do Cofre]] #estudio #3d",
+      "tags": [
+        "estudio",
+        "3d"
+      ],
+      "links": [
+        "Guia Rápido do Cofre"
+      ],
+      "pinned": false,
+      "source": "manual",
+      "createdAtMs": 1797100344130,
+      "updatedAtMs": 1797100344622
+    },
+    {
+      "id": "vnote_welcome_1797100340349",
+      "title": "Bem-vindo ao teu Cofre Obsidian",
+      "folder": "Notas",
+      "content": "# Bem-vindo ao teu Cofre Obsidian\n\nEste espaço guarda as tuas **notas persistentes em Markdown**, ligações `[[wikilinks]]`, etiquetas `#tags` e tarefas acionáveis ligadas ao agente.\n\n## Como tirar o máximo proveito\n- Escreve `[[` no editor para ligar notas entre si (ex.: [[Plano de Longo Prazo]]).\n- Usa etiquetas como `#mercado`, `#projeto` ou `#ideias` para filtrar rapidamente.\n- Guarda respostas do Chat com 1 clique ou pede ao agente para ler e criar notas por ti.\n- Liga tarefas agendadas no **Sininho** para gravar relatórios automáticos aqui mesmo quando estiveres offline.\n\n- [ ] Explorar a vista de Grafo & Backlinks à direita #obsidian\n- [ ] Agendar uma monitorização de longo prazo no servidor #automacao",
+      "tags": [
+        "obsidian",
+        "automacao"
+      ],
+      "links": [
+        "wikilinks",
+        "Plano de Longo Prazo"
+      ],
+      "pinned": true,
+      "source": "manual",
+      "createdAtMs": 1797100340349,
+      "updatedAtMs": 1797100340349
+    },
+    {
+      "id": "vnote_longterm_1797100340350",
+      "title": "Plano de Longo Prazo",
+      "folder": "Projetos",
+      "content": "# Plano de Longo Prazo\n\nLigado a [[Bem-vindo ao teu Cofre Obsidian]].\n\nTodas as tarefas que agendes para daqui a **3 dias, 10 dias ou em ciclos recorrentes** correm no servidor mesmo com o navegador fechado e geram notas em `#relatorio`.\n\n- [ ] Definir alertas semanais de preços ou mercado #mercado",
+      "tags": [
+        "mercado"
+      ],
+      "links": [
+        "Bem-vindo ao teu Cofre Obsidian"
+      ],
+      "pinned": false,
+      "source": "manual",
+      "createdAtMs": 1797100340350,
+      "updatedAtMs": 1797100340350
+    }
+  ],
+  "tasks": [
+    {
+      "id": "vtask_welcome_1797100340349",
+      "title": "Explorar o Grafo e Backlinks no painel Obsidian",
+      "completed": false,
+      "priority": "medium",
+      "noteId": "vnote_welcome_1797100340349",
+      "tags": [
+        "obsidian"
+      ],
+      "createdAtMs": 1797100340349,
+      "updatedAtMs": 1797100340349
+    }
+  ]
+}

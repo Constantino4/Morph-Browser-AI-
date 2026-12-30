@@ -1,0 +1,740 @@
+[
+  {
+    "name": "_shopify_essential",
+    "value": ":AaE5mmpeAAEA6wahp69MtXHuazjkJ19kq7XKgmBtw-2Q99VH3TpfKTMhtUGwo_0cBVA97r_mBMu8gxt78uGZoXwOwsk:",
+    "domain": "www.laptec.co.mz",
+    "path": "/",
+    "expires": 1823503783578,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "grok_device_id",
+    "value": "297407c5-1536-4085-95c1-948d52721572",
+    "domain": "grok.com",
+    "path": "/",
+    "expires": 1827935849123,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "datadome",
+    "value": "pqIK5FWCv53uOT9tJY_Cmj4dVDdhOKDJIqAtqLrO65FT_g1opzLvzjwI_Qmmbv4butXg4eFykv0nCJXJZ0Xyp3HRe0l0yfw~tIqI5rRqFL2ibUqLVaB6uvdv~C3XlVBl",
+    "domain": "tripadvisor.pt",
+    "path": "/",
+    "expires": 1825791148992,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "TAUnique",
+    "value": "%1%enc%3AHxufgpG4thhE9lCbQIIsuJJW41TySrzTo%2BQiYaYi3NqzOxTndQVeejo1j227ZuOENox8JbUSTxk%3D",
+    "domain": "www.tripadvisor.pt",
+    "path": "/",
+    "expires": 1857759148701,
+    "httpOnly": true,
+    "secure": false
+  },
+  {
+    "name": "datadome",
+    "value": "7p2yvyJA_ONKPp0eCtjZWn3xbYXKzpQ2Qm8JX9xIncC9M5orGux2vWYHzCZVOJYEWHtUDydmYldx8Us8JezswR4oK2eIpsKWgdo2JRVKkfcUoI9MtxAWjuTBeDvipBo3",
+    "domain": "tripadvisor.com.br",
+    "path": "/",
+    "expires": 1825791148880,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "TAUnique",
+    "value": "%1%enc%3ATQURbKRrY%2BsMhdBzZh1KgUYOzEj1ZRKPKnoo5hjwvCfo1e3%2FQ7ESEemHYOmOc%2BNhNox8JbUSTxk%3D",
+    "domain": "www.tripadvisor.com.br",
+    "path": "/",
+    "expires": 1857759148880,
+    "httpOnly": true,
+    "secure": false
+  },
+  {
+    "name": "_gh_sess",
+    "value": "KH%2BbjF254zIu3ZVIyjNAwYLrAwTVHUxSwB1pydXUedP%2FamNEdE1%2F8PxWysCyzhG%2B7uvjJepcRzAlJsq5RoAImtOtlpUzQ%2FVsOOanKpGMXQkTjyHJBY%2BLNoBfW611Jp2d7SVK8CH%2B1K7oCgg1%2Fq68p3WTJCifdBEnf37O%2FbTZomMgW6%2FYbz1mBE5gd3SgBXgxrSqpgjSWgHz59wW1fQrp832Zg3ix1coSpnQstGk%2F%2F6U2GE7wAOkgj6rcp8Ue0AR3UL%2Bn4e18Ziw3vTe%2BIMNlcw%3D%3D--KXOUdFa1ILuAvs9S--MxpJTulLRSPVfUYwXEd4Rw%3D%3D",
+    "domain": "github.com",
+    "path": "/",
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "_octo",
+    "value": "GH1.1.813457157.1794687222",
+    "domain": "github.com",
+    "path": "/",
+    "expires": 1826223222000,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "logged_in",
+    "value": "no",
+    "domain": "github.com",
+    "path": "/",
+    "expires": 1826223222000,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "datadome",
+    "value": "yh~2OPUN50XW6EvS9LMQtpUxfblPy66pFenGQW_BMh3llz~eOWzeH9F89m9yFqjI7RClM3Kww4knMQL85qW8HtLhyfmzrsQOYmf5wFNUCr0fjvh97TN8CqKRCFgZ~ju8",
+    "domain": "github.com",
+    "path": "/",
+    "expires": 1826310270827,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "WMF-Last-Access",
+    "value": "14-Nov-2026",
+    "domain": "pt.wikipedia.org",
+    "path": "/",
+    "expires": 1797422400000,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "WMF-Last-Access-Global",
+    "value": "14-Nov-2026",
+    "domain": "wikipedia.org",
+    "path": "/",
+    "expires": 1797422400000,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "GeoIP",
+    "value": "BE:BRU:Brussels:50.85:4.35:v4",
+    "domain": "wikipedia.org",
+    "path": "/",
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "WMF-Uniq",
+    "value": "octbWsXrSZ-g9jKNZ5HhZwQYAAEBAFvd69Z922f22h86JqR0C_R5EpCuZ8yLVdXK",
+    "domain": "wikipedia.org",
+    "path": "/",
+    "expires": 1826150400000,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "device-detect",
+    "value": "desktop",
+    "domain": "www.noticiasaominuto.com",
+    "path": "/",
+    "expires": 1797361208612,
+    "httpOnly": true,
+    "secure": false
+  },
+  {
+    "name": "SOCS",
+    "value": "CAAaBgiA7OPXBg",
+    "domain": "google.com",
+    "path": "/",
+    "expires": 1828897209000,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "__Secure-ENID",
+    "value": "CoECCAISswEBY3DFeoC6oVMRpyzL6edCDg5pk41ECS75mjzIoNOfYnxtRnB6c2WkTIMwiCGb87Jib4T7WKD_Jq4oTBKx2VbjXHhpL7J8MAKIXVG0cPbxBpyjYHKeExxXejuF49HDiVkjKFwPz8TLWYqT40Tviqa4htrB6f3UQitAxto_wuCtVn8oe9Xe4ln9LhYsWxe-M21cL2hTcncDrYxakRhF7h3tPDsafj4uWw-sPZU8nGldorHLnygCMkUB-wj8aqmobyiQa8Wg4QDi51nUxSikE9QrdFjJnNq1pncXdO2lPS74KdFe4ccyupLMZ2Pvbbf-hLsuwFnLfZxOJYi2EAk",
+    "domain": "google.com",
+    "path": "/",
+    "expires": 1828955907000,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "next-i18next",
+    "value": "pt",
+    "domain": "www.zaask.pt",
+    "path": "/",
+    "expires": 1826308059000,
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "cf_redirect_migration",
+    "value": "redirected",
+    "domain": "www.notion.so",
+    "path": "/",
+    "expires": 1826305215849,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "_cfuvid",
+    "value": "Nej7yDBYmY_q6B0x3mBb.Sal2V3GDlURkD8Ud1t2UkQ-1794769215.8341668-1.0.1.1-vScCExZH.wCirvjb9THXsPEBg6VpIktVvJzt.pvaEvs",
+    "domain": "notion.so",
+    "path": "/",
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "laboratory-anonymous-id",
+    "value": "anon245b1eea37aa778bbe3fd8997a37",
+    "domain": "hubspot.com",
+    "path": "/",
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "_mcid",
+    "value": "1.6c6e0268c9b4caba3191632d08512ff3.e09aab09b677a79347c3d591ca40eb9f118a3188d109855a435a4dc7885fbd77",
+    "domain": "mailchimp.com",
+    "path": "/",
+    "expires": 1826305959556,
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "_abck",
+    "value": "659C62D556B77705EA46DE22A12ADBC2~-1~YAAQBezAFxptgdOhAQAAa0yh4BAfmBHR+fE783kUTb9/kKFeFwjRkmRSVUfjrNOSV98+4GfxibvpapCEMVBChO8ZyUv38FRbj8TOuaKKBCYvsVqnmX5qyjfhOD3kwZ43BYS/ulLzLMpxqt0YlVowloVYRyp+NiTmK34MCVABfLnJhuPMxcbOp3WaCNvoyPi4DASCLu3SiNNeNqk5oaqvUoA7bvMi8uLOCBcnDrwDDZqVwcPpi0v09djejeefhPCraw4vJtdzkwt5E1q+LdCyDutkxiWeHRMyuz7r3wQyhCpNhAaiISwd+gYcsvmcekY9YR22uYxZLXyy7ie4LwuEwKENzs+SjxL8On+wGe8Sds9fc4F/eWuZ4Z24xm66zcdDx9I4WtpfpsEOh+MH3dIAXHq+3KIEd02qPLmk1tVs2267eUMzb0oAzYreO1N+M5o=~-1~-1~-1~-1~-1",
+    "domain": "mailchimp.com",
+    "path": "/",
+    "expires": 1826306029682,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "cosmetics",
+    "value": "%7B%22rightSearchLayout%22%3Afalse%2C%22leftContentLayout%22%3Afalse%2C%22advancedRendering%22%3Atrue%2C%22externalLinksNewTab%22%3Atrue%2C%22notUsingBlockers%22%3Afalse%2C%22hideModrinthAppPromos%22%3Afalse%2C%22preferredDarkTheme%22%3A%22dark%22%2C%22searchDisplayMode%22%3A%7B%22mod%22%3A%22list%22%2C%22plugin%22%3A%22list%22%2C%22resourcepack%22%3A%22gallery%22%2C%22modpack%22%3A%22list%22%2C%22shader%22%3A%22gallery%22%2C%22datapack%22%3A%22list%22%2C%22server%22%3A%22list%22%2C%22user%22%3A%22list%22%2C%22collection%22%3A%22list%22%7D%2C%22hideStagingBanner%22%3Afalse%7D",
+    "domain": "modrinth.com",
+    "path": "/",
+    "expires": 2110136290034,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "color-mode",
+    "value": "%7B%22preference%22%3A%22system%22%2C%22value%22%3A%22dark%22%2C%22syncAcrossDevices%22%3Atrue%7D",
+    "domain": "modrinth.com",
+    "path": "/",
+    "expires": 2110136290034,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "featureFlags",
+    "value": "%7B%7D",
+    "domain": "modrinth.com",
+    "path": "/",
+    "expires": 2110136290035,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "auth-stored-accounts-v2",
+    "value": "[]",
+    "domain": "modrinth.com",
+    "path": "/",
+    "expires": 2110136290035,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "moderation-modpack-scan-batch",
+    "value": "10",
+    "domain": "modrinth.com",
+    "path": "/",
+    "expires": 1826312290035,
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "WMONID",
+    "value": "gauhErw8DvJ",
+    "domain": "www.samsung.com",
+    "path": "/",
+    "expires": 1826344743000,
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "country_region",
+    "value": "CA-ON",
+    "domain": "samsung.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "s_fpid",
+    "value": "6d64b3e4-e54b-44df-92a2-7ad87073758c",
+    "domain": "samsung.com",
+    "path": "/",
+    "expires": 1857848344000,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "country_codes",
+    "value": "be",
+    "domain": "samsung.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "device_type",
+    "value": "pc",
+    "domain": "samsung.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "BUI",
+    "value": "87f18b99-b795-4463-b307-143da825a8bd",
+    "domain": "www.bol.com",
+    "path": "/",
+    "expires": 1889384350312,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "sbsd",
+    "value": "sJYoebi3Fy/ZhlcTzsRthrL7oMKHyxs/IbQLd6paDWf4qfYapqNtBYyZaHIimHbIVak1KceJlDpFhVkoId4Xcqc6XwcGFjxNTKVNFf5OrX9PzkjSCFm6J0gY6Z9bWimBQXSR8WOMtsUx6TLdv69R3cc5OAnu8WAPhhs+MRVYMgGB5y2c1ghEoWfaQ6auosKaZWxyecZwejwYvyRrq4GNuVi0NL1PhJGpq7p5s7fo+crWZWCJ1wzvlazjgD5sjfmEeaHTs+0ZQhq5GhQCuowVATjtLuoP7axs/J5ktw2BRUZa+KxGCzYlPo39sB4Tcbqdq5JwrxvGYaZ2WjWTQ/rL+a8dxNqQP9k8kGBxiFyskFwXjcNWNm3brOTRapheZOZtbshgmUIBTcTIWdFmrnvDBjmBEzHSz4+LEVXtiryz1/jed658aXME7FL68nw25daNSuMCDT/BtVzc3q5Mdr65bIZr2S9wr42fpTxDdya/zEPmOCsxrfki45hR/LXboe7qxAPZGwDp4qecXxMq7b/fdv4vhlrAUsAVJ5w7rhmFKHMo=",
+    "domain": "bol.com",
+    "path": "/",
+    "expires": 1797454750312,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "CSPSESSIONID",
+    "value": "002004000000mbfJzV2QcvhYbPZgPyDsD4zulym8e9f5hc5KLj",
+    "domain": "www.vandenborre.be",
+    "path": "/",
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "SESSION",
+    "value": "gxhuvvC0hYOC7RxDfm/wpw==",
+    "domain": "www.vandenborre.be",
+    "path": "/",
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "SessionGroup",
+    "value": "211109",
+    "domain": "www.vandenborre.be",
+    "path": "/",
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "Language",
+    "value": "1",
+    "domain": "www.vandenborre.be",
+    "path": "/",
+    "expires": 1826246800000,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "ClId",
+    "value": "2461664914.34.96.41.16",
+    "domain": "www.vandenborre.be",
+    "path": "/",
+    "expires": 1826246800000,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "bw_BrowserId",
+    "value": "570e8b16-97ff-40fc-8de8-0ef30538343c",
+    "domain": "betway.com",
+    "path": "/",
+    "expires": 1826314178782,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "bw_SessionId",
+    "value": "7e843e00-e24f-472b-a2d0-58bea6a9b013",
+    "domain": "betway.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "mlparceiro",
+    "value": "3653",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "expires": 1797370224000,
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_modal_added_to_bag",
+    "value": "true",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "filter_categories_modal_added_to_bag",
+    "value": "%5B%22AM%22%5D%5B%22AF%22%5D%5B%22AU%22%5D%5B%22BS%22%5D%5B%22CM%22%5D%5B%22PI%22%5D%5B%22DE%22%5D%5B%22FM%22%5D%5B%22FJ%22%5D%5B%22LI%22%5D%5B%22MD%22%5D%5B%22ME%22%5D%5B%22MS%22%5D%5B%22PA%22%5D%5B%22PE%22%5D%5B%22RG%22%5D%5B%22RE%22%5D%5B%22SE%22%5D%5B%22SA%22%5D",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_add_basket_success_drawer_showcase",
+    "value": "true",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_header_trends",
+    "value": "true",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_trending_showcase",
+    "value": "true",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_header_basket_counter",
+    "value": "true",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "mixer_shipping",
+    "value": "AUTO",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "mixer_hub_shipping",
+    "value": "true",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_wishlist",
+    "value": "false",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_pdp_seller_score",
+    "value": "true",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_vwo",
+    "value": "true",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_agatha",
+    "value": "true",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_ads",
+    "value": "true",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_new_service_page",
+    "value": "true",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_quick_click",
+    "value": "false",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "enable_fallback_banner",
+    "value": "0",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_show_luiza_installment_plan",
+    "value": "true",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "FCCDCF",
+    "value": "1",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "ml2_redirect_8020",
+    "value": "0",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "FCNEC",
+    "value": "1",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "show_seller_score_above",
+    "value": "5",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggleAutoShipping",
+    "value": "AUTO",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "toggle_basket_button",
+    "value": "true",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "filter_categories_basket_button",
+    "value": "%5B%22BS%22%2C%22ED%22%2C%22EP%22%2C%22MD%22%2C%22MO%22%2C%22SE%22%5D",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "bm_s",
+    "value": "YAAQnMQRAu9F+8GhAQAABV4e4QZ/2HrxTiLRsRnjLrISsRufzWqpJl0h1bhDRB6U85mZpJ1FtYro78yvm8CmLf2KcVkEgvGVn4kztlRehVimuxCbnBYp1N/Xa4AJNbTGiG+jdlRfgioWUS7TOmx+fZ33JoSnVu3JCdLtP05yYj1YqCuTSPB37J9hH9PEFlEmkWyKI5r1Ds7YUOEM6l07nZMhKhU9VAN/toVCdBjHJrSJGHkOnTQoMhUgYRfphkJXTcaHXR/0Wk0DgAtCAi03Y9KnU5EXpU0TsOYxlV+PuqR7ktQE+IzbqjMeWxox/cvNbcBey/e69IZA5ISoljOquFBb9Cadg1+CbNv7hHoMGytjgGmwTadXaK0QIecueiXI41bjnZNcBmASTC2D4cH0GGQp/PIhb3qeJcyjLgKNCchTif9MQjhBn0JlBNsNbRuowPuHmCxzx9tuEVgw5SAXEhYx7Lcs5mMjaMK5nWPHCC3OId3tiedOHarouD5VjJxR9Fu0ee4MrQBHu2efoyfgy69PaVO6EC4dZQe7L3czN/th4x1anRWZwRV/0LE2So0Vn81J6d2xv8NBsa5KKUV0YxlkszvEyfex9XJyL+snUCxBASg5OGwelBVDSzmj6uG6y/aQ3t4=",
+    "domain": "magazineluiza.com.br",
+    "path": "/",
+    "expires": 1797456626180,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "europe",
+    "value": "1",
+    "domain": "www.tudocelular.com",
+    "path": "/",
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "SHL_UID",
+    "value": "5409b3a9-3c1e-4dec-a934-81e9beac6984",
+    "domain": "www.zoom.com.br",
+    "path": "/",
+    "expires": 1826314225832,
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "session-id",
+    "value": "140-7079846-4850431",
+    "domain": "amazon.com",
+    "path": "/",
+    "expires": 1826562479000,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "session-id-time",
+    "value": "2082787201l",
+    "domain": "amazon.com",
+    "path": "/",
+    "expires": 1826562479000,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "i18n-prefs",
+    "value": "EUR",
+    "domain": "amazon.com",
+    "path": "/",
+    "expires": 1826562479000,
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "lc-main",
+    "value": "pt_BR",
+    "domain": "amazon.com",
+    "path": "/",
+    "expires": 1826562479000,
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "sp-cdn",
+    "value": "\"L5Z9:BE\"",
+    "domain": "amazon.com",
+    "path": "/",
+    "expires": 1826562479555,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "cookie_consent",
+    "value": "functional",
+    "domain": "hostinger.com",
+    "path": "/",
+    "expires": 1826562480215,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "cookie_consent_country",
+    "value": "EU",
+    "domain": "hostinger.com",
+    "path": "/",
+    "expires": 1826562480215,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "possible_opt_out_from_auto_consent",
+    "value": "0",
+    "domain": "hostinger.com",
+    "path": "/",
+    "expires": 1826562480215,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "auto_filled_consent",
+    "value": "1",
+    "domain": "hostinger.com",
+    "path": "/",
+    "expires": 1826562480215,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "hostingerDeviceId",
+    "value": "a168a55f-321e-4b86-a277-e6fc305b89ac",
+    "domain": "hostinger.com",
+    "path": "/",
+    "expires": 1826562480215,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "hostingerDeviceIdTs",
+    "value": "1795026480176",
+    "domain": "hostinger.com",
+    "path": "/",
+    "expires": 1826562480215,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "last_page_path",
+    "value": "/",
+    "domain": "hostinger.com",
+    "path": "/",
+    "expires": 1797618480215,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "persistence_hash",
+    "value": "887f07b986f12e71f3c79a83766326768304401b5a994f76ee36250e4ae1b88b",
+    "domain": "hostinger.com",
+    "path": "/",
+    "expires": 1826562480215,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "hwebsites-exp-assignments",
+    "value": "{\"c7e287e6-cbf2-4163-8d46-3711322d6021\":{\"v\":1,\"saved\":false,\"pl\":true},\"d0ca6c4c-58cd-44d1-a97b-6fe665fc6e3e\":{\"v\":0,\"saved\":false,\"pl\":true},\"07525d68-c797-4a2e-a053-b70c3296e11a\":{\"v\":0,\"saved\":false,\"pl\":true},\"da28db72-df46-4e15-b12f-0e5c7a78fd51\":{\"v\":2,\"saved\":false,\"pl\":true},\"fe23c488-6622-44da-a290-93d480770e38\":{\"v\":0,\"saved\":false,\"pl\":true},\"73e0f81d-96f5-4db7-8c9a-4076b189eb1e\":{\"v\":0,\"saved\":false,\"pl\":true},\"85eca9c0-4007-4f9a-9b2d-698edbfe9b89\":{\"v\":1,\"saved\":false,\"pl\":true},\"681dba37-6a8a-4635-a24d-864786ebe45c\":{\"v\":0,\"saved\":false,\"pl\":true},\"02345e0e-3c0f-4286-af95-838849e486b1\":{\"v\":1,\"saved\":false,\"pl\":false}}",
+    "domain": "hostinger.com",
+    "path": "/",
+    "expires": 1826562480215,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "ubid-main",
+    "value": "131-1855735-7558709",
+    "domain": "amazon.com",
+    "path": "/",
+    "expires": 1826562481000,
+    "httpOnly": false,
+    "secure": true
+  },
+  {
+    "name": "session-token",
+    "value": "fOSHQcFan6AnH2BL0kmIkJSOhh082uMDU1RlWgjwM61ZlTIUpYS50+FymzZu2k7XLSP7XAT7y+KIOEvKZYkZqq/u9/Ys91yUJ/MXPXlk+761A4O8Iy44dNoNUtXq+/26Nlzdd/bYBL2Li7vjOZ9an0YSC/R92taWBhrmb14FO4OtjIyblPRyApPtxw/yuAEZulxVRoWZnPT6QhYGCmONInVMa8nAhDTJ",
+    "domain": "amazon.com",
+    "path": "/",
+    "expires": 1826562482000,
+    "httpOnly": false,
+    "secure": true
+  }
+]

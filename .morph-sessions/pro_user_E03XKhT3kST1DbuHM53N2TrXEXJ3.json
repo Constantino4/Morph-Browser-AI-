@@ -1,0 +1,429 @@
+{
+  "sessionId": "user_E03XKhT3kST1DbuHM53N2TrXEXJ3",
+  "googleIdentity": {
+    "email": "",
+    "autoSignInWithGoogle": true,
+    "confirmNewAccountSignup": true,
+    "socialDirectSend": true,
+    "updatedAt": 1795469602744
+  },
+  "bridge": {
+    "secretToken": "mph_b6f458c1d7d71e24412fb7e95abe1a105e40855dd6a7b76b",
+    "connected": false,
+    "outboundWebhookUrl": ""
+  },
+  "plugins": {
+    "telegramBotToken": "",
+    "telegramDefaultChatId": "",
+    "customWebhookUrl": "",
+    "customWebhookLabel": "Automação n8n / Make",
+    "rssFeeds": []
+  },
+  "browserPrefs": {
+    "theme": "dark",
+    "wallpaper": "warm-paper",
+    "tabLayout": "grid",
+    "searchEngine": "google",
+    "adBlockEnabled": true,
+    "trackerBlockEnabled": true,
+    "antiFingerprintEnabled": true,
+    "lowMemoryMode": true,
+    "lightweightSpeedMode": true,
+    "httpsFirst": true,
+    "safeBrowsingLevel": "enhanced",
+    "doNotTrack": true,
+    "thirdPartyCookies": "block",
+    "preloadPages": "standard",
+    "secureDnsMode": "cloudflare",
+    "jsSecurityMode": true,
+    "breachAlerts": true,
+    "lockIncognitoOnExit": true,
+    "siteIsolationEnabled": true,
+    "allowPaymentMethodsCheck": true,
+    "homePageEnabled": true,
+    "notificationsEnabled": true,
+    "tabGroupMode": true,
+    "javascriptEnabled": true,
+    "blockPopupsAndRedirects": true,
+    "soundEnabled": true,
+    "desktopSiteMode": false,
+    "autoRevokePermissions": true,
+    "sitePermissions": {
+      "location": "ask",
+      "camera": "ask",
+      "microphone": "ask",
+      "notifications": "ask",
+      "vr": "ask",
+      "ar": "ask",
+      "sensors": "ask",
+      "localNetwork": "ask",
+      "deviceApps": "ask",
+      "protectedContent": "allow",
+      "thirdPartySignIn": "allow",
+      "autoVerify": "allow",
+      "siteData": "allow",
+      "backgroundSync": "allow",
+      "autoDownloads": "ask"
+    },
+    "defaultZoomPercent": 100,
+    "showZoomInMenu": true,
+    "forceEnableZoom": false,
+    "simplifiedPageView": false,
+    "showHyperlinksInReader": true,
+    "caretBrowsing": false,
+    "swipeNavigation": true,
+    "preferredLanguages": [
+      "pt-PT",
+      "pt",
+      "en-US",
+      "en"
+    ],
+    "translateOfferEnabled": true,
+    "translateTargetLang": "pt",
+    "enabledExtensions": [
+      "ext_custom_5d7b6af7",
+      "ext_shield_plus",
+      "ext_page_summary",
+      "ext_translator",
+      "ext_video_summary",
+      "ext_doc_reader",
+      "ext_rss",
+      "ext_android"
+    ],
+    "homeShortcuts": [
+      {
+        "id": "hs_google",
+        "label": "Google",
+        "url": "https://www.google.com"
+      },
+      {
+        "id": "hs_wiki",
+        "label": "Wikipédia",
+        "url": "https://pt.wikipedia.org"
+      },
+      {
+        "id": "hs_youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com"
+      },
+      {
+        "id": "hs_github",
+        "label": "GitHub",
+        "url": "https://github.com"
+      }
+    ],
+    "voiceProfile": "Aoede",
+    "autoSaveCredentials": true,
+    "updatedAt": 1797096324221
+  },
+  "extensions": [
+    {
+      "id": "ext_custom_5d7b6af7",
+      "name": "Jogo de caro",
+      "description": "Extensão personalizada do utilizador.",
+      "category": "productivity",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "read_page",
+        "storage"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "ext_shield_plus",
+      "name": "Escudo Anti-Anúncios & Rastreadores",
+      "description": "Bloqueia scripts de publicidade, telemetria invasiva e protege contra fingerprinting.",
+      "category": "privacy",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "webRequestBlocking",
+        "privacy"
+      ],
+      "version": "2.1.0"
+    },
+    {
+      "id": "ext_page_summary",
+      "name": "Resumo de Páginas & Artigos IA",
+      "description": "Extrai pontos-chave, tabelas comparativas e explicações de qualquer página aberta.",
+      "category": "ai",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ],
+      "version": "1.8.0"
+    },
+    {
+      "id": "ext_translator",
+      "name": "Tradutor Contextual Instantâneo",
+      "description": "Traduz páginas, artigos técnicos e termos mantendo estrutura e clareza em Português.",
+      "category": "ai",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "activeTab"
+      ],
+      "version": "1.4.2"
+    },
+    {
+      "id": "ext_video_summary",
+      "name": "Resumo de Vídeos & Multimédia",
+      "description": "Analisa capítulos, descrições e transcrições públicas de vídeos no YouTube e web.",
+      "category": "ai",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "activeTab",
+        "mediaMetadata"
+      ],
+      "version": "1.3.0"
+    },
+    {
+      "id": "ext_doc_reader",
+      "name": "Leitor de PDFs & Documentos",
+      "description": "Lê e resume documentos PDF, texto e links web diretamente sem autenticação.",
+      "category": "productivity",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "tabs",
+        "downloads"
+      ],
+      "version": "1.2.5"
+    },
+    {
+      "id": "ext_telegram",
+      "name": "Telegram Bot Messenger",
+      "description": "Envia resumos, alertas e mensagens programadas através do teu Bot Telegram.",
+      "category": "integration",
+      "installed": true,
+      "enabled": false,
+      "permissions": [
+        "notifications",
+        "externalWebhook"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "id": "ext_rss",
+      "name": "Monitor RSS & Feeds",
+      "description": "Acompanha blogs, notícias e atualizações em tempo real com resumo automático.",
+      "category": "productivity",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "alarms",
+        "network"
+      ],
+      "version": "1.0.4"
+    },
+    {
+      "id": "ext_webhook",
+      "name": "Automação Webhook (n8n / Make)",
+      "description": "Dispara fluxos externos no n8n, Make ou Home Assistant com payload estruturado.",
+      "category": "integration",
+      "installed": false,
+      "enabled": false,
+      "permissions": [
+        "externalWebhook"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "ext_android",
+      "name": "Ponte Android 24h",
+      "description": "Recebe notificações do telemóvel e envia comandos remotos em tempo real.",
+      "category": "integration",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "notifications",
+        "deviceBridge"
+      ],
+      "version": "2.0.0"
+    }
+  ],
+  "shortcuts": [
+    {
+      "id": "sc_resumir_aba",
+      "slash": "/resumir-aba",
+      "title": "Resumir Página Ativa",
+      "description": "Sintetiza os pontos principais e dados importantes da aba aberta.",
+      "promptTemplate": "Analisa a página atualmente aberta, lê o conteúdo visível e faz um resumo executivo estruturado em português com os pontos principais e factos verificados.",
+      "createdAt": 1795469602744,
+      "updatedAt": 1795469602744
+    },
+    {
+      "id": "sc_traduzir_pt",
+      "slash": "/traduzir-pt",
+      "title": "Traduzir para Português",
+      "description": "Traduz o conteúdo principal da aba aberta para Português claro.",
+      "promptTemplate": "Traduz integralmente e de forma natural para Português os títulos e o conteúdo principal da página atualmente aberta, preservando termos técnicos importantes.",
+      "createdAt": 1795469602744,
+      "updatedAt": 1795469602744
+    },
+    {
+      "id": "sc_comparar_abas",
+      "slash": "/comparar-abas",
+      "title": "Comparar Abas Abertas",
+      "description": "Cruza dados de todos os separadores abertos numa tabela comparativa.",
+      "promptTemplate": "Lê todos os separadores atualmente abertos no navegador, cruza as informações, preços, especificações ou pontos-chave de cada aba e apresenta uma tabela Markdown comparativa com recomendação.",
+      "createdAt": 1795469602744,
+      "updatedAt": 1795469602744
+    },
+    {
+      "id": "sc_auditar_privacidade",
+      "slash": "/auditar-privacidade",
+      "title": "Auditar Privacidade da Página",
+      "description": "Verifica anúncios/rastreadores bloqueados, cookies ativos e regras do domínio.",
+      "promptTemplate": "Faz uma auditoria completa de privacidade, rastreadores, cookies ativos e reputação de segurança da página aberta e resume as medidas de proteção recomendadas.",
+      "createdAt": 1795469602744,
+      "updatedAt": 1795469602744
+    }
+  ],
+  "siteRules": [],
+  "bookmarks": [],
+  "history": [
+    {
+      "id": "hist_1796512047756_b78be8",
+      "url": "https://ecoaliza.com.br/estilo-de-vida/lista-de-empresas-que-nao-testam-em-animais/",
+      "title": "Lista de empresas que NÃO testam em animais",
+      "visitedAt": 1796512047756
+    },
+    {
+      "id": "hist_1796512044165_2edd18",
+      "url": "https://www.econodata.com.br/empresas/todo-brasil",
+      "title": "Você atingiu o limite de consultas",
+      "visitedAt": 1796512044165
+    },
+    {
+      "id": "hist_1796512041573_286645",
+      "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/10/28/empresas-alvo-lista-boicote-bolsonaristas.ghtm",
+      "title": "Access Denied",
+      "visitedAt": 1796512041573
+    },
+    {
+      "id": "hist_1796512040275_ae58b5",
+      "url": "https://sistemaswebb3-listados.b3.com.br/listedCompaniesPage/",
+      "title": "Empresas Listadas",
+      "visitedAt": 1796512040275
+    },
+    {
+      "id": "hist_1796512026826_a95a10",
+      "url": "https://sistemaswebb3-listados.b3.com.br/listedCompaniesPage/",
+      "title": "Empresas Listadas",
+      "visitedAt": 1796512026826
+    },
+    {
+      "id": "hist_1796511843836_0b5bb4",
+      "url": "https://www.maputopublicidade.com/",
+      "title": "Gestão e Produção de Marca em Maputo | Maputo Publicidade",
+      "visitedAt": 1796511843836
+    },
+    {
+      "id": "hist_1796511840891_c6e91e",
+      "url": "https://www.cservecorp.net/",
+      "title": "#1 Awarded Recruitment | HR Management Consulting Mozambique | Global Recruitment and Mobility Agency in Maputo",
+      "visitedAt": 1796511840891
+    },
+    {
+      "id": "hist_1796511735971_d011e0",
+      "url": "https://www.econodata.com.br/maiores-empresas/todo-brasil",
+      "title": "Você atingiu o limite de consultas",
+      "visitedAt": 1796511735971
+    },
+    {
+      "id": "hist_1796511733146_f90650",
+      "url": "https://bpmoney.com.br/mercado/confira-os-10-tipos-de-empresas-mais-pesquisados-pelos-brasileiros-e-como-funciona-a-gestao-financeira-de-cada-segmento/",
+      "title": "Empresas mais buscadas pelos brasileiros na internet",
+      "visitedAt": 1796511733146
+    },
+    {
+      "id": "hist_1796511729642_cab200",
+      "url": "https://www.em.com.br/networking-e-negocios/2026/07/7454605-bruno-favarelli-explica-por-que-pequenas-empresas-precisam-ser-vistas-antes-de-serem-escolhidas.html",
+      "title": "Bruno Favarelli explica por que pequenas empresas precisam ser vistas antes de serem escolhidas",
+      "visitedAt": 1796511729642
+    },
+    {
+      "id": "hist_1796511725044_f7b951",
+      "url": "https://exame.com/negocios/economia-vai-desacelerar-em-2027-o-que-empresarios-precisam-fazer-para-proteger-seus-negocios/",
+      "title": "Economia vai desacelerar em 2027? O que empresários precisam fazer para proteger seus negócios | Exame",
+      "visitedAt": 1796511725044
+    },
+    {
+      "id": "hist_1796511721098_7d5afa",
+      "url": "https://pesquisaempresas.com.br/",
+      "title": "Attention Required! | Cloudflare",
+      "visitedAt": 1796511721098
+    },
+    {
+      "id": "hist_1796300223777_079aa2",
+      "url": "https://mapcarta.com/pt/N8650461720.",
+      "title": "Página não encontrada",
+      "visitedAt": 1796300223777
+    },
+    {
+      "id": "hist_1796299911426_8e8596",
+      "url": "https://mapcarta.com/pt/N8650461720",
+      "title": "Macurungo - Mapa - Zona de cidade - Província de Sofala, Moçambique",
+      "visitedAt": 1796299911426
+    },
+    {
+      "id": "hist_1796299909604_946f1a",
+      "url": "https://www.africabizinfo.com/pt-MZ/macurungo_20",
+      "title": "Verificação de segurança rápida",
+      "visitedAt": 1796299909604
+    },
+    {
+      "id": "hist_1796299907761_3bdeba",
+      "url": "https://pt.scribd.com/document/941350405/HISTORIAL-MACURUNGO",
+      "title": "Bairro Macurungo: Características e Mercado | PDF | Cidade | Moçambique",
+      "visitedAt": 1796299907761
+    },
+    {
+      "id": "hist_1796299902026_6c6ef3",
+      "url": "https://mapcarta.com/N8650461720",
+      "title": "Macurungo Map - Quarter - Sofala, Mozambique",
+      "visitedAt": 1796299902026
+    },
+    {
+      "id": "hist_1796299900491_c27a53",
+      "url": "https://ruas-mozambique.openalfa.com/places/macurungo-macurungo",
+      "title": "Macurungo, Macurungo",
+      "visitedAt": 1796299900491
+    },
+    {
+      "id": "hist_1796299899361_09ddd6",
+      "url": "https://mapcarta.com/pt/N8650461720",
+      "title": "Macurungo - Mapa - Zona de cidade - Província de Sofala, Moçambique",
+      "visitedAt": 1796299899361
+    },
+    {
+      "id": "hist_1795469715334_0926e2",
+      "url": "https://github.com/signup?source=form-home-signup&user_email=filomenaboneze4%40gmail.com",
+      "title": "github.com",
+      "visitedAt": 1795469724422
+    },
+    {
+      "id": "hist_1795469703546_3a7e15",
+      "url": "https://github.com/",
+      "title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub · GitHub",
+      "visitedAt": 1795469703546
+    },
+    {
+      "id": "hist_1795469696594_8eafca",
+      "url": "https://www.google.com",
+      "title": "Google",
+      "visitedAt": 1795469696594
+    }
+  ],
+  "desktopTabs": [],
+  "desktopCommands": [],
+  "notifications": [],
+  "commands": [],
+  "memoryNotes": [],
+  "routines": []
+}

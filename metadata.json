@@ -1,0 +1,10 @@
+{
+  "name": "Remix Morph AI Browser",
+  "description": "Autonomous AI Browser Agent navigating real websites, planning tasks dynamically, and executing actions through Function Calling.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

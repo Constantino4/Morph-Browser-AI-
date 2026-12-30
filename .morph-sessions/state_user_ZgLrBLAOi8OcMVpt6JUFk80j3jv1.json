@@ -1,0 +1,448 @@
+{
+  "cookies": [
+    {
+      "name": "YSC",
+      "value": "_zqnQJt9A_c",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://youtube.com",
+      "_crHasCrossSiteAncestor": false
+    },
+    {
+      "name": "PREF",
+      "value": "tz=UTC",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1832713085.713918,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "SOCS",
+      "value": "CAISFwgDEgoxMDUwNTMwMTM2GgVwdC1QVCABGgYIgMGx2QY",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1832280935.062181,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "VISITOR_INFO1_LIVE",
+      "value": "bvEnHVDdGeI",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1813705085.007341,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://youtube.com",
+      "_crHasCrossSiteAncestor": false
+    },
+    {
+      "name": "VISITOR_PRIVACY_METADATA",
+      "value": "CgJCRRImEiISIAsMDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSosIGQ%3D",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1813705085.007406,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://youtube.com",
+      "_crHasCrossSiteAncestor": false
+    },
+    {
+      "name": "__Secure-YNID",
+      "value": "CoMCCAUStQEBrdpOCYGkacOBURPCMRvTPIUqeRKk4nq-8Gpytyd8QL4fbPkn7mtMalMcGQyETM8QC-xI8gKzD_uI9wDXBi9SeErZAMvvp06NnZmyVhCbYpFpiXeiDkg5xmk__lgQD5EUMxb5yBIZidoKWGHeI5sjWIix9bGqMaM5s7WZ1EX4L_n0yrkZRiU27Y7NQdsZIKKt-xICKU5cZTbW2YTOfdTwMTBX5Cp-5JlDGzJPlQ13lP04p4uzKAUyRQHPHzDqGK1bfrleZUNJheGL77j-BFPJc0yUDaPlf5dZSo5eXYJOtIbejlEnoY4fAhbn_GM1n0plSUDhhAgnNF0lF5FUDA",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1813704934.062322,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://youtube.com",
+      "_crHasCrossSiteAncestor": false
+    },
+    {
+      "name": "__Secure-ROLLOUT_TOKEN",
+      "value": "CMi92dS4qqiK8wEQxcXD15HtmAMYiZbK15HtmAM%3D",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1813704935.125914,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://youtube.com",
+      "_crHasCrossSiteAncestor": false
+    },
+    {
+      "name": "hmLangCookie",
+      "value": "pt-br",
+      "domain": ".hotmart.com",
+      "path": "/",
+      "expires": 1829766107.277022,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "NEXT_LOCALE",
+      "value": "pt-br",
+      "domain": ".hotmart.com",
+      "path": "/",
+      "expires": 1829766107.277316,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "gb-next-userId",
+      "value": "0c138185-d607-4df2-8d87-1503d99da456",
+      "domain": ".hotmart.com",
+      "path": "/",
+      "expires": 1829766107.277469,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "htm_reference",
+      "value": "06998214-5de6-4eff-a668-b8f704404a81",
+      "domain": ".hotmart.com",
+      "path": "/",
+      "expires": 1800908387,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "JSESSIONID",
+      "value": "j8YPnwM6wRrG9-MhctBjYvH9QsuFEseALaZZpigW",
+      "domain": "sso.hotmart.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "AWSALB",
+      "value": "G8tLrrnQZlclqLlgGeK44gCYq/OM7ebnZqrcf2esd1K6rjUSAMLqtRFvQx5B0bPs1+kBPVS++K7me3Bd9YhFd7CWqVZscF3Mo+Gc8eeHqCtARtc6Rno7HxtXUwIO",
+      "domain": "sso.hotmart.com",
+      "path": "/",
+      "expires": 1798834788.026355,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "AWSALBCORS",
+      "value": "G8tLrrnQZlclqLlgGeK44gCYq/OM7ebnZqrcf2esd1K6rjUSAMLqtRFvQx5B0bPs1+kBPVS++K7me3Bd9YhFd7CWqVZscF3Mo+Gc8eeHqCtARtc6Rno7HxtXUwIO",
+      "domain": "sso.hotmart.com",
+      "path": "/",
+      "expires": 1798834788.026472,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "hmCookieSettings",
+      "value": "{%22enableSettings%22:true}",
+      "domain": ".hotmart.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "hmCookieConsent",
+      "value": "{%22consentGiven%22:false%2C%22consentDate%22:%222026-12-25T20:19:50.128Z%22%2C%22allowAdvertising%22:false%2C%22version%22:%220.0.3%22}",
+      "domain": ".hotmart.com",
+      "path": "/",
+      "expires": 1829765990,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "aws-waf-token",
+      "value": "12aa6bf0-6fbf-478b-8dba-8ec9cb57f80a:DAoAuAZp2TJTEQAA:ruNeoZYKunjXMGlMJ/78UY9DG+SDoqamkyQvlHcEG3jDSmP+l+/XH4JTdbLZnMts609jNMC6oLDCGEdoBkoBdjTpR5y7KWvNwlpvsy+Azw9pH0osbUBSHqDDR2yaiKMISMDUR1VqvGtcpLrPXCe9ByERezheTJni6Qa1bTS8UWfTXgXc8uHi0KF1u250h56SmTXlAd7JcPyTFf/IysSU8Smuq89edl/dF26qPY9qCQKveNhMmDxJQNmCmxV0x7+rUGfIlhlLoOH7MANPySud24ITARnbk7yTdjWtOb4ept4+o/beKpIo2hhpv1WAqmbcoS/aA/wltjfqEB4LG/wo8fI4EQQoWLdq8esuMkAdxSR2sx9UzZge12U/CjZcP5cShUTturWTjA8=",
+      "domain": ".sso.hotmart.com",
+      "path": "/",
+      "expires": 1798575642,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "abtest-identifier",
+      "value": "021a5cc42a2c5b8088552ba057822108",
+      "domain": ".archive.org",
+      "path": "/",
+      "expires": 1829766060.833902,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "ia-csrf",
+      "value": "459cdd77a2ff649b30d4ccd418feb8ff",
+      "domain": ".archive.org",
+      "path": "/",
+      "expires": 1800822060.83405,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "donation-identifier",
+      "value": "21d81b1c920468d4f3a0c3ebc45993ab",
+      "domain": ".archive.org",
+      "path": "/",
+      "expires": 1829766060.834112,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "lastTrackingOrigin",
+      "value": "https://hotmart.com/pt-br",
+      "domain": ".hotmart.com",
+      "path": "/",
+      "expires": 1800908505,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "session-id",
+      "value": "134-4965478-4986855",
+      "domain": ".amazon.com.br",
+      "path": "/",
+      "expires": 1832892918.484704,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "session-id-time",
+      "value": "2082787201l",
+      "domain": ".amazon.com.br",
+      "path": "/",
+      "expires": 1832892918.484744,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "i18n-prefs",
+      "value": "BRL",
+      "domain": ".amazon.com.br",
+      "path": "/",
+      "expires": 1829868916.236909,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "lc-acbbr",
+      "value": "pt_BR",
+      "domain": ".amazon.com.br",
+      "path": "/",
+      "expires": 1829868916.236928,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "ubid-acbbr",
+      "value": "133-2285749-7536567",
+      "domain": ".amazon.com.br",
+      "path": "/",
+      "expires": 1829868917.34267,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "sst-acbbr",
+      "value": "Sst1|PQLywRlwo_nVTNEISz_pFqs4BzPRKhBRVxm1EzFstd4OzGDxaMK93E9SWr_YecmHlNJl1k1KyvTp89hFCp4Pjm2PnAqQbOlN1xi0ShxiAEpDn54Q_VMZEUabQx0LnfDITq38yJqK8Ea6EGGMBdA7ONjLSQRw8SW_ZhEN6fbzeHuiIr6RKaFENRKVj95aktoQCLedOOKhaV_887FWznt7XEQpgVBWAa6tel8DgJOwvMHTW9BpCn0sD4gxJqnokbaJdTjU",
+      "domain": ".amazon.com.br",
+      "path": "/",
+      "expires": 1832892918.484563,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "session-token",
+      "value": "\"ICWoNaMzW/lfrG4OjR7JuMkFnrWW31efXQmGsXS1TvzgihOKMR5aljjOJDQXJf/cckWPBJen4PWh8YjycyYWtzD/RAEWA2wAjvUhBBu9hz8g73RZ7EiTdMwGipUtp160BNepWyn/dfzCOjWgc4gwu4UM2eY8xJPVWIHjd6BFG6A7pfb2jBjGsA4zPuI9YLEboh32nLZOW6q0/SLfXO4YAcIyalb9X5z2uSfzBWA3s4Q=\"",
+      "domain": ".amazon.com.br",
+      "path": "/",
+      "expires": 1829868918.678219,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "csm-hit",
+      "value": "H9FY7AY1ZKAWV5DM3F6T+s-H9FY7AY1ZKAWV5DM3F6T|1798332923946",
+      "domain": "www.amazon.com.br",
+      "path": "/",
+      "expires": 1798937716,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "rxc",
+      "value": "AMobgLKy6mXs3oftrdc",
+      "domain": "www.amazon.com.br",
+      "path": "/",
+      "expires": 1798419348.281266,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://www.amazon.com.br",
+      "localStorage": [
+        {
+          "name": "SA_Cache",
+          "value": "{\"version\":\"1.0\",\"TTL\":1798419320095,\"sessionDayImpressionCount\":{\"2026-11-27\":{\"Sparkles\":1}},\"anchorGroups\":{},\"context\":{\"cookies\":{\"x-acbbr\":\"unknown\",\"lc-acbbr\":\"pt_BR\",\"ubid-acbbr\":\"133-2285749-7536567\",\"session-id\":\"134-4965478-4986855\"}},\"detailpage\":{\"shoppingAidsList\":{\"Nudges\":{\"data\":{},\"priorityList\":[]},\"MultiPageShoppingAids\":{\"data\":{},\"priorityList\":[]},\"Hotspots\":{\"data\":{},\"priorityList\":[]},\"Sparkles\":{\"data\":{},\"priorityList\":[]},\"Audiospots\":{\"data\":{},\"priorityList\":[]},\"InContextVideoWidgets\":{\"data\":{},\"priorityList\":[]},\"ToolTips\":{\"data\":{},\"priorityList\":[]},\"BottomSheets\":{\"data\":{},\"priorityList\":[]}},\"TTL\":{\"expFactor\":0,\"validTill\":1798332920273},\"impressionCount\":{\"2026-11-27\":{\"Sparkles\":1}}}}"
+        },
+        {
+          "name": "csm-bf",
+          "value": "[\"H9FY7AY1ZKAWV5DM3F6T\"]"
+        },
+        {
+          "name": "a-font-class",
+          "value": "a-ember a-ember-1-0-0 a-ember-modern-display a-ember-modern-display-1-0-1 a-ember-modern-text a-ember-modern-text-1-0-1"
+        },
+        {
+          "name": "SWAX:PATC_META_KEY",
+          "value": "{\"key\":\"_PATC_CONFIG\",\"expiry\":1798333518828}"
+        },
+        {
+          "name": "amznfbgid",
+          "value": "X88-0160548-1065490:1798332934"
+        },
+        {
+          "name": "csm:adb",
+          "value": "adblk_no"
+        },
+        {
+          "name": "awa:webapp:sessioninfo",
+          "value": "{\"isWebApp\":false,\"timeStamp\":1798332917093}"
+        },
+        {
+          "name": "SA_StatefulSA",
+          "value": "[]"
+        },
+        {
+          "name": "rx",
+          "value": "AMobgLLdqjDhvLyWuofPNxy8GGwgXAHqt3XYkJuYcrMLY09zzcHyHFn+m4R+TRhgit/KX4vT35kLiCtz7YbtB7xLIid6/5wAcdtu4Y9aKv47qkwlY5FJs7KGxaXoEMi+Dhki4bfPVEo0YvWjyDyrRfMfxdc9aot8Ag8j68qYrV8cYtOIY1bQ2nV4gMpNfY+1ot6uZthk7ai+ZXelanu/IbRVPQ/3Cv/fNo967g4xlnYxGMoJXzADaMurqQD0z7RmbOK3SKfa50zitsBCWV3qv7NjH6w1kSMzHg399OtZoclSh4eoIGGUYW6wltbLJeEFSXYcesd7EwkAVZa3kj29OWDkH5PUsMjyJkTGV+04JDcyNKM83wgCKMWPQh80pITO8SfOLN7XtzJfwiHZ4YIFL5qFDAIkg8ihZvYxT0MXMxOS0SOKsRWG4sXEAYY+kVTZ0dYZSA"
+        },
+        {
+          "name": "SA_Attribution_Cache",
+          "value": "{\"html\":{},\"native\":{\"Android\":{},\"iPhone\":{}}}"
+        },
+        {
+          "name": "csa-ctoken-H9FY7AY1ZKAWV5DM3F6T",
+          "value": "1798336518080"
+        },
+        {
+          "name": "csa-tabbed-browsing",
+          "value": "{\"lastActive\":{\"visible\":true,\"pid\":\"2bhp1w-cvo98-51apkl-sut6d5\",\"tid\":\"2bhp1w-cvo98-51apkl-sut6d5\",\"ent\":{\"rid\":\"H9FY7AY1ZKAWV5DM3F6T\",\"ety\":\"DetailAW\",\"esty\":\"Glance\"}},\"lastInteraction\":{\"id\":\"q5j2tw-yqg101-4q393k-9psxzv\",\"sid\":\"mbiv-vertical\",\"used\":false},\"time\":1798332918081,\"initialized\":true}"
+        },
+        {
+          "name": "sa_fetch_window_config",
+          "value": "{\"5\":{\"windowStartTime\":1798332920273,\"count\":1},\"10\":{\"windowStartTime\":1798332920273,\"count\":1},\"15\":{\"windowStartTime\":1798332920273,\"count\":1},\"30\":{\"windowStartTime\":1798332920273,\"count\":1},\"60\":{\"windowStartTime\":1798332920273,\"count\":1}}"
+        },
+        {
+          "name": "current_lop",
+          "value": "en_US"
+        },
+        {
+          "name": "_PATC_CONFIG",
+          "value": "{\"patcConfig\":{\"rules\":[{\"id\":\"checkout_byg_mobile_web_optimistic_qs_t1\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"Personalization_QuantityStepper\"},{\"field\":\"pageType\",\"equals\":\"CheckoutBeforeYouGoAW\"}]},\"experimentFlags\":[\"isSnappy\"]},{\"id\":\"buy_again_cart_limit_notification_mobile_t1\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"Personalization_BuyAgain\"},{\"field\":\"pageType\",\"equals\":\"BuyAgainPage\"}]},\"experimentFlags\":[\"isEnabledForImportantMessage\"]},{\"id\":\"search_cart_limit_notification_mobile_t1\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"EUIC_AddToCart_Search\"},{\"field\":\"pageType\",\"equals\":\"SearchAW\"}]},\"experimentFlags\":[\"isEnabledForImportantMessage\"]},{\"id\":\"typ_mobile_optimistic_qs_t2\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"CheckoutThankYou\"},{\"field\":\"pageType\",\"equals\":\"CheckoutThankYouAW\"}]},\"experimentFlags\":[\"isEnabledForImportantMessage\",\"isSnappy\"]},{\"id\":\"search_optimistic_qs_enable_animation_mobile\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"EUIC_AddToCart_Search\"},{\"field\":\"pageType\",\"equals\":\"SearchAW\"}]},\"experimentFlags\":[\"isSnappy\",\"isSearchPageSnappyAnimatedMobile\"]},{\"id\":\"amazon_now_qs_mobile\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"AmazonNow_AddToCart_Search\"},{\"field\":\"pageType\",\"equals\":\"SearchAW\"}]},\"experimentFlags\":[\"isSnappy\"]},{\"id\":\"psx_complete_the_set_dp_optimistic_qs_mobile\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"PSX_CompleteTheSet_DetailPage\"},{\"field\":\"pageType\",\"equals\":\"DetailAW\"}]},\"experimentFlags\":[\"isSnappy\"]},{\"id\":\"hnb_cards_experiment_optimistic_qs_mobile\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"HnB_CardsExperiment\"},{\"field\":\"pageType\",\"equals\":\"DetailAW\"}]},\"experimentFlags\":[\"isSnappy\"]},{\"id\":\"SEARCH_EUSTORES_PUIS_ATD_STEPPER_V2_MEASUREMENT_1364540__T1_MOBILE\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"EUIC_AddToCart_Search\"},{\"field\":\"pageType\",\"equals\":\"SearchAW\"}]},\"experimentFlags\":[\"SEARCH_EUSTORES_PUIS_ATD_STEPPER_V2_MEASUREMENT_1364540__T1\"]},{\"id\":\"ccs_ies_search_mobile_snappy_qs_t1\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"CCS_MobileIES_SearchPage\"},{\"field\":\"pageType\",\"equals\":\"SearchAW\"}]},\"experimentFlags\":[\"isSnappy\"]},{\"id\":\"PAX_FIX_DUPLICATE_BIND_IN_SWAX_1509423__T1\",\"conditions\":{\"operator\":\"AND\",\"criteria\":[{\"field\":\"clientName\",\"equals\":\"SiteWideActionExecutor\"}]},\"experimentFlags\":[\"PAX_FIX_DUPLICATE_BIND_IN_SWAX_1509423__T1\"]}]}}"
+        },
+        {
+          "name": "rx-pnt",
+          "value": "1798332916|1"
+        }
+      ]
+    },
+    {
+      "origin": "https://hotmart.com",
+      "localStorage": [
+        {
+          "name": "isTestGTM",
+          "value": "true"
+        },
+        {
+          "name": "lastCookieCategorizationChanges",
+          "value": "1798229989593"
+        },
+        {
+          "name": "cookieCatcher",
+          "value": "{\"lastProcessDateTime\":\"2026-12-25T20:19:49.918Z\",\"version\":\"0.0.3\"}"
+        },
+        {
+          "name": "isInEuropeanUnion",
+          "value": "true"
+        },
+        {
+          "name": "local-saved-policy",
+          "value": "{\"saveDate\":1798230107871,\"locationCountryCode\":\"BE\",\"policy\":{\"_id\":\"6605afc8a8a5381a9dfb69ec\",\"countryName\":\"Belgium\",\"countryCode\":\"BE\",\"config\":{\"enableCookieBanner\":true,\"enableConfigure\":true,\"noEssentialCookiesEnableByDefault\":false},\"company\":\"HOTMART\",\"createdAt\":\"2024-03-28T15:13:23.678\",\"updatedAt\":\"2024-03-28T15:13:23.678\"}}"
+        },
+        {
+          "name": "NRBA_SESSION::999593b3",
+          "value": "{\"value\":\"ee6ee05640f0afe3\",\"inactiveAt\":1798231789678,\"expiresAt\":1798244389678,\"updatedAt\":1798230107780,\"sessionReplayMode\":null,\"sessionReplaySentFirstChunk\":false,\"sessionTraceMode\":0,\"traceHarvestStarted\":false,\"loggingMode\":0,\"logApiMode\":0,\"serverTimeDiff\":-80,\"custom\":{},\"numOfResets\":0,\"consent\":false,\"cachedRumResponse\":{\"app\":{\"agents\":[{\"entityGuid\":\"Mjc1MDN8QlJPV1NFUnxBUFBMSUNBVElPTnwxMTAzNTI1OTI1\"}],\"nrServerTime\":1798229989982},\"stn\":0,\"err\":1,\"ins\":1,\"spa\":1,\"sr\":0,\"srs\":0,\"st\":1,\"sts\":0,\"log\":0,\"logapi\":0}}"
+        }
+      ]
+    },
+    {
+      "origin": "https://m.youtube.com",
+      "localStorage": [
+        {
+          "name": "ytidb::LAST_RESULT_ENTRY_KEY",
+          "value": "{\"data\":{\"hasSucceededOnce\":true},\"expiration\":1800745088420,\"creation\":1798153088420}"
+        },
+        {
+          "name": "yt-icons-last-purged",
+          "value": "1790981697362"
+        }
+      ]
+    },
+    {
+      "origin": "https://sso.hotmart.com",
+      "localStorage": [
+        {
+          "name": "awswaf_token_refresh_timestamp",
+          "value": "1798229989674"
+        },
+        {
+          "name": "awswaf_session_storage",
+          "value": "12aa6bf0-6fbf-478b-8dba-8ec9cb57f80a:DAoAuAZp2TNTEQAA:KHqdX9K2wl3cMVYTYHPGaVEInWU+uU27qxxWCKQZuCTJItsSo1aKE34++zKYPLy1FWcCtrEFuD6FeXm80/qvWZPSFF+rDHPYgb3eZ8PTsCLzbEz5xMSS84grKTjZ7Xe849/CbdbI/St/04Ig6Pw9uertpskRD1lCThe1NZWgT2y9x90wo5hmiWd0rqDGzoPHi1K354LsTeqxMaW4pKSU06XxjZgkVc5+ekiGjaMWzzaCYKSpA5o3yqikYw6AXbJ5SN6gJwt2YtH6QCc2AVMKJCXhOlGW0uzCUoB5EIgbcPSV+IZtZSbEUozrfhWujC+1dFELRE3Vcjv9ar9sDFbwIIkOD9EizDBsEoYWg2v7sqgw/LxB9M66yjyo+6WRKJ8reRTI0hDL6wm2ooJn2pqyw2w06P3pB8Hx6YwLgTKPtsjzqpKmy0Tvh287VMctw2Auoas5y4IiPRv2NaUJwThijtyoFTv5g6XvMdlKS0TvGRtQJrI4ax1dVKWHs3wHUHMUhMxRSNG+3n4+Mr17CMB49VCK6tKA8BIDKWI4gsRRNLcZyVQ67U+F3T1EYjhChrQ7cUz/GYMO+46W68SooQcUCzg2h2iZ4Q1vWaDAoMzhKThYdNpf9O1vqtfP0SX8yX9xrs9yVj0JyOhq2HAL1OhDJzCVx4qfYgDXHDluqq+aAVpxU73War7/XLFaU86aSPgxeIR8T4Vgpy44bfjNZdXLzHShw423kgRj4RBhWTUN96fe/wUQ3LIoTfbcNf8O6Mh8dWnIFw5cyLa5MwHmVrd0Uwk22JMngeG7uYz1D9SH8chAbx8AUK5+ERjpK1Ov/neL/cCCvJkt+cwdVPuKdRpcKXFXACal/K+7dmsiUVk3o1spsX3zld1fv8ZnYqUDTcLYdYwTP+5+J6SOHzTRz2e6VpbJx0XM5n2yFbhLfkhdtMQu+1FDs90myxSl7L6lWIqiiHHVvnhfj/Po+ECJU9sZ22DOPQBCgpUO7gZLYE8skxRaSY8PpGTIgHDw3ONe2c0nv/oZvVljdveclJxlkWxk21gJRvHWXo+00JkMkbAVSxT8B4VpHnlcyVz10YXL0epYJu0GaHv6jzJfS3OI+me1PGgVDjXzoBG9BVxDIrNhWOSvMwkpa+SOl9cjxkUIkRSoxTG05xiefAQJrKBB1F6j+n48RqAhUirBfH1VGNLCjRMalfN1ZVXA/JLSkqo23Wtmn+Pa75jcCFe8EKf6153fDhymg2GgAxJ+z8k9eNu6T7ImkSGEge2RP4SQehMjYKvNfp4b2RxjT67valwdSA=="
+        },
+        {
+          "name": "sso.user",
+          "value": "{\"uuid\":\"4d1817df-71b4-4237-a92c-2b90f80ca722\"}"
+        },
+        {
+          "name": "aws_waf_signals",
+          "value": "{\"set\":\"2.4.0:ce167ea9\",\"ua\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36\",\"exp\":1798316389242,\"ct\":\"cc909fa0a77071840e6150a038a8f5f9467855b4469cdb237802688e14b521fcf6d572ae0a8594fa46317610e9d85f719601039b4d8d654d57ea646e202411cb2af18821591658763034169bb10f4357f5a1b3d5985f0d905ebd6a253395c8b5f5a779682ae782803818341d4e04564d354e200289ffb9d1dee86b8def14cc39f28a0c85c104a4c7982dc18d489e2ba2b8ce531c11afc8e6f79dc14aacb55c2223babd54fe99451b6caa31a90f0743f50cb28f87e44109ef0509ba658dd7edfdbf44227eb5b2837111981eee4069d7ab6e1a4bd17398cc24380884e57d05e1eecf08645c1fb661c74dbe035c50a4ff419d4dd6966bd51d29c90a6180604262c752822edfbb607033ae99ffe112a24ed6fd5fe2154b8cfd2bbebb5347d74bb5aca50a584433dcc018539d993dee5611242c236044c18f2ab6796775f8c3d5847c20cdf651ab2e619c9d4c0eeef459c6ffc5fd99a5d22eaba16c5634d0eabe525f635e10be769072f4a831ed18965bc9a7ab2935ec4fdf506791f12e4e2737b14591b24dc5d301dc62690bf86092f78aff059ab7c3f822b61426741b1866812a21a191beaa6f22f605fc9c098c8f4f0a16a912e0a156ad01b2eaf9d20bd599b598027b3155e50cdc13b6c37694fff01b5194824c64913e037c7a0eba16376b97c15713bd6fd36e28edfd1bb0f80489d3cf84004a2e85e5132bc82afc08a84fe0d6e1b01698a87f128c3ce61ba5112b731b82d6e22ee264e4264f05b98f16b0f50ff4242f7147fc18a3ea0b23ab2e07c9a9c91cf89f1f137fe180c029c71fa2ffdb9415e419d79ac6c77aceee43f4c469098e98722156da8b795449ff7bc9a4372608e3ca84a624384316fa1781e8187db2d6c4b26b65f96b8030db00f25e5026adb9c70ab9fb0e0faf8c5f88a2ee41c47a2c65626d498f2ae9ca29f2c8246bb1abe645fca8f9117ea287c712db8659d212cfaf78b49a996d19c4dc14b93f94c7a92f1079e70f0ec1cb80976cd69be74cddcf80fe91fb8619bb4323598b64e0b8426aef8e60db964625bcf364a92b8f4e087e946bda585b9adcbc7e6ef7dede6acc8c6f2ebea7c5e7d5d522ac589bead29149d85579955b028aaffcb2f911279b5a84cf9a74b859cee7e4ce26d2cb1f8448791898033cf8ae78ff979d0a3e216dc2725b2c3a93149b957ac8b40fbcd460f61cd5bee94e05b3d6e344f0ff42dea19bf082d7bcb07c561c5bddccd8eff85f89beb0e27901f81b7894523244240068a23717cfd0b012a9dd702f0b2f16b52dbbaab1d6f1cd9ba98a55c02ad2465e56fd0cfacf27958ba64d96f9c8ee2dbc3a7af7a5dae74494395d48ed74f786dcd32ed29a96d08399be3a8f2eae09eecbb9610d3891aa39e84026d0fe34a38d2ea7973849a42b3cca42f405cc5e16f447933e602b3173548d265effc57ae3a7968989c1794672e4dbd176f54446cb1009b27e909f85fd457ea735b252c6cab0000505429f1ca67766a056a00266fbd9006c355a1fdebe8e02902b35e18243e4ac5a18eb858cc049266f7e030fad7cae381b3564b7740c2d8b6a2ccc02183fb6305549c923b1f8611934f4be091a03fa35a0523dea2306844595d31e01b27bab55ca9b61748942ce080bb485437033262f4fe3601e5c6502b5cfd3bc2fe67e262276f0f6ec65d9b60479c0519d885eaa1c2ffd315adc1fc9caf93f1f333eebaabfabaf59c13413b46ec80b2e65e9528a96a93308300218aee8c2a611e362619f2ca7a91acdd5032c6c32060e8795b158dbf6bbf53f3facb2a5000b9a77d531c21b3916bee10e7e302681cc3a07e8190dff3cf0f95aa0477d207249b3ab9bb9c9588ffb962a4520695059b0509fa0ecbb5688f7b6bc3274626f7479a42a8d1db53180f62d18cecffa842ba8d7541a85604803054654026be3ea3d47c0daaff05ec4b411ece9bef33ee268f983724e44a4d2152c6e876890d94c99622522ac8e7590d85b389040bd82c5bc313033c8ed73214bdfc94a88466cbb8ee9135667d32d2735870b0b86e8b802af87ba4e56387236467972ae63e06cb12ae51d1d0ec418624826af7d3eb23c876b30ab8ee0fed65867d7d40eeb90eb76af47d7070a9d73993d9de8edcfa270607fcab60b6721c0e3d70bb38bae58a7679ac77541c590e393a3ed72c028d1a7f67a55f5f8e30557575f7ff5557acc10c80d9441dda1e110b2a62e4e12cef33416dcce22f451f0aca19439d10fb89ea76afe0579e56e2beb5ef8f16fcb82b8277640ca11a7c5418e7ed2f8319906d18aa49d1f54500f3045223bd6578bfa77472ef58f9bee5f353428c4ebaa644bb03d21dad1fd4c45ce6bce1357ed4fe439c6223a4cb07b338327bbf136afe8f13d8aa7550814f1d34fb8448bba7387e2fd853a83fb0fdb40beca57a137519e49167b12cf83bfc7467cd1dac66a6eed9056635451481f282d11453d4b0c93fe6c43b6f720ad7b0ffd229ecca5eaccdb24a8d52242b178d2a26632f7a3320bb791ab116d20ceefc20879dc170a8fc8348d545db36f16acf89aaf148bac5f0d57fc3e8777c45f5453d612251bab3182c48e26ef208559dad534b9d5c43d7922a495af63cb54fe69a4b24de7dd74cb161bdebc7f644b388a5c279996ffc03bd6d1b18d829502705697d30eca6814cbc724b1f97de5df6b32df82b792014be647ebb4911b90180089e7adfffa35081fcd0161584d029da59571a10d0e2729f8e28a5d92013c372068657d8cc11f3a2c4b9eb3a9961e53f83676b88e918c57d75dfad81b412081e6d5932d9d27783347d1ad7036bb40141d914a87efe88aadf20f4786d37dba387f8cb7615508a7cf173c812899c4650a934a05fd94191330afd7a69a87bd7f01c00d1adfa97115ce056e517e7fc32553dd3d45b10de3a98d019c0f04facdef61dda54aed8b3d0b1aa45d9b7111455f829195e2a40461afb86dff516e019b450a74205cc18bc93f6a8d78f5cc8207907e7ba13357a7bbe894e96fda737651d735ff8e678b313ad1d9f5dc42be7b30a946527872643d82052d70a6fc06ab840bd104c994be5809ea1c035109b398be84c14e99439829d623f4218aeb9b59452a78ac93665312c71e83e626fa902932fe45f1626a02565d28d4e4d0630e0a58dfe1ce99b172d43eb9c940deb11dba2cc95940b6d4d6509df891174a625873f11261d545c4b579f12b8ab94778f1c947619164d27456e2967a11f3c364aa06b4e5d1c037376600ccd498acba2b7c20578215abb1cf6446eae36eaa19e9f8969a482a958e1eb2c3ce6e522367d9cea50265696ff6819078dc3d7730ca0dcf71bc3b3b603eb30a1c7b79a624791f0d81663a23eafea97a948d4b17257ee997bd20903f564eb3515fc5652c51526a15fbd0a83d12658128279f8fd73e632db4eb61b66e35d86a35c7c711d62c77919721989c126d7d35ac9d2e3162c6fdbee09983a0b27f87f960ff6e999cf5ddaed8cfd90ef10ded7e3736eb49e867a07fcbcba60b342fe0e4f8d0943e37b020e6eefcc84849d7024d33c79fb3e49ddabe697dac5b8ff67b4a1dd5e555c9f0cf3cd37c66c1e2341a4584008cc1af1bced1cb74504b81610df0dc767a8768f91ffa513527dc2eaf0a069c371a721df5505a3ff44a7b265fe675165e39d4ddd80c7753411b5f65adf376c80f68320571143ef96f1fa5753bc6e2\"}"
+        }
+      ]
+    }
+  ]
+}

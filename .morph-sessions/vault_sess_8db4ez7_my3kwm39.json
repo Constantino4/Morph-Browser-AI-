@@ -1,0 +1,54 @@
+{
+  "sessionId": "sess_8db4ez7_my3kwm39",
+  "seeded": true,
+  "notes": [
+    {
+      "id": "vnote_welcome_1798238722138",
+      "title": "Bem-vindo a Notas e Tarefas",
+      "folder": "Notas",
+      "content": "# Bem-vindo a Notas e Tarefas\n\nEste espaço guarda as tuas **notas persistentes em Markdown**, ligações `[[wikilinks]]`, etiquetas `#tags` e tarefas acionáveis ligadas ao agente.\n\n## Como tirar o máximo proveito\n- Escreve `[[` no editor para ligar notas entre si (ex.: [[Plano de Longo Prazo]]).\n- Usa etiquetas como `#mercado`, `#projeto` ou `#ideias` para filtrar rapidamente.\n- Guarda respostas do Chat com 1 clique ou pede ao agente para ler e criar notas por ti.\n- Liga tarefas agendadas no **Sininho** para gravar relatórios automáticos aqui mesmo quando estiveres offline.\n\n- [ ] Explorar a vista de Ligações e Tarefas à direita #notas\n- [ ] Agendar uma monitorização de longo prazo no servidor #automacao",
+      "tags": [
+        "notas",
+        "automacao"
+      ],
+      "links": [
+        "wikilinks",
+        "Plano de Longo Prazo"
+      ],
+      "pinned": true,
+      "source": "manual",
+      "createdAtMs": 1798238722138,
+      "updatedAtMs": 1798238722138
+    },
+    {
+      "id": "vnote_longterm_1798238722139",
+      "title": "Plano de Longo Prazo",
+      "folder": "Projetos",
+      "content": "# Plano de Longo Prazo\n\nLigado a [[Bem-vindo a Notas e Tarefas]].\n\nTodas as tarefas que agendes para daqui a **3 dias, 10 dias ou em ciclos recorrentes** correm no servidor mesmo com o navegador fechado e geram notas em `#relatorio`.\n\n- [ ] Definir alertas semanais de preços ou mercado #mercado",
+      "tags": [
+        "mercado"
+      ],
+      "links": [
+        "Bem-vindo a Notas e Tarefas"
+      ],
+      "pinned": false,
+      "source": "manual",
+      "createdAtMs": 1798238722139,
+      "updatedAtMs": 1798238722139
+    }
+  ],
+  "tasks": [
+    {
+      "id": "vtask_welcome_1798238722138",
+      "title": "Explorar o painel de ligações e tarefas em Notas e Tarefas",
+      "completed": false,
+      "priority": "medium",
+      "noteId": "vnote_welcome_1798238722138",
+      "tags": [
+        "notas"
+      ],
+      "createdAtMs": 1798238722138,
+      "updatedAtMs": 1798238722138
+    }
+  ]
+}

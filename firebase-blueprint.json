@@ -1,0 +1,819 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account metadata isolated strictly per user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID matching document ID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 320,
+          "description": "User email address (PII, owner-only)."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display name shown in account drawer."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Persistent workspace state storing active browser tabs, active URL, scroll offset, drawer state, and topic history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner user UID."
+        },
+        "activeTabId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Currently active browser tab identifier."
+        },
+        "activeUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Currently active browser page URL."
+        },
+        "scrollY": {
+          "type": "number",
+          "description": "Vertical scroll offset of the active page."
+        },
+        "isBrowserOpen": {
+          "type": "boolean",
+          "description": "Whether the Visualizar browser pane is open."
+        },
+        "isVoiceActive": {
+          "type": "boolean",
+          "description": "Whether the live voice assistant widget is active."
+        },
+        "currentObjective": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Current active browser/chat objective."
+        },
+        "tabs": {
+          "type": "array",
+          "description": "Bounded list (max 15) of open browser tab summaries."
+        },
+        "historyTopics": {
+          "type": "array",
+          "description": "Bounded list (max 25) of recent sidebar history topics."
+        },
+        "timelineSteps": {
+          "type": "array",
+          "description": "Bounded list (max 30) of compact navigation timeline steps."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["userId", "activeTabId", "activeUrl", "scrollY", "isBrowserOpen", "isVoiceActive", "tabs", "historyTopics", "createdAt", "updatedAt"]
+    },
+    "ChatMessageDoc": {
+      "title": "ChatMessageDoc",
+      "description": "Individual persisted conversation message belonging to a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner user UID."
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Client message identifier."
+        },
+        "runId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional agent run identifier."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Message sender role."
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 32000,
+          "description": "Markdown text content of the message."
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Chronological ordering timestamp in milliseconds."
+        },
+        "platformUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Optional verified action URL associated with the message."
+        },
+        "platformName": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional platform display label."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["userId", "id", "role", "content", "timestamp", "createdAt", "updatedAt"]
+    },
+    "BackgroundJobDoc": {
+      "title": "BackgroundJobDoc",
+      "description": "Cloud background agent task tracked per authenticated user for off-screen execution and in-app alerts.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner user UID."
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Run / background job identifier."
+        },
+        "objective": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Task instruction executed in the cloud."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["running", "completed", "failed"],
+          "description": "Current cloud execution state."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 16000,
+          "description": "Final summary or error details returned by the agent."
+        },
+        "alertRead": {
+          "type": "boolean",
+          "description": "Whether the completion alert has been acknowledged by the user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["userId", "id", "objective", "status", "summary", "alertRead", "createdAt", "updatedAt"]
+    },
+    "UserPluginConfig": {
+      "title": "UserPluginConfig",
+      "description": "User Pro hub configuration including saved Google identity SSO preferences and non-secret plugin connector settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "googleEmail": { "type": "string", "maxLength": 320 },
+        "autoSignInWithGoogle": { "type": "boolean" },
+        "confirmNewAccountSignup": { "type": "boolean" },
+        "socialDirectSend": { "type": "boolean" },
+        "bridgeConnected": { "type": "boolean" },
+        "outboundWebhookUrl": { "type": "string", "maxLength": 2048 },
+        "telegramEnabled": { "type": "boolean" },
+        "customWebhookUrl": { "type": "string", "maxLength": 2048 },
+        "customWebhookLabel": { "type": "string", "maxLength": 120 },
+        "rssFeeds": { "type": "array" },
+        "shortcuts": { "type": "array" },
+        "siteRules": { "type": "array" },
+        "connectorEmail": { "type": "string", "maxLength": 320 },
+        "connectorDrive": { "type": "boolean" },
+        "connectorDocs": { "type": "boolean" },
+        "connectorCalendar": { "type": "boolean" },
+        "connectorGmail": { "type": "boolean" },
+        "connectorConnectedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "createdAt", "updatedAt"]
+    },
+    "PhoneNotificationDoc": {
+      "title": "PhoneNotificationDoc",
+      "description": "Android notification mirrored via secure mobile webhook bridge.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "appName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 240 },
+        "text": { "type": "string", "maxLength": 4000 },
+        "timestamp": { "type": "number" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "appName", "title", "text", "timestamp", "read", "createdAt", "updatedAt"]
+    },
+    "MemoryNoteDoc": {
+      "title": "MemoryNoteDoc",
+      "description": "User personal memory note or context vault entry consulted by the assistant.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "content": { "type": "string", "maxLength": 8000 },
+        "category": { "type": "string", "enum": ["preferencia", "contacto", "credencial_ref", "nota"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "content", "category", "createdAt", "updatedAt"]
+    },
+    "RoutineDoc": {
+      "title": "RoutineDoc",
+      "description": "Recurring automated background routine executed on schedule.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "objective": { "type": "string", "maxLength": 500 },
+        "intervalMinutes": { "type": "number" },
+        "enabled": { "type": "boolean" },
+        "lastRunAt": { "type": "number" },
+        "lastSummary": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "objective", "intervalMinutes", "enabled", "createdAt", "updatedAt"]
+    },
+    "BrowserPrefsDoc": {
+      "title": "BrowserPrefsDoc",
+      "description": "Morph Browser AI customization, theme, search engine, privacy shield, memory saver, and extensions state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "wallpaper": { "type": "string", "maxLength": 150000 },
+        "tabLayout": { "type": "string", "enum": ["list", "grid"] },
+        "searchEngine": { "type": "string", "enum": ["google", "duckduckgo", "bing", "brave"] },
+        "adBlockEnabled": { "type": "boolean" },
+        "trackerBlockEnabled": { "type": "boolean" },
+        "antiFingerprintEnabled": { "type": "boolean" },
+        "lowMemoryMode": { "type": "boolean" },
+        "enabledExtensions": { "type": "array" },
+        "homeShortcuts": { "type": "array" },
+        "voiceProfile": { "type": "string", "enum": ["Aoede", "Puck", "Kore", "Zephyr", "Fenrir"] },
+        "autoSaveCredentials": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "id",
+        "theme",
+        "tabLayout",
+        "searchEngine",
+        "adBlockEnabled",
+        "trackerBlockEnabled",
+        "antiFingerprintEnabled",
+        "lowMemoryMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BookmarkDoc": {
+      "title": "BookmarkDoc",
+      "description": "User saved web bookmark with folder organization.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "url": { "type": "string", "maxLength": 2048 },
+        "folder": { "type": "string", "maxLength": 80 },
+        "favicon": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "url", "folder", "createdAt", "updatedAt"]
+    },
+    "HistoryEntryDoc": {
+      "title": "HistoryEntryDoc",
+      "description": "Normal (non-incognito) browsing history record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "url": { "type": "string", "maxLength": 2048 },
+        "visitedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "url", "visitedAt", "createdAt", "updatedAt"]
+    },
+    "CredentialVaultDoc": {
+      "title": "CredentialVaultDoc",
+      "description": "AES-256-GCM encrypted domain-bound site credential envelope synchronized per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "domain": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "rootDomain": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "label": { "type": "string", "maxLength": 120 },
+        "accountHint": { "type": "string", "maxLength": 160 },
+        "trusted": { "type": "boolean" },
+        "ciphertext": { "type": "string", "minLength": 1, "maxLength": 16000 },
+        "iv": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "authTag": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "lastUsedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "domain", "rootDomain", "trusted", "ciphertext", "iv", "authTag", "createdAt", "updatedAt"]
+    },
+    "SessionVaultDoc": {
+      "title": "SessionVaultDoc",
+      "description": "AES-256-GCM encrypted Chromium cookies and site origins storageState synchronized per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ciphertext": { "type": "string", "minLength": 1, "maxLength": 500000 },
+        "iv": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "authTag": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "cookiesCount": { "type": "number" },
+        "originsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "ciphertext", "iv", "authTag", "cookiesCount", "originsCount", "createdAt", "updatedAt"]
+    },
+    "CodeProjectDoc": {
+      "title": "CodeProjectDoc",
+      "description": "User-created or AI-generated code project, 2D/3D playable game, web app, or terminal script.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "runtime": {
+          "type": "string",
+          "enum": ["game3d", "game2d", "web", "python", "javascript", "typescript", "c", "cpp", "bash"]
+        },
+        "code": { "type": "string", "minLength": 1, "maxLength": 260000 },
+        "entryFile": { "type": "string", "maxLength": 160 },
+        "stdin": { "type": "string", "maxLength": 4000 },
+        "lastOutput": { "type": "string", "maxLength": 16000 },
+        "lastExitCode": { "type": "number" },
+        "lastDurationMs": { "type": "number" },
+        "prompt": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "runtime", "code", "createdAt", "updatedAt"]
+    },
+    "CodeProjectFileDoc": {
+      "title": "CodeProjectFileDoc",
+      "description": "Individual source or asset file inside a multi-file Code Studio project.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "path": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "content": { "type": "string", "maxLength": 260000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "projectId", "id", "path", "content", "createdAt", "updatedAt"]
+    },
+    "VaultNoteDoc": {
+      "title": "VaultNoteDoc",
+      "description": "Obsidian-style persistent Markdown note with internal [[wikilinks]], tags, and folder organization.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "folder": { "type": "string", "maxLength": 120 },
+        "content": { "type": "string", "maxLength": 64000 },
+        "tags": { "type": "array" },
+        "links": { "type": "array" },
+        "pinned": { "type": "boolean" },
+        "source": { "type": "string", "enum": ["manual", "chat", "scheduler", "workspace"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "folder", "content", "tags", "links", "createdAt", "updatedAt"]
+    },
+    "VaultTaskDoc": {
+      "title": "VaultTaskDoc",
+      "description": "Task linked to an Obsidian vault note or scheduled server run.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "completed": { "type": "boolean" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "noteId": { "type": "string", "maxLength": 128 },
+        "dueAt": { "type": "number" },
+        "scheduledJobId": { "type": "string", "maxLength": 128 },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "completed", "priority", "tags", "createdAt", "updatedAt"]
+    },
+    "ScheduledTaskDoc": {
+      "title": "ScheduledTaskDoc",
+      "description": "Long-term future or recurring task executed by the persistent server queue even while offline.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "objective": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "mode": { "type": "string", "enum": ["once", "recurring"] },
+        "runAtMs": { "type": "number" },
+        "intervalMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["scheduled", "running", "completed", "paused", "failed"] },
+        "saveToVault": { "type": "boolean" },
+        "lastRunAtMs": { "type": "number" },
+        "lastSummary": { "type": "string", "maxLength": 16000 },
+        "resultNoteId": { "type": "string", "maxLength": 128 },
+        "runCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "objective", "mode", "runAtMs", "intervalMinutes", "status", "saveToVault", "runCount", "createdAt", "updatedAt"]
+    },
+    "EcosystemProjectDoc": {
+      "title": "EcosystemProjectDoc",
+      "description": "Owner-only Workspace project grouping research, reports, notes, and tasks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "goal": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["active", "paused", "completed"] },
+        "tagsJson": { "type": "string", "maxLength": 2000 },
+        "linksJson": { "type": "string", "maxLength": 8000 },
+        "savedResearchCount": { "type": "number" },
+        "lastSummary": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "description", "status", "tagsJson", "linksJson", "savedResearchCount", "createdAt", "updatedAt"]
+    },
+    "EcosystemReportDoc": {
+      "title": "EcosystemReportDoc",
+      "description": "Owner-only structured professional report exportable to PDF, DOCX, and CSV.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "objective": { "type": "string", "maxLength": 1200 },
+        "executiveSummary": { "type": "string", "maxLength": 4000 },
+        "payloadJson": { "type": "string", "maxLength": 96000 },
+        "originKind": { "type": "string", "enum": ["agent", "tool", "workflow", "manual"] },
+        "originName": { "type": "string", "maxLength": 120 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "objective", "executiveSummary", "payloadJson", "createdAt", "updatedAt"]
+    },
+    "EcosystemWorkflowDoc": {
+      "title": "EcosystemWorkflowDoc",
+      "description": "Owner-only reusable multi-step AI workflow sequence.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "stepsJson": { "type": "string", "maxLength": 24000 },
+        "lastRunAtMs": { "type": "number" },
+        "lastSummary": { "type": "string", "maxLength": 8000 },
+        "runCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "category", "description", "stepsJson", "runCount", "createdAt", "updatedAt"]
+    },
+    "AiMemoryProfileDoc": {
+      "title": "AiMemoryProfileDoc",
+      "description": "Owner-only user-controlled AI Memory, personalization goals, and active agents.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "useMemoryInAgents": { "type": "boolean" },
+        "payloadJson": { "type": "string", "maxLength": 48000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "useMemoryInAgents", "payloadJson", "createdAt", "updatedAt"]
+    },
+    "EcosystemActivityDoc": {
+      "title": "EcosystemActivityDoc",
+      "description": "Owner-only audit log of ecosystem actions (agents, tools, workflows, reports).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["agent", "tool", "workflow", "report", "project", "memory", "browser"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "detail": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["completed", "running", "failed"] },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "createdAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "kind", "title", "detail", "status", "createdAtMs", "createdAt", "updatedAt"]
+    },
+    "HubPlanDoc": {
+      "title": "HubPlanDoc",
+      "description": "Owner-only Morph AI Hub orchestration plan and chained execution outputs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "status": { "type": "string", "enum": ["draft", "approved", "running", "completed", "partial"] },
+        "payloadJson": { "type": "string", "maxLength": 96000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "status", "payloadJson", "createdAt", "updatedAt"]
+    },
+    "PersonalAgendaDoc": {
+      "title": "PersonalAgendaDoc",
+      "description": "Owner-only personal agenda appointment, reminder, or goal.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "kind": { "type": "string", "enum": ["appointment", "reminder", "goal"] },
+        "dateIso": { "type": "string", "maxLength": 32 },
+        "timeHint": { "type": "string", "maxLength": 32 },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "kind", "dateIso", "priority", "completed", "createdAt", "updatedAt"]
+    },
+    "FinanceEntryDoc": {
+      "title": "FinanceEntryDoc",
+      "description": "Owner-only manual income or expense ledger entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["income", "expense"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["MZN", "EUR", "USD", "BRL"] },
+        "dateIso": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "kind", "title", "category", "amount", "currency", "dateIso", "createdAt", "updatedAt"]
+    },
+    "MeetingNoteDoc": {
+      "title": "MeetingNoteDoc",
+      "description": "Owner-only consent-confirmed meeting transcript, decisions, and action items.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "dateIso": { "type": "string", "maxLength": 32 },
+        "consentConfirmed": { "type": "boolean" },
+        "payloadJson": { "type": "string", "maxLength": 96000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "title", "dateIso", "consentConfirmed", "payloadJson", "createdAt", "updatedAt"]
+    },
+    "DataSessionDoc": {
+      "title": "DataSessionDoc",
+      "description": "Owner-only tabular data analysis summary and chart metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "rowCount": { "type": "number" },
+        "payloadJson": { "type": "string", "maxLength": 48000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "id", "name", "rowCount", "payloadJson", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only user profile document containing PII."
+    },
+    "/users/{userId}/workspace/{docId}": {
+      "schema": {
+        "$ref": "#/entities/UserWorkspace"
+      },
+      "description": "Owner-only persistent workspace state (tabs, active URL, drawer state, history topics)."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessageDoc"
+      },
+      "description": "Owner-only persisted chat history messages."
+    },
+    "/users/{userId}/backgroundJobs/{jobId}": {
+      "schema": {
+        "$ref": "#/entities/BackgroundJobDoc"
+      },
+      "description": "Owner-only persisted cloud background task runs and completion alerts."
+    },
+    "/users/{userId}/plugins/{pluginId}": {
+      "schema": {
+        "$ref": "#/entities/UserPluginConfig"
+      },
+      "description": "Owner-only Pro hub SSO, shortcuts, site rules, and connector configuration (no raw API/webhook secrets)."
+    },
+    "/users/{userId}/phoneNotifications/{notifId}": {
+      "schema": {
+        "$ref": "#/entities/PhoneNotificationDoc"
+      },
+      "description": "Owner-only Android notification bridge feed."
+    },
+    "/users/{userId}/memoryNotes/{noteId}": {
+      "schema": {
+        "$ref": "#/entities/MemoryNoteDoc"
+      },
+      "description": "Owner-only personal memory vault notes."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": {
+        "$ref": "#/entities/RoutineDoc"
+      },
+      "description": "Owner-only scheduled background automation routines."
+    },
+    "/users/{userId}/browserPrefs/{prefId}": {
+      "schema": {
+        "$ref": "#/entities/BrowserPrefsDoc"
+      },
+      "description": "Owner-only browser appearance, privacy shield, search engine, and extensions preferences."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": {
+        "$ref": "#/entities/BookmarkDoc"
+      },
+      "description": "Owner-only organized web bookmarks."
+    },
+    "/users/{userId}/browsingHistory/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/HistoryEntryDoc"
+      },
+      "description": "Owner-only persisted non-incognito browsing history."
+    },
+    "/users/{userId}/credentialVault/{credId}": {
+      "schema": {
+        "$ref": "#/entities/CredentialVaultDoc"
+      },
+      "description": "Owner-only AES-256-GCM encrypted credential vault envelopes."
+    },
+    "/users/{userId}/sessionVault/{vaultId}": {
+      "schema": {
+        "$ref": "#/entities/SessionVaultDoc"
+      },
+      "description": "Owner-only AES-256-GCM encrypted Chromium cookies & site session backup."
+    },
+    "/users/{userId}/codeProjects/{projectId}": {
+      "schema": {
+        "$ref": "#/entities/CodeProjectDoc"
+      },
+      "description": "Owner-only Code Studio projects, 2D/3D playable games, web apps, and scripts."
+    },
+    "/users/{userId}/codeProjects/{projectId}/files/{fileId}": {
+      "schema": {
+        "$ref": "#/entities/CodeProjectFileDoc"
+      },
+      "description": "Owner-only multi-file source and asset modules belonging to a Code Studio project."
+    },
+    "/users/{userId}/vaultNotes/{noteId}": {
+      "schema": {
+        "$ref": "#/entities/VaultNoteDoc"
+      },
+      "description": "Owner-only Obsidian-style Markdown notes with internal links and tags."
+    },
+    "/users/{userId}/vaultTasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/VaultTaskDoc"
+      },
+      "description": "Owner-only tasks linked to Obsidian notes or scheduled background runs."
+    },
+    "/users/{userId}/scheduledTasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/ScheduledTaskDoc"
+      },
+      "description": "Owner-only long-term scheduled tasks executed on the server queue."
+    },
+    "/users/{userId}/ecosystemProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/EcosystemProjectDoc" },
+      "description": "Owner-only Workspace projects grouping research, reports, notes, and tasks."
+    },
+    "/users/{userId}/ecosystemReports/{reportId}": {
+      "schema": { "$ref": "#/entities/EcosystemReportDoc" },
+      "description": "Owner-only structured professional reports."
+    },
+    "/users/{userId}/ecosystemWorkflows/{workflowId}": {
+      "schema": { "$ref": "#/entities/EcosystemWorkflowDoc" },
+      "description": "Owner-only reusable multi-step AI workflows."
+    },
+    "/users/{userId}/aiMemoryProfile/{profileId}": {
+      "schema": { "$ref": "#/entities/AiMemoryProfileDoc" },
+      "description": "Owner-only AI memory entries, goals, and active agent preferences."
+    },
+    "/users/{userId}/ecosystemActivityLog/{entryId}": {
+      "schema": { "$ref": "#/entities/EcosystemActivityDoc" },
+      "description": "Owner-only activity log for security and resume history."
+    },
+    "/users/{userId}/hubPlans/{planId}": {
+      "schema": { "$ref": "#/entities/HubPlanDoc" },
+      "description": "Owner-only Morph AI Hub orchestration plans."
+    },
+    "/users/{userId}/personalAgenda/{itemId}": {
+      "schema": { "$ref": "#/entities/PersonalAgendaDoc" },
+      "description": "Owner-only personal agenda items."
+    },
+    "/users/{userId}/financeEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/FinanceEntryDoc" },
+      "description": "Owner-only finance ledger entries."
+    },
+    "/users/{userId}/meetingNotes/{meetingId}": {
+      "schema": { "$ref": "#/entities/MeetingNoteDoc" },
+      "description": "Owner-only meeting transcripts and action items."
+    },
+    "/users/{userId}/dataSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/DataSessionDoc" },
+      "description": "Owner-only saved data analysis sessions."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "run_1795188480541_0f41",
+    "objective": "vá no Gmail e veja o e-mail mais recente",
+    "status": "completed",
+    "summary": " Conta Google Workspace Necessária\n\nPara consultar ou executar ações na tua conta (Gmail, Agenda, Google Drive e Tarefas), liga a tua conta Google usando o botão abaixo.\n\n- Todas as ações de envio, criação ou eliminação pedem confirmação num pop-up antes de se",
+    "alertRead": false,
+    "startedAt": 1795188479569,
+    "sessionId": "verify_ws_1795188480534",
+    "finishedAt": 1795188480569
+  }
+]

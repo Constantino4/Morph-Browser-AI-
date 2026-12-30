@@ -1,0 +1,93 @@
+{
+  "cookies": [
+    {
+      "name": "YSC",
+      "value": "_gZ-TwANF6Q",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://youtube.com",
+      "_crHasCrossSiteAncestor": false
+    },
+    {
+      "name": "VISITOR_PRIVACY_METADATA",
+      "value": "CgJCRRImEiISIAsMDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSosIDU%3D",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1832281092.2254,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://youtube.com",
+      "_crHasCrossSiteAncestor": false
+    },
+    {
+      "name": "PREF",
+      "value": "tz=UTC",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1832713092.965953,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__Secure-YENID",
+      "value": "CoMCCAYStQEBt7mkNgv3DZN5cqRxc1-GXDiDhuQ47Tvabe_nqjlqakzcrG66U7Mew3j-uOrC3bLPvyTLqiO7U_leo5cEHaknv85RwNqYzFD7-4ELF6MAN7iyVZPeUioAxyUQukkPv06XzQ-qzqroXI6DLJS0so8FG1ipzgFtVrn59obdkguE3AVX7JL1mKSk-tXkNmA375kQCK1sXFW7yIZbsOjsrpE3uKlfs5raAX2ZGr801lccv3hkjaFHKAYyRQF2csQZYdBVZ042Olwq1PoyQz7-FlUCDlhQa2TOI9JS5vcYBf1JdEev2kWWDMEGztullxKFI17VUVmTxc3vYRwwZlhXAg",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1832280909.225174,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__Secure-YEC",
+      "value": "CgtYTE5ZQkVFNVFWUSiEx7bZBjIsCgJCRRImEiISIAsMDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSosIDVIAWLhAgreAkNvTUNDQVlTdFFFQnQ3bWtOZ3YzRFpONWNxUnhjMS1HWERpRGh1UTQ3VHZhYmVfbnFqbHFha3pjckc2NlU3TWV3M2otdU9yQzNiTFB2eVRMcWlPN1VfbGVvNWNFSGFrbnY4NVJ3TnFZekZENy00RUxGNk1BTjdpeVZaUGVVaW9BeHlVUXVra1B2MDZYelEtcXpxcm9YSTZETEpTMHNvOEZHMWlwemdGdFZybjU5b2Jka2d1RTNBVlg3SkwxbUtTay10WGtObUEzNzVrUUNLMXNYRlc3eUlaYnNPanNycEUzdUtsZnM1cmFBWDJaR3I4MDFsY2N2M2hramFGSEtBWXlSUUYyY3NRWllkQlZaMDQyT2x3cTFQb3lRejctRmxVQ0RsaFFhMlRPSTlKUzV2Y1lCZjFKZEVldjJrV1dETUVHenR1bGx4S0ZJMTdWVVZtVHhjM3ZZUnd3WmxoWEFn",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1832280908.225343,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__Host-GAPS",
+      "value": "1:6I5SI5lSrLcTwA7w4XgH8pce8Giy1w:inW5UqMSJQ5LCcyZ",
+      "domain": "accounts.google.com",
+      "path": "/",
+      "expires": 1832790966.846246,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "OTZ",
+      "value": "8932116_56_56__56_",
+      "domain": "accounts.google.com",
+      "path": "/",
+      "expires": 1800822968,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://m.youtube.com",
+      "localStorage": [
+        {
+          "name": "ytidb::LAST_RESULT_ENTRY_KEY",
+          "value": "{\"data\":{\"hasSucceededOnce\":true},\"expiration\":1800745092962,\"creation\":1798153092962}"
+        },
+        {
+          "name": "yt-icons-last-purged",
+          "value": "1795906510604"
+        }
+      ]
+    }
+  ]
+}

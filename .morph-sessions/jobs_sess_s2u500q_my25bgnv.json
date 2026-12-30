@@ -1,0 +1,52 @@
+[
+  {
+    "id": "run_1798152815614_zdwi",
+    "objective": "Pesquisa novidades de inteligência artificial hoje",
+    "status": "completed",
+    "summary": "O cenário atual da inteligência artificial está marcado por grandes avanços nos modelos multimodais, agentes autónomos e expansão nas áreas de produtividade, robótica e conformidade regulatória. Grandes empresas como a Google continuam a aprofundar a integraçã",
+    "alertRead": false,
+    "startedAt": 1798152834334,
+    "sessionId": "sess_s2u500q_my25bgnv",
+    "finishedAt": 1798152835334
+  },
+  {
+    "id": "run_1798152803526_98cb",
+    "objective": "oy",
+    "status": "completed",
+    "summary": "Olá! Tudo bem? \n\nDiz-me, em que é que te posso ajudar hoje?",
+    "alertRead": false,
+    "startedAt": 1798152804868,
+    "sessionId": "sess_s2u500q_my25bgnv",
+    "finishedAt": 1798152805868
+  },
+  {
+    "id": "run_1798152298058_zey9",
+    "objective": "Pesquisa novidades de inteligência artificial hoje",
+    "status": "completed",
+    "summary": "Inteligência Artificial: ultimas notícias e novidades\n- OpenAI mira varejo físico com vagas que pagam até US$ 423 mil, diz site\n- Salário de gerente de IA chega a R$ 37 mil no Brasil: veja o que mostram os guias de 2027\n- Sam Altman quer que os EUA limitem o q",
+    "alertRead": false,
+    "startedAt": 1798152484993,
+    "sessionId": "sess_s2u500q_my25bgnv",
+    "finishedAt": 1798152485993
+  },
+  {
+    "id": "run_1798152156289_5z7x",
+    "objective": "Pesquisa novidades de inteligência artificial hoje",
+    "status": "completed",
+    "summary": " Inteligência Artificial: ultimas notícias e novidades\n\n- Secções Principais Observadas: MBA Online Exame | Saint Paul : · OpenAI mira varejo físico com vagas que pagam até US$ 423 mil, diz site · Como dois agentes de IA da dona do ChatGPT decidiram se 'casar'",
+    "alertRead": false,
+    "startedAt": 1798152171342,
+    "sessionId": "sess_s2u500q_my25bgnv",
+    "finishedAt": 1798152172342
+  },
+  {
+    "id": "run_1798152088587_pgev",
+    "objective": "oy",
+    "status": "completed",
+    "summary": "Olá! Tudo bem por aí? Diz-me lá em que é que te posso ajudar hoje.",
+    "alertRead": false,
+    "startedAt": 1798152090782,
+    "sessionId": "sess_s2u500q_my25bgnv",
+    "finishedAt": 1798152091782
+  }
+]

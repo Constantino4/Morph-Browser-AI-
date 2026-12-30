@@ -1,0 +1,174 @@
+{
+  "sessionId": "user_ZgLrBLAOi8OcMVpt6JUFk80j3jv1",
+  "seeded": true,
+  "notes": [
+    {
+      "id": "vnote_1798229815894_2b5359",
+      "title": "Para dares o salto na 12ª classe e preparares-te a rigor (seja para os e",
+      "folder": "Notas",
+      "content": "Para dares o salto na 12ª classe e preparares-te a rigor (seja para os exames finais ou para a transição para o ensino superior), selecionei os melhores e mais conceituados livros de Química disponíveis na internet e utilizados por estudantes de referência. \n\nEles estão divididos por categorias para saberes exatamente qual consultar consoante o teu objetivo:\n\n### 1. Química Geral e de Base (Fundamentos e Resolução de Problemas)\n* **\"Química: A Ciência Central\" (Brown, LeMay, Bursten, Murphy)**\n  * *Porquê escolher:* É considerado a \"bíblia\" da química a nível mundial. Explica os conceitos de forma muito visual, tem excelentes esquemas de termoquímica, cinética, equilíbrio químico e eletroquímica, além de centenas de exercícios resolvidos e propostos.\n* **\"Princípios de Química\" (Atkins & Jones)**\n  * *Porquê escolher:* Ideal para quem quer compreender a lógica por trás das fórmulas. O Atkins tem uma abordagem muito moderna e direta, excelente para consolidar a parte de estrutura atómica e ligações químicas.\n\n### 2. Química Orgânica (O grande foco da 12ª classe)\n* **\"Química Orgânica\" (Solomons & Fryhle / ou Paula Yurkanis Bruice)**\n  * *Porquê escolher:* Na 12ª classe, a química orgânica ganha muito peso (hidrocarbonetos, funções oxigenadas, azotadas, polímeros e biomoléculas). O livro do Solomons explica detalhadamente os mecanismos das reações e a stereoquímica de forma cristalina. A Paula Bruice também é fantástica pela clareza e exemplos práticos do dia a dia.\n\n### 3. Manuais de Apoio Escolar e Resumos Práticos\n* **Coleções de Química para o Ensino Médio / Pré-universitário (como Ricardo Feltre ou USM / Manuais aprovados para o ensino secundário)**\n  * *Porquê escolher:* São ótimos para treinar testes de acordo com o programa escolar padrão, com resumos teóricos rápidos no início de cada capítulo e testes de revisão formativa.\n\nPodes encontrar muitos destes títulos em formato digital em plataformas de partilha académica e bibliotecas digitais abertas (como o *Internet Archive*, *Open Library* ou repositórios universitários de PDF gratuitos).\n\nSe precisares que te ajude a encontrar um tema específico dentro destes livros (como velocidades de reação, equilíbrios iónicos, pilhas e eletrólise ou compostos orgânicos), diz-me qual é o tópico e mergulhamos nele agora mesmo!\n\n#chat",
+      "tags": [
+        "chat"
+      ],
+      "links": [],
+      "pinned": false,
+      "source": "chat",
+      "createdAtMs": 1798229929829,
+      "updatedAtMs": 1798402850447
+    },
+    {
+      "id": "vnote_longterm_1798151652263",
+      "title": "Plano de Longo Prazo",
+      "folder": "Projetos",
+      "content": "# Plano de Longo Prazo\n\nLigado a [[Bem-vindo a Notas e Tarefas]].\n\nTodas as tarefas que agendes para daqui a **3 dias, 10 dias ou em ciclos recorrentes** correm no servidor mesmo com o navegador fechado e geram notas em `#relatorio`.\n\n- [ ] Definir alertas semanais de preços ou mercado #mercado",
+      "tags": [
+        "mercado"
+      ],
+      "links": [
+        "Bem-vindo a Notas e Tarefas"
+      ],
+      "pinned": false,
+      "source": "manual",
+      "createdAtMs": 1798151665337,
+      "updatedAtMs": 1798402850405
+    },
+    {
+      "id": "vnote_longterm_1797976603004",
+      "title": "Plano de Longo Prazo",
+      "folder": "Projetos",
+      "content": "# Plano de Longo Prazo\n\nLigado a [[Bem-vindo a Notas e Tarefas]].\n\nTodas as tarefas que agendes para daqui a **3 dias, 10 dias ou em ciclos recorrentes** correm no servidor mesmo com o navegador fechado e geram notas em `#relatorio`.\n\n- [ ] Definir alertas semanais de preços ou mercado #mercado",
+      "tags": [
+        "mercado"
+      ],
+      "links": [
+        "Bem-vindo a Notas e Tarefas"
+      ],
+      "pinned": false,
+      "source": "manual",
+      "createdAtMs": 1797976852488,
+      "updatedAtMs": 1798402850277
+    },
+    {
+      "id": "vnote_longterm_1798052355518",
+      "title": "Plano de Longo Prazo",
+      "folder": "Projetos",
+      "content": "# Plano de Longo Prazo\n\nLigado a [[Bem-vindo a Notas e Tarefas]].\n\nTodas as tarefas que agendes para daqui a **3 dias, 10 dias ou em ciclos recorrentes** correm no servidor mesmo com o navegador fechado e geram notas em `#relatorio`.\n\n- [ ] Definir alertas semanais de preços ou mercado #mercado",
+      "tags": [
+        "mercado"
+      ],
+      "links": [
+        "Bem-vindo a Notas e Tarefas"
+      ],
+      "pinned": false,
+      "source": "manual",
+      "createdAtMs": 1798052364237,
+      "updatedAtMs": 1798402850258
+    },
+    {
+      "id": "vnote_welcome_1798151652262",
+      "title": "Bem-vindo a Notas e Tarefas",
+      "folder": "Notas",
+      "content": "# Bem-vindo a Notas e Tarefas\n\nEste espaço guarda as tuas **notas persistentes em Markdown**, ligações `[[wikilinks]]`, etiquetas `#tags` e tarefas acionáveis ligadas ao agente.\n\n## Como tirar o máximo proveito\n- Escreve `[[` no editor para ligar notas entre si (ex.: [[Plano de Longo Prazo]]).\n- Usa etiquetas como `#mercado`, `#projeto` ou `#ideias` para filtrar rapidamente.\n- Guarda respostas do Chat com 1 clique ou pede ao agente para ler e criar notas por ti.\n- Liga tarefas agendadas no **Sininho** para gravar relatórios automáticos aqui mesmo quando estiveres offline.\n\n- [ ] Explorar a vista de Ligações e Tarefas à direita #notas\n- [ ] Agendar uma monitorização de longo prazo no servidor #automacao",
+      "tags": [
+        "notas",
+        "automacao"
+      ],
+      "links": [
+        "wikilinks",
+        "Plano de Longo Prazo"
+      ],
+      "pinned": true,
+      "source": "manual",
+      "createdAtMs": 1798151665301,
+      "updatedAtMs": 1798402850228
+    },
+    {
+      "id": "vnote_welcome_1797976603003",
+      "title": "Bem-vindo a Notas e Tarefas",
+      "folder": "Notas",
+      "content": "# Bem-vindo a Notas e Tarefas\n\nEste espaço guarda as tuas **notas persistentes em Markdown**, ligações `[[wikilinks]]`, etiquetas `#tags` e tarefas acionáveis ligadas ao agente.\n\n## Como tirar o máximo proveito\n- Escreve `[[` no editor para ligar notas entre si (ex.: [[Plano de Longo Prazo]]).\n- Usa etiquetas como `#mercado`, `#projeto` ou `#ideias` para filtrar rapidamente.\n- Guarda respostas do Chat com 1 clique ou pede ao agente para ler e criar notas por ti.\n- Liga tarefas agendadas no **Sininho** para gravar relatórios automáticos aqui mesmo quando estiveres offline.\n\n- [ ] Explorar a vista de Ligações e Tarefas à direita #notas\n- [ ] Agendar uma monitorização de longo prazo no servidor #automacao",
+      "tags": [
+        "notas",
+        "automacao"
+      ],
+      "links": [
+        "wikilinks",
+        "Plano de Longo Prazo"
+      ],
+      "pinned": true,
+      "source": "manual",
+      "createdAtMs": 1797976852411,
+      "updatedAtMs": 1798402850134
+    },
+    {
+      "id": "vnote_welcome_1798052355517",
+      "title": "Bem-vindo a Notas e Tarefas",
+      "folder": "Notas",
+      "content": "# Bem-vindo a Notas e Tarefas\n\nEste espaço guarda as tuas **notas persistentes em Markdown**, ligações `[[wikilinks]]`, etiquetas `#tags` e tarefas acionáveis ligadas ao agente.\n\n## Como tirar o máximo proveito\n- Escreve `[[` no editor para ligar notas entre si (ex.: [[Plano de Longo Prazo]]).\n- Usa etiquetas como `#mercado`, `#projeto` ou `#ideias` para filtrar rapidamente.\n- Guarda respostas do Chat com 1 clique ou pede ao agente para ler e criar notas por ti.\n- Liga tarefas agendadas no **Sininho** para gravar relatórios automáticos aqui mesmo quando estiveres offline.\n\n- [ ] Explorar a vista de Ligações e Tarefas à direita #notas\n- [ ] Agendar uma monitorização de longo prazo no servidor #automacao",
+      "tags": [
+        "notas",
+        "automacao"
+      ],
+      "links": [
+        "wikilinks",
+        "Plano de Longo Prazo"
+      ],
+      "pinned": true,
+      "source": "manual",
+      "createdAtMs": 1798052364210,
+      "updatedAtMs": 1798402850098
+    },
+    {
+      "id": "vnote_1798332314709_35464c",
+      "title": "Com certeza! Com o teu \"Sim, Sim\" autorizado, vou avançar agora mesmo.",
+      "folder": "Notas",
+      "content": "Com certeza! Com o teu \"Sim, Sim\" autorizado, vou avançar agora mesmo.\n\nVou abrir o navegador integrado, aceder à Amazon Brasil com a tua conta (`filomenaboneze4@gmail.com`), entrar na página dos **Mais Vendidos** e gerar os teus links oficiais já com a tua tag de afiliada embutida. \n\nDá-me só uns segundos para processar isso nos bastidores e já te devolvo os links prontos a partilhar! 🚀\n\n#chat",
+      "tags": [
+        "chat"
+      ],
+      "links": [],
+      "pinned": false,
+      "source": "chat",
+      "createdAtMs": 1798332318394,
+      "updatedAtMs": 1798402802258
+    }
+  ],
+  "tasks": [
+    {
+      "id": "vtask_welcome_1798151652262",
+      "title": "Explorar o painel de ligações e tarefas em Notas e Tarefas",
+      "completed": false,
+      "priority": "medium",
+      "noteId": "vnote_welcome_1798151652262",
+      "tags": [
+        "notas"
+      ],
+      "createdAtMs": 1798151665366,
+      "updatedAtMs": 1798402850683
+    },
+    {
+      "id": "vtask_welcome_1797976603003",
+      "title": "Explorar o painel de ligações e tarefas em Notas e Tarefas",
+      "completed": false,
+      "priority": "medium",
+      "noteId": "vnote_welcome_1797976603003",
+      "tags": [
+        "notas"
+      ],
+      "createdAtMs": 1797976852519,
+      "updatedAtMs": 1798402850610
+    },
+    {
+      "id": "vtask_welcome_1798052355517",
+      "title": "Explorar o painel de ligações e tarefas em Notas e Tarefas",
+      "completed": false,
+      "priority": "medium",
+      "noteId": "vnote_welcome_1798052355517",
+      "tags": [
+        "notas"
+      ],
+      "createdAtMs": 1798052364259,
+      "updatedAtMs": 1798402850512
+    }
+  ]
+}

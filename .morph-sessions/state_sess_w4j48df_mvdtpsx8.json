@@ -1,0 +1,149 @@
+{
+  "cookies": [
+    {
+      "name": "glb_uid",
+      "value": "cF00sYJVa0A-Dj-klDo6-zQ-yGbO2Q-UZYEGL7MpenY=",
+      "domain": ".globo.com",
+      "path": "/",
+      "expires": 1827851596.602799,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "glb_uid_jwt",
+      "value": "",
+      "domain": ".globo.com",
+      "path": "/",
+      "expires": 1827851596.6029,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "__Secure-YENID",
+      "value": "Cv0BCAYSrwEBt7mkNuvMW_m1MWHyC6BslKaRnyLg-Hh93fpLmCFoss3J3OGhnJ8PnaW7GofPwrUfdkCokLRnJRtaHZdxHqG6U0pqbdI-lFbamO5NtcJJjL2fqn2dfbhILIWyNzQ6KFFES8Fm15kXhz6cjQyKMaSi58wr1mJ2gLgc3giCv9wdZlMm5HkiqnLP5dQBJ4ZAXUk9wW1x2rUlMalxzzycBFX1jSCisWL0pKUeSnG5uBF3KAYyRQF2csQZjhO2PRG1d4gNkSqWXB9wzrp7TejnScIFsKqauQhDJ2ghCHrGYKp8UljIT-Wy6l1UWEiDlDSvTpXI4Do6exUOAg",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1830423278.698438,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "YSC",
+      "value": "fSU64-8fh-Q",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://youtube.com",
+      "_crHasCrossSiteAncestor": false
+    },
+    {
+      "name": "__Secure-YEC",
+      "value": "CgtuM0xLVlBiaF9rYyjulMXYBjIsCgJCRRImEiISIAsMDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSosICZIAWLZAgrWAkN2MEJDQVlTcndFQnQ3bWtOdXZNV19tMU1XSHlDNkJzbEthUm55TGctSGg5M2ZwTG1DRm9zczNKM09HaG5KOFBuYVc3R29mUHdyVWZka0Nva0xSbkpSdGFIWmR4SHFHNlUwcHFiZEktbEZiYW1PNU50Y0pKakwyZnFuMmRmYmhJTElXeU56UTZLRkZFUzhGbTE1a1hoejZjalF5S01hU2k1OHdyMW1KMmdMZ2MzZ2lDdjl3ZFpsTW01SGtpcW5MUDVkUUJKNFpBWFVrOXdXMXgyclVsTWFseHp6eWNCRlgxalNDaXNXTDBwS1VlU25HNXVCRjNLQVl5UlFGMmNzUVpqaE8yUFJHMWQ0Z05rU3FXWEI5d3pycDdUZWpuU2NJRnNLcWF1UWhESjJnaENIckdZS3A4VWxqSVQtV3k2bDFVV0VpRGxEU3ZUcFhJNERvNmV4VU9BZw%3D%3D",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1830423277.698567,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "VISITOR_PRIVACY_METADATA",
+      "value": "CgJCRRImEiISIAsMDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSosICY%3D",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1830423278.698641,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://youtube.com",
+      "_crHasCrossSiteAncestor": false
+    },
+    {
+      "name": "PREF",
+      "value": "tz=UTC",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1830855279.532225,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "referrer",
+      "value": "none",
+      "domain": "mapcarta.com",
+      "path": "/",
+      "expires": 1827836122.585168,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "WMF-Uniq",
+      "value": "tUHUrDRkd8Phbb2kiCQ-FgQrAAEBAFvdHiU1aeAvevRNZ9EAidJGrhdZ1lDrECtf",
+      "domain": ".upload.wikimedia.org",
+      "path": "/",
+      "expires": 1827792224.765344,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "verify",
+      "value": "5135303186",
+      "domain": "mapcarta.com",
+      "path": "/",
+      "expires": 1827836378.823943,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://mapcarta.com",
+      "localStorage": [
+        {
+          "name": "hasexit",
+          "value": "0;1796386522769"
+        }
+      ]
+    },
+    {
+      "origin": "https://m.youtube.com",
+      "localStorage": [
+        {
+          "name": "ytidb::LAST_RESULT_ENTRY_KEY",
+          "value": "{\"data\":{\"hasSucceededOnce\":true},\"expiration\":1798887282415,\"creation\":1796295282415}"
+        },
+        {
+          "name": "yt-icons-last-purged",
+          "value": "1788605679798"
+        }
+      ]
+    },
+    {
+      "origin": "https://extra.globo.com",
+      "localStorage": [
+        {
+          "name": "isPushNotificationsEnabled",
+          "value": "false"
+        },
+        {
+          "name": "isOptedOut",
+          "value": "false"
+        },
+        {
+          "name": "os_pageViews",
+          "value": "1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "cookies": [
+    {
+      "name": "",
+      "value": "test",
+      "domain": "veja.abril.com.br",
+      "path": "/noticias-sobre/inteligencia-artificial",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "___nrbic",
+      "value": "2|tqkn34|tqkn34|tqkn34|588affe7-b417-4bb9-a1d4-179bc730f309|%5B%5D|true|1|https%3A%2F%2Fexame.com%2Finteligencia-artificial%2F|||true||",
+      "domain": ".exame.com",
+      "path": "/",
+      "expires": 1813704160,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "compass_uid",
+      "value": "9ebb105a-7c5b-422d-9deb-b5b44e5ac1b8",
+      "domain": ".exame.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "___nrbi",
+      "value": "2|tqkn34|9ebb105a-7c5b-422d-9deb-b5b44e5ac1b8|%5B%5B%22mrfExperiment_AB%22%2C%222%22%5D%2C%5B%22mrfExperiment_AB-CGI%22%2C%221%22%5D%5D|tqkn34|1||0||",
+      "domain": ".exame.com",
+      "path": "/",
+      "expires": 1813704160,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "347_u",
+      "value": "9ebb105a-7c5b-422d-9deb-b5b44e5ac1b8",
+      "domain": ".newsroom.bi",
+      "path": "/",
+      "expires": 1813704160.763656,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "347_s",
+      "value": "588affe7-b417-4bb9-a1d4-179bc730f309",
+      "domain": ".newsroom.bi",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "347_lv",
+      "value": "null",
+      "domain": ".newsroom.bi",
+      "path": "/",
+      "expires": 1800744160.763794,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "347_ut",
+      "value": "0",
+      "domain": ".newsroom.bi",
+      "path": "/",
+      "expires": 1800744160.763821,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "prism_91053034",
+      "value": "2fdd960b-94df-42af-b246-21547db93641",
+      "domain": "prism.app-us1.com",
+      "path": "/",
+      "expires": 1800744160.88933,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "prism_91053034",
+      "value": "2fdd960b-94df-42af-b246-21547db93641",
+      "domain": ".exame.com",
+      "path": "/",
+      "expires": 1800744160,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "exame_anonymous_id",
+      "value": "074676c1-a26a-4f3c-980c-d4ca82e04b89",
+      "domain": ".tracker.infra.exame.com",
+      "path": "/",
+      "expires": 1813931260.726351,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "AdoptConsent",
+      "value": "N4Ig7gpgRgzglgFwgSQCIgFwigQwMYAMAnAGwBMRAtACbQCslALAIwBmZlRjEElrjrArSLsiUEiAA0IAG5x4CAPYAnZNUwgAHAUbk87SgGYhrJswgMczKM0p0SRalFYQA7LgITpigA4JkAHYAKjgA5jCYANoAut5+APIArggh4VGxIHiKATAQAf7qWDgAwgBKQQDimlIgEDJ5KQCePhAaYJpQcAASAF4QAHI1WTkNAGoQyvDZmIaa0ok+1DhI1ACCCBpkBGQklMwcZIxBZGQYjKcsAHR09gBaIAC+QA=",
+      "domain": ".exame.com",
+      "path": "/",
+      "expires": 1803336161,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "AdoptVisitorId",
+      "value": "BwBgLAbATAxgZlAtAZhAEzosBGApgVkQENsAjbRfCATjVLlwHZSiQIg=",
+      "domain": ".exame.com",
+      "path": "/",
+      "expires": 1803336461,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "nadz_dailyVisits",
+      "value": "1",
+      "domain": "www.cnnbrasil.com.br",
+      "path": "/",
+      "expires": 1798243199,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_parsely_session",
+      "value": "{%22sid%22:1%2C%22surl%22:%22https://veja.abril.com.br/noticias-sobre/inteligencia-artificial/%22%2C%22sref%22:%22%22%2C%22sts%22:1798152171151%2C%22slts%22:0}",
+      "domain": ".abril.com.br",
+      "path": "/",
+      "expires": 1798154586,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_parsely_visitor",
+      "value": "{%22id%22:%22pid=4f771db3cde9ed804e0342bb60486a25%22%2C%22session_count%22:1%2C%22last_session_ts%22:1798152171151}",
+      "domain": ".abril.com.br",
+      "path": "/",
+      "expires": 1832316786,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "compass_uid",
+      "value": "b70e56b8-6869-45df-83f4-17a134f1b6a6",
+      "domain": ".abril.com.br",
+      "path": "/",
+      "expires": 1813704787,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "3166_u",
+      "value": "b70e56b8-6869-45df-83f4-17a134f1b6a6",
+      "domain": ".newsroom.bi",
+      "path": "/",
+      "expires": 1813704817.179132,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "3166_s",
+      "value": "206d898b-41fb-454f-b3d8-ccc0948e7c2c",
+      "domain": ".newsroom.bi",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "3166_lv",
+      "value": "null",
+      "domain": ".newsroom.bi",
+      "path": "/",
+      "expires": 1800744817.179299,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "3166_ut",
+      "value": "0",
+      "domain": ".newsroom.bi",
+      "path": "/",
+      "expires": 1800744817.17932,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "abril_exec_pushNews",
+      "value": "true",
+      "domain": ".abril.com.br",
+      "path": "/",
+      "expires": 1798239187,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "___nrbi",
+      "value": "2|tqkn3f|b70e56b8-6869-45df-83f4-17a134f1b6a6|%5B%5B%22mrfExperiment_TestRelacionadas%22%2C%221%22%5D%2C%5B%22mrfExperiment_DO3oWoJuRL6Xr7Rru5bpGQ%22%2C%22b037f648-03f3-487f-a3ed-2da97e340409%22%5D%2C%5B%22mrfExperiment_PZ9SwZD2TYSYVO1masXCTQ%22%2C%221%22%5D%5D|tqkn3f|1||0||",
+      "domain": ".abril.com.br",
+      "path": "/",
+      "expires": 1813704787,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "permutive-id",
+      "value": "16bb34c4-5855-4aba-82ab-e4fb3d72521e",
+      "domain": ".abril.com.br",
+      "path": "/",
+      "expires": 1813877587,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "pxid",
+      "value": "1061fee9-80d6-45e7-8205-b352be46a9a9",
+      "domain": ".3e28a662-3f1b-4a03-b3e0-83740dfc78fd.prmutv.co",
+      "path": "/",
+      "expires": 1805928171.472457,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "YSC",
+      "value": "mMjzxDncKu4",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://abril.com.br",
+      "_crHasCrossSiteAncestor": true
+    },
+    {
+      "name": "VISITOR_INFO1_LIVE",
+      "value": "HQzyX3RjVK0",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1813704258.76996,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://abril.com.br",
+      "_crHasCrossSiteAncestor": true
+    },
+    {
+      "name": "VISITOR_PRIVACY_METADATA",
+      "value": "CgJCRRImEiISIAsMDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSosIC8%3D",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1813704258.769985,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://abril.com.br",
+      "_crHasCrossSiteAncestor": true
+    },
+    {
+      "name": "___nrbic",
+      "value": "2|tqknkj|tqkn3f|tqkn3f|206d898b-41fb-454f-b3d8-ccc0948e7c2c|%5B%5D|true|4|https%3A%2F%2Fveja.abril.com.br%2Fnoticias-sobre%2Finteligencia-artificial%2F|||true||",
+      "domain": ".abril.com.br",
+      "path": "/",
+      "expires": 1813704787,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__Secure-YNID",
+      "value": "Cv4BCAUSsAEBrdpOCeKn1i_1_YXJ0bAdgcmqnD2J4hVRbssPGeV0d0BeqGNvgbIQzq2UWv-eVASJ09fysPc77tEfG_ZXOj9NT4VDnVAO4N6IwG32xkg1qGWEIsUXz0R1n-gwEBZijZKN0WXuTZiEbfw7b5JS_zD_75w_YKV_iVP3WTZ5NtC4e9dYralp16_2QAenRp9gwa51m-NQDpCgx5cOJYrPQMm4PQy10kiY0B1Crk0nGhVxcygFMkUBzx8w6sHIpHp6RwsYg82NmjxoZb_MAW2-WVPGBkLUUk4M7Cs5whPbgybKihObFK0ixsZjYBcNPXmlIs01Q_dEUZohDQk",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1813704258.025375,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://abril.com.br",
+      "_crHasCrossSiteAncestor": true
+    },
+    {
+      "name": "__Secure-ROLLOUT_TOKEN",
+      "value": "CMmUnK_0wcGlDBDUiIqVj-2YAxiOwO-Ske2YAw%3D%3D",
+      "domain": ".youtube.com",
+      "path": "/",
+      "expires": 1813704791.025517,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://abril.com.br",
+      "_crHasCrossSiteAncestor": true
+    },
+    {
+      "name": "datadome",
+      "value": "vm3RKTLajtRIR0BIos4IC8oDGADe_5IwI0NPQIF66IRLyukhKp6DGbcS8LRQIQFMLcqgZ1ykBv3J_2y_fv5gSigv2zZhCOhp3LTr1gHQTxTNwotTdhKD8svzc5OTL3fZ",
+      "domain": ".reuters.com",
+      "path": "/",
+      "expires": 1829688823.904362,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://veja.abril.com.br",
+      "localStorage": [
+        {
+          "name": "permutive-data-queries",
+          "value": "{\"event-source-id\":\"ae3c6918-a835-4584-8d3b-81adf0b658e7\"}"
+        },
+        {
+          "name": "permutive-session",
+          "value": "{\"session_id\":\"efd092da-eae8-46fa-903a-f70daa5765b0\",\"last_updated\":\"2026-12-24T22:53:07.208Z\",\"hasChanged\":false}"
+        },
+        {
+          "name": "marfeel-sdk-store",
+          "value": "eyJjcmVhdGlvbiI6MTc5ODE1MjE3MTIzNywidXBkYXRlIjoxNzk4MTUyNzg3MTU5LCJlbnRyaWVzIjp7ImNyb3VwaWVyLWV4cGVyaWVuY2VzLWNvdW50LWVudHJ5Ijp7IkFDX1NjbWg5SzFEVFoyZ2ZoUktsLWYxNmciOnsiMjAyNiI6eyIxMSI6eyIyNCI6eyJpbXByZXNzaW9uIjo0LCJjbG9zZSI6MH0sInRvdGFsIjp7ImltcHJlc3Npb24iOjQsImNsb3NlIjowfX0sInRvdGFsIjp7ImltcHJlc3Npb24iOjQsImNsb3NlIjowfSwidzUyIjp7ImltcHJlc3Npb24iOjQsImNsb3NlIjowfX0sInRvdGFsIjp7ImltcHJlc3Npb24iOjQsImNsb3NlIjowfSwibGFzdCI6eyJpbXByZXNzaW9uIjoxNzk4MTUyNzg3MDc0LCJjbG9zZSI6MH19fSwiY3JvdXBpZXItZXhwZXJpbWVudC1ncm91cC1lbnRyeSI6eyJleHBlcmltZW50cyI6eyJETzNvV29KdVJMNlhyN1JydTVicEdRIjoiYjAzN2Y2NDgtMDNmMy00ODdmLWEzZWQtMmRhOTdlMzQwNDA5IiwiUFo5U3daRDJUWVNZVk8xbWFzWENUUSI6IjEiLCJ1c2VyIjoyNC44MDI1MTczNzg3MDI3Nn19fX0="
+        },
+        {
+          "name": "permutive-app",
+          "value": "{\"eventPublication\":{\"eventUpload\":[]},\"core\":{\"activations\":{\"dfp\":[\"207294\",\"224943\",\"224946\",\"adv\"],\"dfp_contextual\":[]},\"cohorts\":{\"all\":[\"10000023\",\"10000035\",\"10000786\",\"207294\",\"224943\",\"224946\",\"adv\",\"dmcf\",\"dmcg\",\"bhnl\",\"bgzb\",\"bhnm\",\"cur\",\"adv\",\"dnlr\",\"ewbo\",\"ewes\",\"ewes\"]},\"stateMigrated\":true},\"metricContext\":{\"session_count\":{\"scope\":\"16bb34c4-5855-4aba-82ab-e4fb3d72521e\",\"lastValue\":\"efd092da-eae8-46fa-903a-f70daa5765b0\",\"count\":1},\"session_init_count\":{\"scope\":\"16bb34c4-5855-4aba-82ab-e4fb3d72521e,efd092da-eae8-46fa-903a-f70daa5765b0\",\"lastValue\":\"0.21653871187100326\",\"count\":4},\"session_view_count\":{\"scope\":\"16bb34c4-5855-4aba-82ab-e4fb3d72521e,efd092da-eae8-46fa-903a-f70daa5765b0\",\"lastValue\":\"6e967d01-d803-4368-8014-6fccac0a3961\",\"count\":4}},\"sdkql\":{},\"strategicPartnerships\":{},\"mediaAndEntertainment\":{},\"advertisers\":{}}"
+        },
+        {
+          "name": "permutive-consent",
+          "value": "{\"opt_in\":true,\"token\":\"permutive-consent\"}"
+        },
+        {
+          "name": "_psegs",
+          "value": "[10000023,10000035,10000786,207294,224943,224946]"
+        },
+        {
+          "name": "_pcrprs",
+          "value": "[\"adv\"]"
+        },
+        {
+          "name": "_pssps",
+          "value": "{\"cohorts\":[\"bhnl\",\"bgzb\",\"bhnm\",\"cur\",\"adv\",\"dnlr\",\"ewbo\",\"ewes\",\"ewes\"],\"ssps\":[\"openx\",\"pubmatic\",\"appnexus\",\"ix\",\"msft\"]}"
+        },
+        {
+          "name": "permutive-data-misc",
+          "value": "{\"identities\":{\"pxid\":{\"value\":\"1061fee9-80d6-45e7-8205-b352be46a9a9\",\"expiry\":1798239187222},\"appnexus\":{\"expiry\":1798239187222}},\"metricsEnabled\":true,\"pubmatic\":\"2026-12-24T22:53:07.643Z\"}"
+        },
+        {
+          "name": "permutive-id",
+          "value": "16bb34c4-5855-4aba-82ab-e4fb3d72521e"
+        },
+        {
+          "name": "permutive-prebid-rtd",
+          "value": "{\"acBidders\":[]}"
+        },
+        {
+          "name": "_pdfps",
+          "value": "[\"207294\",\"224943\",\"224946\",\"adv\"]"
+        }
+      ]
+    },
+    {
+      "origin": "https://exame.com",
+      "localStorage": [
+        {
+          "name": "marfeel-sdk-store",
+          "value": "eyJjcmVhdGlvbiI6MTc5ODE1MjE2MDY4NCwidXBkYXRlIjoxNzk4MTUyMTYwNzcxLCJlbnRyaWVzIjp7ImNyb3VwaWVyLWV4cGVyaW1lbnQtZ3JvdXAtZW50cnkiOnsiZXhwZXJpbWVudHMiOnsidXNlciI6MzMuMDQ2ODYyOTI1NDAyODJ9fX19"
+        },
+        {
+          "name": "AdoptConsent",
+          "value": "N4Ig7gpgRgzglgFwgSQCIgFwigQwMYAMAnAGwBMRAtACbQCslALAIwBmZlRjEElrjrArSLsiUEiAA0IAG5x4CAPYAnZNUwgAHAUbk87SgGYhrJswgMczKM0p0SRalFYQA7LgITpigA4JkAHYAKjgA5jCYANoAut5+APIArggh4VGxIHiKATAQAf7qWDgAwgBKQQDimlIgEDJ5KQCePhAaYJpQcAASAF4QAHI1WTkNAGoQyvDZmIaa0ok+1DhI1ACCCBpkBGQklMwcZIxBZGQYjKcsAHR09gBaIAC+QA="
+        },
+        {
+          "name": "pnews_firstVisit",
+          "value": "1798152160898"
+        },
+        {
+          "name": "__rm_sid__",
+          "value": "1798152160708726"
+        },
+        {
+          "name": "pnews_isSubscribed",
+          "value": "false"
+        },
+        {
+          "name": "pnews_debug",
+          "value": "false"
+        },
+        {
+          "name": "__rm_sid_ts__",
+          "value": "1798152462495"
+        },
+        {
+          "name": "pnews_geo_tags",
+          "value": "{\"countryCode\":\"BE\",\"stateCode\":\"BRU\",\"stateName\":\"Brussels Capital\",\"cityName\":\"Brussels\"}"
+        },
+        {
+          "name": "AdoptVisitorId",
+          "value": "BwBgLAbATAxgZlAtAZhAEzosBGApgVkQENsAjbRfCATjVLlwHZSiQIg="
+        },
+        {
+          "name": "pnews_pnid",
+          "value": "\"37a2915f-af53-4e79-b7c8-d808dfc1a8ee_0d7a5a45-cab5-4101-9ed0-017844d47eb4\""
+        }
+      ]
+    },
+    {
+      "origin": "https://www.cnnbrasil.com.br",
+      "localStorage": [
+        {
+          "name": "__rm_sid_ts__",
+          "value": "1798152459932"
+        },
+        {
+          "name": "site_cnnbrasil:ppid",
+          "value": "{\"id\":\"1f1ffeb5-5093-6420-bfaa-cd0e8f7e3ffc\"}"
+        },
+        {
+          "name": "__rm_sid__",
+          "value": "1798152163765356"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "cred_d4f992177e07b5",
+    "entryType": "bank_account",
+    "domain": "millenniumbcp.pt",
+    "rootDomain": "millenniumbcp.pt",
+    "label": "millenniumbcp.pt",
+    "accountHint": "PT50 •••• 0123",
+    "trusted": false,
+    "ciphertext": "i/ZuovtRnBLgcugKCFomQ1DApbKgc8p6K6ZkQfKdWHOLhEAJrcP8XVW9nsIJKFDCFqwHXEeY21u1tFme6EOveHdMYmjaEmlIEnjbjexmA49dZ5A1IyeO7SgCvDiBqpTUbtAHYJ4+bVUCVyv1HJ+QKQ3xU1o4OsK2t11yKk/2hkOVvuUP5x/mUp/26Jh0stRBx19P4sNvDbMS2P4zAmasrYl4eA==",
+    "iv": "gDtv53lB8YeXEk/p",
+    "authTag": "QfvWGAJekWi/KmCSRI/IkQ==",
+    "lastUsedAt": 1797426624006,
+    "createdAtMs": 1797426623890,
+    "updatedAtMs": 1797426623890
+  }
+]

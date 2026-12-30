@@ -1,0 +1,29 @@
+[
+  {
+    "name": "SEARCH_SAMESITE",
+    "value": "CgQIrKIB",
+    "domain": "google.com",
+    "path": "/",
+    "expires": 1811021696000,
+    "httpOnly": false,
+    "secure": false
+  },
+  {
+    "name": "AEC",
+    "value": "Aaa9EJpQHZSM_CmL2p6avVFkW0g2xIwGd2hamQ12b71JvJZ6I0QR_Kvm5iQ",
+    "domain": "google.com",
+    "path": "/",
+    "expires": 1811021696000,
+    "httpOnly": true,
+    "secure": true
+  },
+  {
+    "name": "__Secure-ENID",
+    "value": "CpICCAISxAEBY3DFegw9nQVQlWA2nMkBc5OoExDMcL9vQouf9xEpMiqWxbBWVqIGbSNJACbEgvEBCOLbQQt3yfzu1fm45dMRzo3bGJ5HH5Mb3s1P_ggQJOXLG8_ppEVCLh9b6EPGr2Hsc6UPA-vCG6KaZlM9ArpyHJ4FLXRaq1zPkMNbPVZpZdMDl3hgrBANRbL8iCPbtP2xcEyudTaC2npaXMm8tzQ5zh1u4OaFWgreS2WqgmOk8crHQIpHF__NCVOG_R96aYKhQojzKAIyRQH7CPxqLFTyY_l822lq7tyF7FO9OCwrM67L_rSCFjUxJq_U0JKCG0TSggjfXWkGddZfS5E7HF5QNdpE7wzFZnItQlouDQ",
+    "domain": "google.com",
+    "path": "/",
+    "expires": 1829656394000,
+    "httpOnly": true,
+    "secure": true
+  }
+]

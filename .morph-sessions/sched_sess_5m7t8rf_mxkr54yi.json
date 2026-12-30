@@ -1,0 +1,18 @@
+{
+  "sessionId": "sess_5m7t8rf_mxkr54yi",
+  "tasks": [
+    {
+      "id": "stask_1797100346290_96ab0e",
+      "title": "Monitorizar preços GPU 10d",
+      "objective": "Analisar referências e preços do mercado daqui a 10 dias",
+      "mode": "once",
+      "runAtMs": 1797964320000,
+      "intervalMinutes": 0,
+      "status": "scheduled",
+      "saveToVault": true,
+      "runCount": 0,
+      "createdAtMs": 1797100346290,
+      "updatedAtMs": 1797100346290
+    }
+  ]
+}

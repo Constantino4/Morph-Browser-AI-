@@ -1,0 +1,228 @@
+{
+  "sessionId": "sess_z7ma01y_mwuqan34",
+  "googleIdentity": {
+    "email": "",
+    "autoSignInWithGoogle": true,
+    "confirmNewAccountSignup": true,
+    "socialDirectSend": true,
+    "updatedAt": 1795526796874
+  },
+  "bridge": {
+    "secretToken": "mph_072ca94749b390b124b7ec878e86d5893d956cf2afde01fd",
+    "connected": false,
+    "outboundWebhookUrl": ""
+  },
+  "plugins": {
+    "telegramBotToken": "",
+    "telegramDefaultChatId": "",
+    "customWebhookUrl": "",
+    "customWebhookLabel": "Automação n8n / Make",
+    "rssFeeds": []
+  },
+  "browserPrefs": {
+    "theme": "dark",
+    "wallpaper": "graphite-minimal",
+    "tabLayout": "list",
+    "searchEngine": "google",
+    "adBlockEnabled": true,
+    "trackerBlockEnabled": true,
+    "antiFingerprintEnabled": true,
+    "lowMemoryMode": true,
+    "enabledExtensions": [
+      "ext_shield_plus",
+      "ext_page_summary",
+      "ext_translator",
+      "ext_video_summary",
+      "ext_doc_reader",
+      "ext_rss",
+      "ext_android"
+    ],
+    "homeShortcuts": [
+      {
+        "id": "hs_google",
+        "label": "Google",
+        "url": "https://www.google.com"
+      },
+      {
+        "id": "hs_wiki",
+        "label": "Wikipédia",
+        "url": "https://pt.wikipedia.org"
+      },
+      {
+        "id": "hs_youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com"
+      },
+      {
+        "id": "hs_github",
+        "label": "GitHub",
+        "url": "https://github.com"
+      }
+    ],
+    "updatedAt": 1795526796874
+  },
+  "extensions": [
+    {
+      "id": "ext_shield_plus",
+      "name": "Escudo Anti-Anúncios & Rastreadores",
+      "description": "Bloqueia scripts de publicidade, telemetria invasiva e protege contra fingerprinting.",
+      "category": "privacy",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "webRequestBlocking",
+        "privacy"
+      ],
+      "version": "2.1.0"
+    },
+    {
+      "id": "ext_page_summary",
+      "name": "Resumo de Páginas & Artigos IA",
+      "description": "Extrai pontos-chave, tabelas comparativas e explicações de qualquer página aberta.",
+      "category": "ai",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ],
+      "version": "1.8.0"
+    },
+    {
+      "id": "ext_translator",
+      "name": "Tradutor Contextual Instantâneo",
+      "description": "Traduz páginas, artigos técnicos e termos mantendo estrutura e clareza em Português.",
+      "category": "ai",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "activeTab"
+      ],
+      "version": "1.4.2"
+    },
+    {
+      "id": "ext_video_summary",
+      "name": "Resumo de Vídeos & Multimédia",
+      "description": "Analisa capítulos, descrições e transcrições públicas de vídeos no YouTube e web.",
+      "category": "ai",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "activeTab",
+        "mediaMetadata"
+      ],
+      "version": "1.3.0"
+    },
+    {
+      "id": "ext_doc_reader",
+      "name": "Leitor de PDFs & Documentos",
+      "description": "Lê e resume documentos PDF, texto e links web diretamente sem autenticação.",
+      "category": "productivity",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "tabs",
+        "downloads"
+      ],
+      "version": "1.2.5"
+    },
+    {
+      "id": "ext_telegram",
+      "name": "Telegram Bot Messenger",
+      "description": "Envia resumos, alertas e mensagens programadas através do teu Bot Telegram.",
+      "category": "integration",
+      "installed": true,
+      "enabled": false,
+      "permissions": [
+        "notifications",
+        "externalWebhook"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "id": "ext_rss",
+      "name": "Monitor RSS & Feeds",
+      "description": "Acompanha blogs, notícias e atualizações em tempo real com resumo automático.",
+      "category": "productivity",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "alarms",
+        "network"
+      ],
+      "version": "1.0.4"
+    },
+    {
+      "id": "ext_webhook",
+      "name": "Automação Webhook (n8n / Make)",
+      "description": "Dispara fluxos externos no n8n, Make ou Home Assistant com payload estruturado.",
+      "category": "integration",
+      "installed": false,
+      "enabled": false,
+      "permissions": [
+        "externalWebhook"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "ext_android",
+      "name": "Ponte Android 24h",
+      "description": "Recebe notificações do telemóvel e envia comandos remotos em tempo real.",
+      "category": "integration",
+      "installed": true,
+      "enabled": true,
+      "permissions": [
+        "notifications",
+        "deviceBridge"
+      ],
+      "version": "2.0.0"
+    }
+  ],
+  "shortcuts": [
+    {
+      "id": "sc_resumir_aba",
+      "slash": "/resumir-aba",
+      "title": "Resumir Página Ativa",
+      "description": "Sintetiza os pontos principais e dados importantes da aba aberta.",
+      "promptTemplate": "Analisa a página atualmente aberta, lê o conteúdo visível e faz um resumo executivo estruturado em português com os pontos principais e factos verificados.",
+      "createdAt": 1795526796874,
+      "updatedAt": 1795526796874
+    },
+    {
+      "id": "sc_traduzir_pt",
+      "slash": "/traduzir-pt",
+      "title": "Traduzir para Português",
+      "description": "Traduz o conteúdo principal da aba aberta para Português claro.",
+      "promptTemplate": "Traduz integralmente e de forma natural para Português os títulos e o conteúdo principal da página atualmente aberta, preservando termos técnicos importantes.",
+      "createdAt": 1795526796874,
+      "updatedAt": 1795526796874
+    },
+    {
+      "id": "sc_comparar_abas",
+      "slash": "/comparar-abas",
+      "title": "Comparar Abas Abertas",
+      "description": "Cruza dados de todos os separadores abertos numa tabela comparativa.",
+      "promptTemplate": "Lê todos os separadores atualmente abertos no navegador, cruza as informações, preços, especificações ou pontos-chave de cada aba e apresenta uma tabela Markdown comparativa com recomendação.",
+      "createdAt": 1795526796874,
+      "updatedAt": 1795526796874
+    },
+    {
+      "id": "sc_auditar_privacidade",
+      "slash": "/auditar-privacidade",
+      "title": "Auditar Privacidade da Página",
+      "description": "Verifica anúncios/rastreadores bloqueados, cookies ativos e regras do domínio.",
+      "promptTemplate": "Faz uma auditoria completa de privacidade, rastreadores, cookies ativos e reputação de segurança da página aberta e resume as medidas de proteção recomendadas.",
+      "createdAt": 1795526796874,
+      "updatedAt": 1795526796874
+    }
+  ],
+  "siteRules": [],
+  "bookmarks": [],
+  "history": [],
+  "desktopTabs": [],
+  "desktopCommands": [],
+  "notifications": [],
+  "commands": [],
+  "memoryNotes": [],
+  "routines": []
+}

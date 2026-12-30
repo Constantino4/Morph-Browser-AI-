@@ -1,0 +1,1102 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Security Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId && request.auth.token.email_verified == true;
+    }
+
+    function parentUserExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId))
+        || existsAfter(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.uid.size() >= 1
+        && data.uid.size() <= 128
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 320
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserWorkspace(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'activeTabId', 'activeUrl', 'scrollY',
+          'isBrowserOpen', 'isVoiceActive', 'tabs', 'historyTopics',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'activeTabId', 'activeUrl', 'scrollY',
+          'isBrowserOpen', 'isVoiceActive', 'currentObjective',
+          'tabs', 'historyTopics', 'timelineSteps',
+          'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.activeTabId is string
+        && data.activeTabId.size() <= 64
+        && data.activeUrl is string
+        && data.activeUrl.size() <= 2048
+        && (data.scrollY is int || data.scrollY is float)
+        && data.scrollY >= 0
+        && data.scrollY <= 500000
+        && data.isBrowserOpen is bool
+        && data.isVoiceActive is bool
+        && (!('currentObjective' in data) || (data.currentObjective is string && data.currentObjective.size() <= 500))
+        && data.tabs is list
+        && data.tabs.size() <= 15
+        && (data.tabs.size() == 0 || data.tabs[0] is map)
+        && data.historyTopics is list
+        && data.historyTopics.size() <= 25
+        && (data.historyTopics.size() == 0 || (data.historyTopics[0] is string && data.historyTopics[0].size() <= 200))
+        && (!('timelineSteps' in data) || (
+          data.timelineSteps is list
+          && data.timelineSteps.size() <= 30
+          && (data.timelineSteps.size() == 0 || data.timelineSteps[0] is map)
+        ))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessageDoc(data, userId, messageId) {
+      return data.keys().hasAll(['userId', 'id', 'role', 'content', 'timestamp', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'userId', 'id', 'runId', 'role', 'content', 'timestamp',
+          'platformUrl', 'platformName', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.id is string
+        && data.id == messageId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && (!('runId' in data) || (data.runId is string && data.runId.size() <= 128))
+        && data.role in ['user', 'assistant']
+        && data.content is string
+        && data.content.size() <= 32000
+        && (data.timestamp is int || data.timestamp is float)
+        && data.timestamp >= 0
+        && (!('platformUrl' in data) || (data.platformUrl is string && data.platformUrl.size() <= 2048))
+        && (!('platformName' in data) || (data.platformName is string && data.platformName.size() <= 160))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBackgroundJobDoc(data, userId, jobId) {
+      return data.keys().hasAll([
+          'userId', 'id', 'objective', 'status', 'summary', 'alertRead', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'id', 'objective', 'status', 'summary', 'alertRead', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.id is string
+        && data.id == jobId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.objective is string
+        && data.objective.size() <= 500
+        && data.status in ['running', 'completed', 'failed']
+        && data.summary is string
+        && data.summary.size() <= 16000
+        && data.alertRead is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPluginConfig(data, userId, pluginId) {
+      return data.keys().hasAll(['userId', 'id', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'userId', 'id', 'googleEmail', 'autoSignInWithGoogle', 'confirmNewAccountSignup',
+          'socialDirectSend', 'bridgeConnected', 'outboundWebhookUrl', 'telegramEnabled',
+          'customWebhookUrl', 'customWebhookLabel', 'rssFeeds', 'shortcuts', 'siteRules',
+          'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.id is string
+        && data.id == pluginId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && (!('googleEmail' in data) || (data.googleEmail is string && data.googleEmail.size() <= 320))
+        && (!('autoSignInWithGoogle' in data) || data.autoSignInWithGoogle is bool)
+        && (!('confirmNewAccountSignup' in data) || data.confirmNewAccountSignup is bool)
+        && (!('socialDirectSend' in data) || data.socialDirectSend is bool)
+        && (!('bridgeConnected' in data) || data.bridgeConnected is bool)
+        && (!('outboundWebhookUrl' in data) || (data.outboundWebhookUrl is string && data.outboundWebhookUrl.size() <= 2048))
+        && (!('telegramEnabled' in data) || data.telegramEnabled is bool)
+        && (!('customWebhookUrl' in data) || (data.customWebhookUrl is string && data.customWebhookUrl.size() <= 2048))
+        && (!('customWebhookLabel' in data) || (data.customWebhookLabel is string && data.customWebhookLabel.size() <= 120))
+        && (!('rssFeeds' in data) || (
+          data.rssFeeds is list
+          && data.rssFeeds.size() <= 15
+          && (data.rssFeeds.size() == 0 || data.rssFeeds[0] is map)
+        ))
+        && (!('shortcuts' in data) || (
+          data.shortcuts is list
+          && data.shortcuts.size() <= 25
+          && (data.shortcuts.size() == 0 || data.shortcuts[0] is map)
+        ))
+        && (!('siteRules' in data) || (
+          data.siteRules is list
+          && data.siteRules.size() <= 40
+          && (data.siteRules.size() == 0 || data.siteRules[0] is map)
+        ))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPhoneNotificationDoc(data, userId, notifId) {
+      return data.keys().hasAll([
+          'userId', 'id', 'appName', 'title', 'text', 'timestamp', 'read', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'id', 'appName', 'title', 'text', 'timestamp', 'read', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.id is string
+        && data.id == notifId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.appName is string
+        && data.appName.size() <= 80
+        && data.title is string
+        && data.title.size() <= 240
+        && data.text is string
+        && data.text.size() <= 4000
+        && (data.timestamp is int || data.timestamp is float)
+        && data.timestamp >= 0
+        && data.read is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMemoryNoteDoc(data, userId, noteId) {
+      return data.keys().hasAll([
+          'userId', 'id', 'title', 'content', 'category', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'id', 'title', 'content', 'category', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.id is string
+        && data.id == noteId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 160
+        && data.content is string
+        && data.content.size() <= 8000
+        && data.category in ['preferencia', 'contacto', 'credencial_ref', 'nota']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRoutineDoc(data, userId, routineId) {
+      return data.keys().hasAll([
+          'userId', 'id', 'title', 'objective', 'intervalMinutes', 'enabled', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'id', 'title', 'objective', 'intervalMinutes', 'enabled',
+          'lastRunAt', 'lastSummary', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.id is string
+        && data.id == routineId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 160
+        && data.objective is string
+        && data.objective.size() >= 1
+        && data.objective.size() <= 500
+        && (data.intervalMinutes is int || data.intervalMinutes is float)
+        && data.intervalMinutes >= 5
+        && data.intervalMinutes <= 10080
+        && data.enabled is bool
+        && (!('lastRunAt' in data) || ((data.lastRunAt is int || data.lastRunAt is float) && data.lastRunAt >= 0))
+        && (!('lastSummary' in data) || (data.lastSummary is string && data.lastSummary.size() <= 4000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBrowserPrefsDoc(data, userId, prefId) {
+      return data.keys().hasAll([
+          'userId', 'id', 'theme', 'tabLayout', 'searchEngine',
+          'adBlockEnabled', 'trackerBlockEnabled', 'antiFingerprintEnabled', 'lowMemoryMode',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'id', 'theme', 'wallpaper', 'tabLayout', 'searchEngine',
+          'adBlockEnabled', 'trackerBlockEnabled', 'antiFingerprintEnabled', 'lowMemoryMode',
+          'enabledExtensions', 'homeShortcuts', 'voiceProfile', 'autoSaveCredentials',
+          'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.id is string
+        && data.id == prefId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.theme in ['dark', 'light']
+        && (!('wallpaper' in data) || (data.wallpaper is string && data.wallpaper.size() <= 150000))
+        && data.tabLayout in ['list', 'grid']
+        && data.searchEngine in ['google', 'duckduckgo', 'bing', 'brave']
+        && data.adBlockEnabled is bool
+        && data.trackerBlockEnabled is bool
+        && data.antiFingerprintEnabled is bool
+        && data.lowMemoryMode is bool
+        && (!('enabledExtensions' in data) || (
+          data.enabledExtensions is list
+          && data.enabledExtensions.size() <= 20
+          && (data.enabledExtensions.size() == 0 || (data.enabledExtensions[0] is string && data.enabledExtensions[0].size() <= 80))
+        ))
+        && (!('homeShortcuts' in data) || (
+          data.homeShortcuts is list
+          && data.homeShortcuts.size() <= 20
+          && (data.homeShortcuts.size() == 0 || data.homeShortcuts[0] is map)
+        ))
+        && (!('voiceProfile' in data) || (data.voiceProfile is string && data.voiceProfile in ['Aoede', 'Puck', 'Kore', 'Zephyr', 'Fenrir']))
+        && (!('autoSaveCredentials' in data) || data.autoSaveCredentials is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBookmarkDoc(data, userId, bookmarkId) {
+      return data.keys().hasAll([
+          'userId', 'id', 'title', 'url', 'folder', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'id', 'title', 'url', 'folder', 'favicon', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.id is string
+        && data.id == bookmarkId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 200
+        && data.url is string
+        && data.url.size() >= 1
+        && data.url.size() <= 2048
+        && data.folder is string
+        && data.folder.size() >= 1
+        && data.folder.size() <= 80
+        && (!('favicon' in data) || (data.favicon is string && data.favicon.size() <= 512))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHistoryEntryDoc(data, userId, entryId) {
+      return data.keys().hasAll([
+          'userId', 'id', 'title', 'url', 'visitedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'id', 'title', 'url', 'visitedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.id is string
+        && data.id == entryId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 200
+        && data.url is string
+        && data.url.size() >= 1
+        && data.url.size() <= 2048
+        && (data.visitedAt is int || data.visitedAt is float)
+        && data.visitedAt >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCredentialVaultDoc(data, userId, credId) {
+      return data.keys().hasAll([
+          'userId', 'id', 'domain', 'rootDomain', 'trusted', 'ciphertext', 'iv', 'authTag', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'id', 'domain', 'rootDomain', 'label', 'accountHint', 'trusted',
+          'ciphertext', 'iv', 'authTag', 'lastUsedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.id is string
+        && data.id == credId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.domain is string
+        && data.domain.size() >= 1
+        && data.domain.size() <= 255
+        && data.rootDomain is string
+        && data.rootDomain.size() >= 1
+        && data.rootDomain.size() <= 255
+        && (!('label' in data) || (data.label is string && data.label.size() <= 120))
+        && (!('accountHint' in data) || (data.accountHint is string && data.accountHint.size() <= 160))
+        && data.trusted is bool
+        && data.ciphertext is string
+        && data.ciphertext.size() >= 1
+        && data.ciphertext.size() <= 16000
+        && data.iv is string
+        && data.iv.size() >= 1
+        && data.iv.size() <= 64
+        && data.authTag is string
+        && data.authTag.size() >= 1
+        && data.authTag.size() <= 64
+        && (!('lastUsedAt' in data) || ((data.lastUsedAt is int || data.lastUsedAt is float) && data.lastUsedAt >= 0))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSessionVaultDoc(data, userId, vaultId) {
+      return data.keys().hasAll([
+          'userId', 'id', 'ciphertext', 'iv', 'authTag', 'cookiesCount', 'originsCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'id', 'ciphertext', 'iv', 'authTag', 'cookiesCount', 'originsCount', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.id is string
+        && data.id == vaultId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.ciphertext is string
+        && data.ciphertext.size() >= 1
+        && data.ciphertext.size() <= 500000
+        && data.iv is string
+        && data.iv.size() >= 1
+        && data.iv.size() <= 64
+        && data.authTag is string
+        && data.authTag.size() >= 1
+        && data.authTag.size() <= 64
+        && (data.cookiesCount is int || data.cookiesCount is float)
+        && data.cookiesCount >= 0
+        && (data.originsCount is int || data.originsCount is float)
+        && data.originsCount >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function parentCodeProjectExists(userId, projectId) {
+      return exists(/databases/$(database)/documents/users/$(userId)/codeProjects/$(projectId))
+        || existsAfter(/databases/$(database)/documents/users/$(userId)/codeProjects/$(projectId));
+    }
+
+    function isValidCodeProjectDoc(data, userId, projectId) {
+      return data.keys().hasAll([
+          'userId', 'id', 'title', 'runtime', 'code', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'id', 'title', 'runtime', 'code', 'entryFile', 'stdin',
+          'lastOutput', 'lastExitCode', 'lastDurationMs', 'prompt',
+          'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.id is string
+        && data.id == projectId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 160
+        && data.runtime is string
+        && data.runtime in ['game3d', 'game2d', 'web', 'python', 'javascript', 'typescript', 'c', 'cpp', 'bash']
+        && data.code is string
+        && data.code.size() >= 1
+        && data.code.size() <= 260000
+        && (!('entryFile' in data) || (data.entryFile is string && data.entryFile.size() <= 160))
+        && (!('stdin' in data) || (data.stdin is string && data.stdin.size() <= 4000))
+        && (!('lastOutput' in data) || (data.lastOutput is string && data.lastOutput.size() <= 16000))
+        && (!('lastExitCode' in data) || ((data.lastExitCode is int || data.lastExitCode is float) && data.lastExitCode >= -999 && data.lastExitCode <= 9999))
+        && (!('lastDurationMs' in data) || ((data.lastDurationMs is int || data.lastDurationMs is float) && data.lastDurationMs >= 0))
+        && (!('prompt' in data) || (data.prompt is string && data.prompt.size() <= 2000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCodeProjectFileDoc(data, userId, projectId, fileId) {
+      return data.keys().hasAll([
+          'userId', 'projectId', 'id', 'path', 'content', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'projectId', 'id', 'path', 'content', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.projectId is string
+        && data.projectId == projectId
+        && data.projectId.size() >= 1
+        && data.projectId.size() <= 128
+        && data.id is string
+        && data.id == fileId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.path is string
+        && data.path.size() >= 1
+        && data.path.size() <= 180
+        && data.content is string
+        && data.content.size() <= 260000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 4. User Profile Collection (Strict PII Isolation, no collection list)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'updatedAt'])
+        );
+
+      allow delete: if isValidId(userId) && isVerifiedOwner(userId);
+
+      // 5. Persistent Workspace Subcollection (Active Tab, Tabs List, Scroll, Drawer)
+      match /workspace/{docId} {
+        allow get: if isValidId(userId)
+          && isValidId(docId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(docId)
+          && isVerifiedOwner(userId)
+          && isValidUserWorkspace(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(docId)
+          && isVerifiedOwner(userId)
+          && isValidUserWorkspace(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'activeTabId', 'activeUrl', 'scrollY', 'tabs', 'updatedAt'
+            ])
+            || incoming().diff(existing()).affectedKeys().hasOnly([
+              'activeTabId', 'activeUrl', 'scrollY', 'isBrowserOpen', 'isVoiceActive',
+              'currentObjective', 'tabs', 'historyTopics', 'timelineSteps', 'updatedAt'
+            ])
+          )
+          && parentUserExists(userId);
+
+        allow delete: if isValidId(userId)
+          && isValidId(docId)
+          && isVerifiedOwner(userId);
+      }
+
+      // 6. Persisted Chat Messages Subcollection
+      match /messages/{messageId} {
+        allow get: if isValidId(userId)
+          && isValidId(messageId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(messageId)
+          && isVerifiedOwner(userId)
+          && isValidChatMessageDoc(incoming(), userId, messageId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(messageId)
+          && isVerifiedOwner(userId)
+          && isValidChatMessageDoc(incoming(), userId, messageId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'content', 'platformUrl', 'platformName', 'updatedAt'
+            ])
+          )
+          && parentUserExists(userId);
+
+        allow delete: if isValidId(userId)
+          && isValidId(messageId)
+          && isVerifiedOwner(userId);
+      }
+
+      // 7. Persisted Cloud Background Jobs & Screen Alerts Subcollection
+      match /backgroundJobs/{jobId} {
+        allow get: if isValidId(userId)
+          && isValidId(jobId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(jobId)
+          && isVerifiedOwner(userId)
+          && isValidBackgroundJobDoc(incoming(), userId, jobId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(jobId)
+          && isVerifiedOwner(userId)
+          && isValidBackgroundJobDoc(incoming(), userId, jobId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'summary', 'alertRead', 'updatedAt'
+            ])
+            || incoming().diff(existing()).affectedKeys().hasOnly([
+              'alertRead', 'updatedAt'
+            ])
+          )
+          && parentUserExists(userId);
+
+        allow delete: if isValidId(userId)
+          && isValidId(jobId)
+          && isVerifiedOwner(userId);
+      }
+
+      // 8. User Pro Plugin & Google SSO Preferences Subcollection
+      match /plugins/{pluginId} {
+        allow get: if isValidId(userId)
+          && isValidId(pluginId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(pluginId)
+          && isVerifiedOwner(userId)
+          && isValidUserPluginConfig(incoming(), userId, pluginId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(pluginId)
+          && isVerifiedOwner(userId)
+          && isValidUserPluginConfig(incoming(), userId, pluginId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'googleEmail', 'autoSignInWithGoogle', 'confirmNewAccountSignup',
+              'socialDirectSend', 'bridgeConnected', 'outboundWebhookUrl', 'telegramEnabled',
+              'customWebhookUrl', 'customWebhookLabel', 'rssFeeds', 'shortcuts', 'siteRules', 'updatedAt'
+            ])
+            || incoming().diff(existing()).affectedKeys().hasOnly([
+              'googleEmail', 'autoSignInWithGoogle', 'confirmNewAccountSignup', 'updatedAt'
+            ])
+          )
+          && parentUserExists(userId);
+
+        allow delete: if isValidId(userId)
+          && isValidId(pluginId)
+          && isVerifiedOwner(userId);
+      }
+
+      // 9. Android Notification Bridge Feed Subcollection
+      match /phoneNotifications/{notifId} {
+        allow get: if isValidId(userId)
+          && isValidId(notifId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(notifId)
+          && isVerifiedOwner(userId)
+          && isValidPhoneNotificationDoc(incoming(), userId, notifId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(notifId)
+          && isVerifiedOwner(userId)
+          && isValidPhoneNotificationDoc(incoming(), userId, notifId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['read', 'updatedAt'])
+          && parentUserExists(userId);
+
+        allow delete: if isValidId(userId)
+          && isValidId(notifId)
+          && isVerifiedOwner(userId);
+      }
+
+      // 10. Personal Memory Vault Subcollection
+      match /memoryNotes/{noteId} {
+        allow get: if isValidId(userId)
+          && isValidId(noteId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(noteId)
+          && isVerifiedOwner(userId)
+          && isValidMemoryNoteDoc(incoming(), userId, noteId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(noteId)
+          && isVerifiedOwner(userId)
+          && isValidMemoryNoteDoc(incoming(), userId, noteId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'content', 'category', 'updatedAt'
+          ])
+          && parentUserExists(userId);
+
+        allow delete: if isValidId(userId)
+          && isValidId(noteId)
+          && isVerifiedOwner(userId);
+      }
+
+      // 11. Scheduled Background Automation Routines Subcollection
+      match /routines/{routineId} {
+        allow get: if isValidId(userId)
+          && isValidId(routineId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(routineId)
+          && isVerifiedOwner(userId)
+          && isValidRoutineDoc(incoming(), userId, routineId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(routineId)
+          && isVerifiedOwner(userId)
+          && isValidRoutineDoc(incoming(), userId, routineId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'objective', 'intervalMinutes', 'enabled', 'updatedAt'
+            ])
+            || incoming().diff(existing()).affectedKeys().hasOnly([
+              'enabled', 'lastRunAt', 'lastSummary', 'updatedAt'
+            ])
+          )
+          && parentUserExists(userId);
+
+        allow delete: if isValidId(userId)
+          && isValidId(routineId)
+          && isVerifiedOwner(userId);
+      }
+
+      // 12. Browser Appearance, Shield, Search Engine & Extensions Preferences
+      match /browserPrefs/{prefId} {
+        allow get: if isValidId(userId)
+          && isValidId(prefId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(prefId)
+          && isVerifiedOwner(userId)
+          && isValidBrowserPrefsDoc(incoming(), userId, prefId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(prefId)
+          && isVerifiedOwner(userId)
+          && isValidBrowserPrefsDoc(incoming(), userId, prefId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'theme', 'wallpaper', 'tabLayout', 'searchEngine',
+              'adBlockEnabled', 'trackerBlockEnabled', 'antiFingerprintEnabled',
+              'lowMemoryMode', 'enabledExtensions', 'homeShortcuts', 'updatedAt'
+            ])
+            || incoming().diff(existing()).affectedKeys().hasOnly([
+              'theme', 'wallpaper', 'tabLayout', 'searchEngine',
+              'adBlockEnabled', 'trackerBlockEnabled', 'antiFingerprintEnabled',
+              'lowMemoryMode', 'enabledExtensions', 'homeShortcuts',
+              'voiceProfile', 'autoSaveCredentials', 'updatedAt'
+            ])
+          )
+          && parentUserExists(userId);
+
+        allow delete: if isValidId(userId)
+          && isValidId(prefId)
+          && isVerifiedOwner(userId);
+      }
+
+      // 13. Web Bookmarks Subcollection
+      match /bookmarks/{bookmarkId} {
+        allow get: if isValidId(userId)
+          && isValidId(bookmarkId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(bookmarkId)
+          && isVerifiedOwner(userId)
+          && isValidBookmarkDoc(incoming(), userId, bookmarkId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(bookmarkId)
+          && isVerifiedOwner(userId)
+          && isValidBookmarkDoc(incoming(), userId, bookmarkId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'url', 'folder', 'favicon', 'updatedAt'
+          ])
+          && parentUserExists(userId);
+
+        allow delete: if isValidId(userId)
+          && isValidId(bookmarkId)
+          && isVerifiedOwner(userId);
+      }
+
+      // 14. Normal (Non-Incognito) Browsing History Subcollection
+      match /browsingHistory/{entryId} {
+        allow get: if isValidId(userId)
+          && isValidId(entryId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(entryId)
+          && isVerifiedOwner(userId)
+          && isValidHistoryEntryDoc(incoming(), userId, entryId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(entryId)
+          && isVerifiedOwner(userId)
+          && isValidHistoryEntryDoc(incoming(), userId, entryId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'url', 'visitedAt', 'updatedAt'
+          ])
+          && parentUserExists(userId);
+
+        allow delete: if isValidId(userId)
+          && isValidId(entryId)
+          && isVerifiedOwner(userId);
+      }
+
+      // 15. Encrypted Credential Vault Subcollection (AES-256-GCM envelopes only)
+      match /credentialVault/{credId} {
+        allow get: if isValidId(userId)
+          && isValidId(credId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(credId)
+          && isVerifiedOwner(userId)
+          && isValidCredentialVaultDoc(incoming(), userId, credId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(credId)
+          && isVerifiedOwner(userId)
+          && isValidCredentialVaultDoc(incoming(), userId, credId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'trusted', 'lastUsedAt', 'updatedAt'
+            ])
+            || incoming().diff(existing()).affectedKeys().hasOnly([
+              'label', 'accountHint', 'trusted', 'ciphertext', 'iv', 'authTag', 'lastUsedAt', 'updatedAt'
+            ])
+          )
+          && parentUserExists(userId);
+
+        allow delete: if isValidId(userId)
+          && isValidId(credId)
+          && isVerifiedOwner(userId);
+      }
+
+      // 16. Encrypted Site Session Vault Subcollection (AES-256-GCM storageState envelopes)
+      match /sessionVault/{vaultId} {
+        allow get: if isValidId(userId)
+          && isValidId(vaultId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(vaultId)
+          && isVerifiedOwner(userId)
+          && isValidSessionVaultDoc(incoming(), userId, vaultId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(vaultId)
+          && isVerifiedOwner(userId)
+          && isValidSessionVaultDoc(incoming(), userId, vaultId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'ciphertext', 'iv', 'authTag', 'cookiesCount', 'originsCount', 'updatedAt'
+          ])
+          && parentUserExists(userId);
+
+        allow delete: if isValidId(userId)
+          && isValidId(vaultId)
+          && isVerifiedOwner(userId);
+      }
+
+      // 17. Code Studio Projects Subcollection (2D/3D Games, Web Apps & Scripts)
+      match /codeProjects/{projectId} {
+        allow get: if isValidId(userId)
+          && isValidId(projectId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(projectId)
+          && isVerifiedOwner(userId)
+          && isValidCodeProjectDoc(incoming(), userId, projectId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(projectId)
+          && isVerifiedOwner(userId)
+          && isValidCodeProjectDoc(incoming(), userId, projectId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'runtime', 'code', 'entryFile', 'stdin', 'lastOutput',
+            'lastExitCode', 'lastDurationMs', 'prompt', 'updatedAt'
+          ])
+          && parentUserExists(userId);
+
+        allow delete: if isValidId(userId)
+          && isValidId(projectId)
+          && isVerifiedOwner(userId);
+
+        // 17a. Multi-File Source & Asset Subcollection inside Code Studio Project
+        match /files/{fileId} {
+          allow get: if isValidId(userId)
+            && isValidId(projectId)
+            && isValidId(fileId)
+            && isVerifiedOwner(userId);
+
+          allow list: if isValidId(userId)
+            && isValidId(projectId)
+            && isVerifiedOwner(userId)
+            && resource.data.userId == request.auth.uid;
+
+          allow create: if isValidId(userId)
+            && isValidId(projectId)
+            && isValidId(fileId)
+            && isVerifiedOwner(userId)
+            && isValidCodeProjectFileDoc(incoming(), userId, projectId, fileId)
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+            && parentUserExists(userId)
+            && parentCodeProjectExists(userId, projectId);
+
+          allow update: if isValidId(userId)
+            && isValidId(projectId)
+            && isValidId(fileId)
+            && isVerifiedOwner(userId)
+            && isValidCodeProjectFileDoc(incoming(), userId, projectId, fileId)
+            && incoming().userId == existing().userId
+            && incoming().projectId == existing().projectId
+            && incoming().id == existing().id
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'path', 'content', 'updatedAt'
+            ])
+            && parentUserExists(userId)
+            && parentCodeProjectExists(userId, projectId);
+
+          allow delete: if isValidId(userId)
+            && isValidId(projectId)
+            && isValidId(fileId)
+            && isVerifiedOwner(userId);
+        }
+      }
+    }
+  }
+}
