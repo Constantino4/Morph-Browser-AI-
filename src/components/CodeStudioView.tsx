@@ -67,6 +67,13 @@ import {
   serializeProtectedFeaturesJson,
   type ProtectedFeature,
 } from '../utils/studioProtection';
+import {
+  STUDIO_STORAGE_MAX_BYTES,
+  hydrateStorageFromServer,
+  mergeStoredStateSafely,
+  sanitizeStorageSnapshot,
+  type StudioStorageSnapshot,
+} from '../utils/studioStorageMerge';
 import type {
   CodeProject,
   CodeProjectVersion,
@@ -302,6 +309,10 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
       : resolvedWorkspace.entryFile;
   const activeFileContent = resolvedWorkspace.files[activeFilePath] ?? activeProject?.code ?? '';
 
+  const [serverStorageVersion, setServerStorageVersion] = useState(0);
+  const latestAppStorageByProjectRef = useRef<Map<string, StudioStorageSnapshot>>(new Map());
+  const serverStorageSyncTimersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+
   const previewSrcDoc = useMemo(() => {
     if (!compiledHtml) return '';
     const scripts: string[] = [];
@@ -310,12 +321,19 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
     }
     if (typeof window !== 'undefined' && activeProject?.id) {
       try {
-        const rawSaved = window.localStorage.getItem(`morph_studio_app_state_${activeProject.id}`);
-        if (rawSaved && rawSaved.length <= 65536) {
-          const parsed = JSON.parse(rawSaved);
-          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-            scripts.push(`<script>window.__MORPH_INITIAL_STORAGE__=${JSON.stringify(parsed)};</script>`);
+        let seedObj: StudioStorageSnapshot | null =
+          latestAppStorageByProjectRef.current.get(activeProject.id) ?? null;
+        if (!seedObj) {
+          const rawSaved = window.localStorage.getItem(`morph_studio_app_state_${activeProject.id}`);
+          if (rawSaved && rawSaved.length <= STUDIO_STORAGE_MAX_BYTES) {
+            seedObj = sanitizeStorageSnapshot(JSON.parse(rawSaved), STUDIO_STORAGE_MAX_BYTES);
+            if (seedObj) {
+              latestAppStorageByProjectRef.current.set(activeProject.id, seedObj);
+            }
           }
+        }
+        if (seedObj && Object.keys(seedObj).length > 0) {
+          scripts.push(`<script>window.__MORPH_INITIAL_STORAGE__=${JSON.stringify(seedObj)};</script>`);
         }
       } catch {
         // ignore invalid or unavailable localStorage
@@ -327,7 +345,7 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
       ? compiledHtml.replace(/<head([^>]*)>/i, `<head$1>\n${injected}`)
       : `${injected}\n${compiledHtml}`;
     return injectStudioPreviewNavGuard(withHostScripts);
-  }, [compiledHtml, activeProject?.id, previewRunKey]);
+  }, [compiledHtml, activeProject?.id, previewRunKey, serverStorageVersion]);
 
   const previewIframeRef = useRef<HTMLIFrameElement | null>(null);
   const fullscreenIframeRef = useRef<HTMLIFrameElement | null>(null);
@@ -339,6 +357,8 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
   latestActiveProjectRef.current = activeProject;
 
   const agentAbortRef = useRef<AbortController | null>(null);
+  const pollJobAbortRef = useRef<AbortController | null>(null);
+  const activeJobIdRef = useRef<string | null>(null);
   const userCancelledRef = useRef<boolean>(false);
   const streamAbortReasonRef = useRef<'user' | 'timeout' | null>(null);
   const runAbortRef = useRef<AbortController | null>(null);
@@ -375,6 +395,52 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
       setProtectedFeatures([]);
     }
   }, [activeProject?.id]);
+
+  // Hydrate Studio project backend data from persistent server storage when switching/opening projects
+  useEffect(() => {
+    const projId = activeProject?.id;
+    if (!projId) return;
+    let cancelled = false;
+    let localSnap: StudioStorageSnapshot = latestAppStorageByProjectRef.current.get(projId) || {};
+    if (Object.keys(localSnap).length === 0 && typeof window !== 'undefined') {
+      try {
+        const rawLocal = window.localStorage.getItem(`morph_studio_app_state_${projId}`);
+        if (rawLocal && rawLocal.length <= STUDIO_STORAGE_MAX_BYTES) {
+          localSnap = sanitizeStorageSnapshot(JSON.parse(rawLocal), STUDIO_STORAGE_MAX_BYTES) || {};
+          if (Object.keys(localSnap).length > 0) {
+            latestAppStorageByProjectRef.current.set(projId, localSnap);
+          }
+        }
+      } catch {
+        // ignore invalid local cache
+      }
+    }
+    void apiFetch(`/api/studio/data/${encodeURIComponent(projId)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data?.ok || !data.storage) return;
+        const serverSnap = sanitizeStorageSnapshot(data.storage, STUDIO_STORAGE_MAX_BYTES) || {};
+        if (Object.keys(serverSnap).length === 0) return;
+        const currentLocal = latestAppStorageByProjectRef.current.get(projId) || localSnap;
+        const hydrated = hydrateStorageFromServer(serverSnap, currentLocal, STUDIO_STORAGE_MAX_BYTES);
+        const addedFromServer = Object.keys(hydrated).some(
+          (k) => !(k in currentLocal) || (currentLocal[k] === '' && hydrated[k] !== '')
+        );
+        latestAppStorageByProjectRef.current.set(projId, hydrated);
+        try {
+          window.localStorage.setItem(`morph_studio_app_state_${projId}`, JSON.stringify(hydrated));
+        } catch {
+          // ignore quota errors
+        }
+        if (addedFromServer) {
+          setServerStorageVersion((v) => v + 1);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [activeProject?.id, apiFetch]);
 
   // Keep auto-detected protected features refreshed whenever project files change
   useEffect(() => {
@@ -610,6 +676,16 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
         });
         const fixed = await fixRes.json();
         if (!controller.signal.aborted && fixRes.ok && (fixed.code || fixed.files)) {
+          if (fixed.rejected || fixed.improved === false || fixed.runResult?.ok === false) {
+            setStatusNotice({
+              text:
+                fixed.reason ||
+                'Mantive a versão atual porque a tentativa de correção não melhorou o projeto.',
+              tone: 'info',
+            });
+            setTimeout(() => setStatusNotice(null), 4200);
+            return;
+          }
           setProjectVersions(saveProjectVersion(targetProj, 'Antes da correção'));
           const nextFiles: StudioFileMap | undefined =
             fixed.files && typeof fixed.files === 'object' ? fixed.files : targetProj.files;
@@ -640,8 +716,14 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
           }
           setRuntimeErrorBanner(null);
           setShowIssuesList(false);
-          setStatusNotice({ text: 'Erros diagnosticados e corrigidos.', tone: 'info' });
-          setTimeout(() => setStatusNotice(null), 2600);
+          setStatusNotice({
+            text:
+              Array.isArray(fixed.touchedFiles) && fixed.touchedFiles.length > 0
+                ? `Correção cirúrgica aplicada: ${fixed.touchedFiles.slice(0, 2).join(', ')}.`
+                : 'Erro corrigido sem alterar o restante projeto.',
+            tone: 'info',
+          });
+          setTimeout(() => setStatusNotice(null), 3000);
         }
       } catch {
         setStatusNotice(null);
@@ -689,15 +771,62 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
         const projId = latestActiveProjectRef.current?.id;
         if (fromPreview && projId) {
           try {
-            const safeEntries: Record<string, string> = {};
-            for (const [k, v] of Object.entries(payload.storage)) {
-              if (typeof k === 'string' && typeof v === 'string') {
-                safeEntries[k] = v;
+            const incoming = sanitizeStorageSnapshot(payload.storage, STUDIO_STORAGE_MAX_BYTES);
+            if (!incoming) return;
+            let prevSnap: StudioStorageSnapshot = latestAppStorageByProjectRef.current.get(projId) || {};
+            if (Object.keys(prevSnap).length === 0) {
+              try {
+                const rawPrev = window.localStorage.getItem(`morph_studio_app_state_${projId}`);
+                if (rawPrev && rawPrev.length <= STUDIO_STORAGE_MAX_BYTES) {
+                  prevSnap = sanitizeStorageSnapshot(JSON.parse(rawPrev), STUDIO_STORAGE_MAX_BYTES) || {};
+                }
+              } catch {
+                // ignore invalid JSON
               }
             }
-            const serialized = JSON.stringify(safeEntries);
-            if (serialized.length <= 65536) {
+            const explicitClear = Boolean(payload.explicitClear);
+            const removedKeys = Array.isArray(payload.removedKeys)
+              ? payload.removedKeys.filter((k: unknown): k is string => typeof k === 'string')
+              : [];
+            const merged = mergeStoredStateSafely(prevSnap, incoming, {
+              explicitClear,
+              removedKeys,
+              maxBytes: STUDIO_STORAGE_MAX_BYTES,
+            });
+            latestAppStorageByProjectRef.current.set(projId, merged);
+            const serialized = JSON.stringify(merged);
+            if (serialized.length <= STUDIO_STORAGE_MAX_BYTES) {
               window.localStorage.setItem(`morph_studio_app_state_${projId}`, serialized);
+            }
+            const prevTimer = serverStorageSyncTimersRef.current.get(projId);
+            if (prevTimer) clearTimeout(prevTimer);
+            if (explicitClear || removedKeys.length > 0) {
+              // Flush clear/delete immediately so a subsequent setItem cannot accidentally revive deleted keys on server
+              serverStorageSyncTimersRef.current.delete(projId);
+              void apiFetch(`/api/studio/data/${encodeURIComponent(projId)}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  storage: merged,
+                  explicitClear,
+                  removedKeys,
+                }),
+              }).catch(() => {});
+            } else {
+              const timer = setTimeout(() => {
+                serverStorageSyncTimersRef.current.delete(projId);
+                const latest = latestAppStorageByProjectRef.current.get(projId) || merged;
+                void apiFetch(`/api/studio/data/${encodeURIComponent(projId)}`, {
+                  method: 'PUT',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    storage: latest,
+                    explicitClear: false,
+                    removedKeys: [],
+                  }),
+                }).catch(() => {});
+              }, 300);
+              serverStorageSyncTimersRef.current.set(projId, timer);
             }
           } catch {
             // ignore quota errors
@@ -784,7 +913,19 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
         ];
       });
 
+      const isNoiseMessage =
+        /favicon|ResizeObserver|Failed to load resource|ERR_BLOCKED_BY_CLIENT|fonts\.googleapis|gstatic|unsplash|picsum|Mixed Content|AbortError|Non-Error promise rejection/i.test(
+          message
+        );
+      const isFatalCrash =
+        level === 'runtime_error' &&
+        !isNoiseMessage &&
+        /\b(Uncaught|TypeError|ReferenceError|SyntaxError|RangeError|URIError|EvalError|is not a function|is not defined|Cannot read properties of (?:null|undefined)|Cannot set properties of (?:null|undefined)|Unexpected token|Unexpected end of input)\b/i.test(
+          message
+        );
+
       if (
+        isFatalCrash &&
         autoFixRemainingRef.current > 0 &&
         !autoFixInFlightRef.current &&
         Date.now() - previewStartTimeRef.current < 6000 &&
@@ -826,10 +967,89 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
       if (!prompt) return;
 
       agentAbortRef.current?.abort();
+      pollJobAbortRef.current?.abort();
+      activeJobIdRef.current = null;
       const controller = new AbortController();
       agentAbortRef.current = controller;
       userCancelledRef.current = false;
       streamAbortReasonRef.current = null;
+      let currentJobId: string | null = null;
+      const clearSavedJob = () => {
+        try {
+          if (typeof window !== 'undefined') window.sessionStorage.removeItem('morph_studio_active_job');
+        } catch {}
+      };
+      const saveActiveJob = (jobId: string) => {
+        currentJobId = jobId;
+        activeJobIdRef.current = jobId;
+        try {
+          if (typeof window !== 'undefined') {
+            window.sessionStorage.setItem(
+              'morph_studio_active_job',
+              JSON.stringify({ jobId, prompt, targetProjectId: targetProject?.id || null, startedAt: Date.now() })
+            );
+          }
+        } catch {}
+      };
+      const pollActiveJob = async (jobId: string): Promise<'completed' | 'error' | 'aborted' | 'missing'> => {
+        pollJobAbortRef.current?.abort();
+        const pollCtrl = new AbortController();
+        pollJobAbortRef.current = pollCtrl;
+        const pollDeadline = Date.now() + STREAM_CEILING_TIMEOUT_MS;
+        let consecutiveNetworkErrors = 0;
+
+        setStatusNotice({ text: 'A retomar ligação à construção em curso...', tone: 'info' });
+
+        while (Date.now() < pollDeadline) {
+          if (pollCtrl.signal.aborted || userCancelledRef.current) return 'aborted';
+          await new Promise((resolve) => setTimeout(resolve, 2500));
+          if (pollCtrl.signal.aborted || userCancelledRef.current) return 'aborted';
+
+          try {
+            const pollRes = await apiFetch(`/api/studio/jobs/${encodeURIComponent(jobId)}`, {
+              method: 'GET',
+              signal: pollCtrl.signal,
+            });
+            if (pollRes.status === 404 || pollRes.status === 403) {
+              clearSavedJob();
+              return 'missing';
+            }
+            if (!pollRes.ok) {
+              consecutiveNetworkErrors++;
+              if (consecutiveNetworkErrors >= 8) return 'missing';
+              continue;
+            }
+            consecutiveNetworkErrors = 0;
+            const job = await pollRes.json();
+            if (Array.isArray(job?.steps) && job.steps.length > 0) {
+              setBuildSteps(job.steps);
+            }
+            if (job?.status === 'completed' && job?.result) {
+              clearSavedJob();
+              applyFinalResult(job.result);
+              return 'completed';
+            }
+            if (job?.status === 'error') {
+              clearSavedJob();
+              setBuildSteps([]);
+              setStatusNotice({
+                text: job?.error || 'Não foi possível concluir agora. Tenta novamente.',
+                tone: 'error',
+              });
+              return 'error';
+            }
+            if (job?.detail) {
+              setStatusNotice({ text: String(job.detail), tone: 'info' });
+            }
+          } catch (pollErr: any) {
+            if (pollErr?.name === 'AbortError' || userCancelledRef.current) return 'aborted';
+            consecutiveNetworkErrors++;
+            if (consecutiveNetworkErrors >= 8) return 'missing';
+          }
+        }
+        clearSavedJob();
+        return 'missing';
+      };
 
       let inactivityTimer: ReturnType<typeof setTimeout> | null = null;
       const resetInactivityTimer = () => {
@@ -1130,6 +1350,46 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
         let buffer = '';
         let completed = false;
 
+        const processSseBlock = (rawBlock: string) => {
+          let eventName = 'message';
+          const dataLines: string[] = [];
+
+          for (const line of rawBlock.split('\n')) {
+            if (line.startsWith('event:')) {
+              eventName = line.slice(6).trim();
+            } else if (line.startsWith('data:')) {
+              dataLines.push(line.slice(5).trim());
+            }
+          }
+          if (dataLines.length === 0) return;
+
+          try {
+            const payload = JSON.parse(dataLines.join('\n'));
+            if (eventName === 'job' && typeof payload?.jobId === 'string' && payload.jobId) {
+              saveActiveJob(payload.jobId);
+            } else if (eventName === 'progress') {
+              if (Array.isArray(payload.steps)) {
+                setBuildSteps(payload.steps);
+              }
+              if (payload.detail) {
+                setStatusNotice({ text: String(payload.detail), tone: 'info' });
+              }
+            } else if (eventName === 'result') {
+              completed = true;
+              clearSavedJob();
+              applyFinalResult(payload);
+            } else if (eventName === 'error') {
+              completed = true;
+              clearSavedJob();
+              setBuildSteps([]);
+              setStatusNotice({
+                text: payload?.error || 'Não foi possível concluir agora. Tenta novamente.',
+                tone: 'error',
+              });
+            }
+          } catch {}
+        };
+
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
@@ -1140,58 +1400,49 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
           while ((sepIndex = buffer.indexOf('\n\n')) !== -1) {
             const rawBlock = buffer.slice(0, sepIndex);
             buffer = buffer.slice(sepIndex + 2);
-            let eventName = 'message';
-            const dataLines: string[] = [];
-
-            for (const line of rawBlock.split('\n')) {
-              if (line.startsWith('event:')) {
-                eventName = line.slice(6).trim();
-              } else if (line.startsWith('data:')) {
-                dataLines.push(line.slice(5).trim());
-              }
-            }
-            if (dataLines.length === 0) continue;
-
-            try {
-              const payload = JSON.parse(dataLines.join('\n'));
-              if (eventName === 'progress') {
-                if (Array.isArray(payload.steps)) {
-                  setBuildSteps(payload.steps);
-                }
-                if (payload.detail) {
-                  setStatusNotice({ text: String(payload.detail), tone: 'info' });
-                }
-              } else if (eventName === 'result') {
-                completed = true;
-                applyFinalResult(payload);
-              } else if (eventName === 'error') {
-                completed = true;
-                setBuildSteps([]);
-                setStatusNotice({
-                  text: payload?.error || 'Não foi possível concluir agora. Tenta novamente.',
-                  tone: 'error',
-                });
-              }
-            } catch {}
+            processSseBlock(rawBlock);
           }
         }
 
-        if (!completed && !controller.signal.aborted) {
-          setBuildSteps([]);
-          setStatusNotice({ text: 'A ligação terminou antes da conclusão. Tenta novamente.', tone: 'error' });
+        // Flush trailing chunk if the stream closed immediately after the final event without \n\n
+        if (buffer.trim()) {
+          processSseBlock(buffer);
+          buffer = '';
+        }
+
+        if (!completed && !userCancelledRef.current) {
+          if (currentJobId) {
+            const outcome = await pollActiveJob(currentJobId);
+            if (outcome === 'missing') {
+              setBuildSteps([]);
+              setStatusNotice({ text: 'A ligação terminou antes da conclusão. Tenta novamente.', tone: 'error' });
+            }
+          } else {
+            setBuildSteps([]);
+            setStatusNotice({ text: 'A ligação terminou antes da conclusão. Tenta novamente.', tone: 'error' });
+          }
         }
       } catch (err: any) {
+        if (currentJobId && !userCancelledRef.current && streamAbortReasonRef.current !== 'user') {
+          const outcome = await pollActiveJob(currentJobId);
+          if (outcome === 'completed' || outcome === 'error' || outcome === 'aborted') {
+            return;
+          }
+        }
         setBuildSteps([]);
         if (err?.name === 'AbortError') {
           if (userCancelledRef.current || streamAbortReasonRef.current === 'user') {
+            clearSavedJob();
             setStatusNotice({ text: 'Geração interrompida.', tone: 'info' });
           } else {
+            clearSavedJob();
             setStatusNotice({
               text: 'O servidor demorou demasiado tempo sem enviar progresso. Tenta novamente.',
               tone: 'error',
             });
           }
         } else {
+          clearSavedJob();
           setStatusNotice({ text: 'Falha ao comunicar com o servidor. Tenta novamente.', tone: 'error' });
         }
       } finally {
@@ -1200,6 +1451,8 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
         if (agentAbortRef.current === controller) {
           agentAbortRef.current = null;
         }
+        pollJobAbortRef.current = null;
+        activeJobIdRef.current = null;
         setIsGenerating(false);
       }
     },
@@ -1302,6 +1555,12 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
     streamAbortReasonRef.current = 'user';
     agentAbortRef.current?.abort();
     agentAbortRef.current = null;
+    pollJobAbortRef.current?.abort();
+    pollJobAbortRef.current = null;
+    activeJobIdRef.current = null;
+    try {
+      if (typeof window !== 'undefined') window.sessionStorage.removeItem('morph_studio_active_job');
+    } catch {}
     setIsGenerating(false);
     setBuildSteps([]);
     setStatusNotice(null);
@@ -2467,7 +2726,9 @@ export const CodeStudioView: React.FC<CodeStudioViewProps> = ({
                             ...(runtimeErrorBanner ? [`[Erro runtime] ${runtimeErrorBanner}`] : []),
                             ...studioIssues.map((it, idx) => `${idx + 1}. [${it.source}] ${it.message}${it.filePath ? ` (${it.filePath})` : ''}`),
                           ].join('\n');
-                          void triggerBoundedAiFix(activeProject, combinedTrace || runtimeErrorBanner || 'Corrigir layout, CSS e interações.');
+                          const trace = combinedTrace || runtimeErrorBanner;
+                          if (!trace) return;
+                          void triggerBoundedAiFix(activeProject, trace);
                         }}
                         className="px-2.5 py-1 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-semibold cursor-pointer whitespace-nowrap"
                       >

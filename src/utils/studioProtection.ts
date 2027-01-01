@@ -124,6 +124,16 @@ const DETECTION_RULES: DetectionRule[] = [
     ],
     markerCandidates: ['start-btn', 'restart-btn', 'startGame', 'resetGame'],
   },
+  {
+    id: 'feat_backend_persistence',
+    label: 'Backend local e persistência de dados',
+    category: 'custom',
+    description: 'Módulo de backend, funções CRUD e gravação persistente dos dados do utilizador entre edições.',
+    detect: [
+      /localServer|STORAGE_KEY|localStorage\.setItem|localStorage\.getItem/i,
+    ],
+    markerCandidates: ['localStorage', 'STORAGE_KEY', 'getItem', 'setItem'],
+  },
 ];
 
 function combineProjectText(files: StudioFileMap): string {

@@ -1,7 +1,8 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
+import { chromium, type Browser, type BrowserContext, type Download, type Page } from 'playwright';
 import type { InteractiveElement } from './browser-engine.js';
+import { isBlockedLocalUrl } from './studio-visual-qa.js';
 
 export interface ChromiumViewport {
   width: number;
@@ -75,7 +76,31 @@ export interface BrowserDownloadItem {
   mimeType: string;
   timestamp: number;
   status: 'completed' | 'in_progress' | 'failed';
+  sizeBytes?: number;
+  downloadUrl?: string;
+  error?: string;
 }
+
+export interface ExtractedProductItem {
+  title: string;
+  url: string;
+  price?: string;
+  rating?: string;
+  asin?: string;
+  imageUrl?: string;
+}
+
+export interface ExtractedPageData {
+  pageUrl: string;
+  pageTitle: string;
+  siteStripeDetected: boolean;
+  products: ExtractedProductItem[];
+  affiliateLinks: Array<{ text: string; url: string }>;
+  downloadLinks: Array<{ text: string; url: string; ext: string }>;
+  topLinks: Array<{ text: string; url: string }>;
+}
+
+const MAX_DOWNLOAD_BYTES = 25 * 1024 * 1024; // 25 MB safety limit
 
 const DEFAULT_VIEWPORT_WIDTH = 1180;
 const DEFAULT_VIEWPORT_HEIGHT = 820;
@@ -225,6 +250,9 @@ async function getSharedBrowser(): Promise<Browser> {
 export class ChromiumSessionManager {
   private readonly sessionId: string;
   private readonly storageStatePath: string;
+  private readonly downloadsDir: string;
+  private downloadLocalPaths: Map<string, string> = new Map();
+  private inFlightDownloads: WeakMap<Download, Promise<BrowserDownloadItem | null>> = new WeakMap();
   private persistTimer: ReturnType<typeof setTimeout> | null = null;
   private contextPromise: Promise<BrowserContext> | null = null;
   private incognitoContextPromise: Promise<BrowserContext> | null = null;
@@ -274,6 +302,7 @@ export class ChromiumSessionManager {
     const safeSid = (sessionId || 'default').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64) || 'default';
     this.sessionId = safeSid;
     this.storageStatePath = path.resolve(process.cwd(), '.morph-sessions', `state_${safeSid}.json`);
+    this.downloadsDir = path.resolve(process.cwd(), '.morph-downloads', safeSid);
   }
 
   public getShieldStatus(): ChromiumShieldStatus {
@@ -435,10 +464,88 @@ export class ChromiumSessionManager {
     return [...this.downloads];
   }
 
+  public getDownloadFileById(id: string): { item: BrowserDownloadItem; filePath: string } | null {
+    const cleanId = String(id || '').trim();
+    const item = this.downloads.find((d) => d.id === cleanId && d.status === 'completed');
+    if (!item) return null;
+    const localPath = this.downloadLocalPaths.get(cleanId);
+    if (!localPath) return null;
+    const resolvedRoot = path.resolve(this.downloadsDir);
+    const resolvedFile = path.resolve(localPath);
+    if (!resolvedFile.startsWith(resolvedRoot + path.sep)) return null;
+    if (!fs.existsSync(resolvedFile)) return null;
+    return { item, filePath: resolvedFile };
+  }
+
   public clearDownloads(): number {
     const count = this.downloads.length;
+    for (const filePath of this.downloadLocalPaths.values()) {
+      try {
+        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+      } catch {}
+    }
+    this.downloadLocalPaths.clear();
     this.downloads = [];
     return count;
+  }
+
+  private sanitizeDownloadFilename(rawName: string): string {
+    const base = path.basename(String(rawName || 'ficheiro')).replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 100);
+    return base && base !== '.' && base !== '..' ? base : 'ficheiro';
+  }
+
+  private persistPlaywrightDownload(download: Download): Promise<BrowserDownloadItem | null> {
+    const existingPromise = this.inFlightDownloads.get(download);
+    if (existingPromise) return existingPromise;
+
+    const task = (async (): Promise<BrowserDownloadItem | null> => {
+      const dlUrl = download.url();
+      const suggested = this.sanitizeDownloadFilename(download.suggestedFilename() || 'ficheiro');
+      if (this.shieldSettings.safeBrowsingLevel === 'enhanced' && DANGEROUS_DOWNLOAD_EXT_RE.test(suggested || dlUrl)) {
+        this.recordBlockedHost(dlUrl, 'threat');
+        await download.cancel().catch(() => {});
+        return null;
+      }
+      const existing = this.downloads.find((d) => d.url === dlUrl && Date.now() - d.timestamp < 5000);
+      if (existing) return existing;
+
+      const dlId = `dl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const dl: BrowserDownloadItem = {
+        id: dlId,
+        filename: suggested,
+        url: dlUrl,
+        mimeType: 'application/octet-stream',
+        timestamp: Date.now(),
+        status: 'in_progress',
+      };
+      this.downloads.unshift(dl);
+      this.downloads = this.downloads.slice(0, 40);
+
+      try {
+        fs.mkdirSync(this.downloadsDir, { recursive: true });
+        const targetPath = path.join(this.downloadsDir, `${dlId}_${suggested}`);
+        await download.saveAs(targetPath);
+        const stat = fs.statSync(targetPath);
+        if (stat.size > MAX_DOWNLOAD_BYTES) {
+          fs.unlinkSync(targetPath);
+          dl.status = 'failed';
+          dl.error = 'Ficheiro excede o limite de 25 MB.';
+          return dl;
+        }
+        this.downloadLocalPaths.set(dlId, targetPath);
+        dl.sizeBytes = stat.size;
+        dl.status = 'completed';
+        dl.downloadUrl = `/api/browser/downloads/${dlId}/file`;
+        return dl;
+      } catch (err: any) {
+        dl.status = 'failed';
+        dl.error = err?.message || 'Falha ao guardar ficheiro descarregado.';
+        return dl;
+      }
+    })();
+
+    this.inFlightDownloads.set(download, task);
+    return task;
   }
 
   public async clearAllBrowsingData(options: { clearCookies?: boolean; clearCache?: boolean }): Promise<{ cookiesRemoved: number }> {
@@ -942,24 +1049,7 @@ export class ChromiumSessionManager {
     });
 
     page.on('download', (download) => {
-      try {
-        const dlUrl = download.url();
-        if (this.shieldSettings.safeBrowsingLevel === 'enhanced' && DANGEROUS_DOWNLOAD_EXT_RE.test(download.suggestedFilename() || dlUrl)) {
-          this.recordBlockedHost(dlUrl, 'threat');
-          void download.cancel().catch(() => {});
-          return;
-        }
-        const dl: BrowserDownloadItem = {
-          id: `dl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          filename: download.suggestedFilename() || 'ficheiro',
-          url: dlUrl,
-          mimeType: 'application/octet-stream',
-          timestamp: Date.now(),
-          status: 'completed',
-        };
-        this.downloads.unshift(dl);
-        this.downloads = this.downloads.slice(0, 40);
-      } catch {}
+      void this.persistPlaywrightDownload(download).catch(() => {});
     });
     page.on('response', (res) => {
       try {
@@ -2103,5 +2193,301 @@ export class ChromiumSessionManager {
       snapshot: result.snapshot,
     };
   }
+
+  public async extractLinksAndProducts(tabId: string): Promise<ExtractedPageData> {
+    const page = this.pages.get(tabId);
+    if (!page || page.isClosed()) {
+      return {
+        pageUrl: '',
+        pageTitle: '',
+        siteStripeDetected: false,
+        products: [],
+        affiliateLinks: [],
+        downloadLinks: [],
+        topLinks: [],
+      };
+    }
+
+    const raw = await page.evaluate(() => {
+      const origin = window.location.origin;
+      const baseHref = window.location.href;
+      const siteStripeDetected = Boolean(
+        document.querySelector('#amzn-ss-wrap, #amzn-ss-text-link, #amzn-ss-text-shortlink-textarea, [id*="amzn-ss"], .amzn-ss-wrap')
+      );
+
+      const products: Array<{ title: string; url: string; price?: string; rating?: string; asin?: string; imageUrl?: string }> = [];
+      const seenProductUrls = new Set<string>();
+
+      const cards = Array.from(
+        document.querySelectorAll('[data-asin], .s-result-item, .zg-grid-general-faceout, [data-component-type="s-search-result"], article, [class*="product-card"], [class*="product-item"]')
+      ).slice(0, 45);
+
+      for (const card of cards) {
+        const asin = (card.getAttribute('data-asin') || '').trim();
+        const anchor = (card.querySelector('a[href*="/dp/"], a[href*="/gp/product/"], h2 a, h3 a, a[href]') as HTMLAnchorElement | null);
+        const rawHref = anchor ? (anchor.getAttribute('href') || anchor.href || '') : '';
+        let href = '';
+        if (rawHref && !rawHref.startsWith('javascript:') && !rawHref.startsWith('mailto:') && !rawHref.startsWith('tel:') && rawHref !== '#') {
+          try { href = new URL(rawHref, baseHref).href; } catch {}
+        }
+        if (!href || (!href.startsWith('http://') && !href.startsWith('https://'))) continue;
+
+        const cleanUrl = asin && /amazon\./i.test(origin)
+          ? `${origin}/dp/${asin}`
+          : href.split('#')[0];
+        if (seenProductUrls.has(cleanUrl)) continue;
+
+        const titleEl = card.querySelector('h2, h3, [class*="title"], [class*="p13n-sc-truncate"], [class*="line-clamp"]');
+        const title = String(titleEl?.textContent || anchor?.getAttribute('aria-label') || anchor?.textContent || '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 140);
+        if (title.length < 4) continue;
+
+        const priceEl = card.querySelector('.a-price .a-offscreen, .p13n-sc-price, [class*="price"], [data-testid*="price"]');
+        const price = String(priceEl?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 32) || undefined;
+
+        const ratingEl = card.querySelector('.a-icon-alt, [aria-label*="estrela"], [aria-label*="out of 5"], [class*="rating"]');
+        const rating = String(ratingEl?.getAttribute('aria-label') || ratingEl?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 36) || undefined;
+
+        const imgEl = card.querySelector('img') as HTMLImageElement | null;
+        const imageUrl = imgEl?.src && /^https?:\/\//i.test(imgEl.src) ? imgEl.src : undefined;
+
+        seenProductUrls.add(cleanUrl);
+        products.push({ title, url: cleanUrl, price, rating, asin: asin || undefined, imageUrl });
+        if (products.length >= 12) break;
+      }
+
+      const affiliateLinks: Array<{ text: string; url: string }> = [];
+      const downloadLinks: Array<{ text: string; url: string; ext: string }> = [];
+      const topLinks: Array<{ text: string; url: string }> = [];
+      const seenLinks = new Set<string>();
+      const dlExtRe = /\.(pdf|zip|rar|7z|csv|xlsx?|docx?|pptx?|txt|png|jpe?g|webp|gif|mp4|mp3|wav)(?:\?|$)/i;
+
+      const anchors = Array.from(document.querySelectorAll('a[href]')).slice(0, 180);
+      for (const a of anchors) {
+        const rawHref = a.getAttribute('href') || '';
+        let abs = '';
+        if (rawHref && !rawHref.startsWith('javascript:') && !rawHref.startsWith('mailto:') && !rawHref.startsWith('tel:') && rawHref !== '#') {
+          try { abs = new URL(rawHref, baseHref).href; } catch {}
+        }
+        if (!abs || (!abs.startsWith('http://') && !abs.startsWith('https://'))) continue;
+        if (seenLinks.has(abs)) continue;
+        seenLinks.add(abs);
+        const text = String(a.textContent || a.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+
+        if (/amzn\.to\/|[?&]tag=/i.test(abs)) {
+          affiliateLinks.push({ text: text || 'Link de afiliado', url: abs });
+        }
+        const extM = abs.match(dlExtRe);
+        if (extM && downloadLinks.length < 15) {
+          downloadLinks.push({ text: text || abs.split('/').pop() || 'Ficheiro', url: abs, ext: extM[1].toLowerCase() });
+        } else if (a.hasAttribute('download') && downloadLinks.length < 15) {
+          downloadLinks.push({ text: text || 'Download', url: abs, ext: 'file' });
+        }
+        if (text.length >= 3 && topLinks.length < 20) {
+          topLinks.push({ text, url: abs });
+        }
+      }
+
+      return {
+        pageUrl: baseHref,
+        pageTitle: document.title || '',
+        siteStripeDetected,
+        products,
+        affiliateLinks: affiliateLinks.slice(0, 10),
+        downloadLinks,
+        topLinks,
+      };
+    }).catch(() => ({
+      pageUrl: page.url(),
+      pageTitle: '',
+      siteStripeDetected: false,
+      products: [],
+      affiliateLinks: [],
+      downloadLinks: [],
+      topLinks: [],
+    }));
+
+    return raw;
+  }
+
+  public async extractAffiliateOrShortLink(tabId: string): Promise<{
+    ok: boolean;
+    affiliateUrl?: string;
+    productUrl?: string;
+    source?: 'sitestripe_short' | 'sitestripe_full' | 'page_tag' | 'product_canonical';
+    siteStripeDetected: boolean;
+    note: string;
+  }> {
+    const page = this.pages.get(tabId);
+    if (!page || page.isClosed()) {
+      return { ok: false, siteStripeDetected: false, note: 'Nenhuma aba ativa no navegador.' };
+    }
+
+    const currentUrl = page.url();
+    const clickAttempt = await page.evaluate(() => {
+      const btn = (
+        document.querySelector('#amzn-ss-text-link a, #amzn-ss-text-link button, [data-amzn-ss-action="text"], a[title*="Obter link"], button[title*="Obter link"], a[aria-label*="Obter link"], a[title*="Get Link"], a[title*="Texto"]') ||
+        document.querySelector('#amzn-ss-text-link')
+      ) as HTMLElement | null;
+      if (!btn) return false;
+      btn.click();
+      return true;
+    }).catch(() => false);
+
+    if (clickAttempt) {
+      await page.waitForTimeout(1400);
+    }
+
+    const result = await page.evaluate(() => {
+      const siteStripeDetected = Boolean(
+        document.querySelector('#amzn-ss-wrap, #amzn-ss-text-link, #amzn-ss-text-shortlink-textarea, #amzn-ss-text-fulllink-textarea, [id*="amzn-ss"]')
+      );
+      const shortTa = document.querySelector('#amzn-ss-text-shortlink-textarea') as HTMLTextAreaElement | HTMLInputElement | null;
+      const fullTa = document.querySelector('#amzn-ss-text-fulllink-textarea') as HTMLTextAreaElement | HTMLInputElement | null;
+      const shortVal = (shortTa?.value || shortTa?.textContent || '').trim();
+      const fullVal = (fullTa?.value || fullTa?.textContent || '').trim();
+      const taggedAnchor = Array.from(document.querySelectorAll('a[href]')).find((a) => {
+        const h = a.getAttribute('href') || '';
+        return /amzn\.to\/|[?&]tag=[^&]+/i.test(h);
+      }) as HTMLAnchorElement | undefined;
+      const canonical = (document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null)?.href || '';
+
+      return {
+        siteStripeDetected,
+        shortVal,
+        fullVal,
+        taggedHref: taggedAnchor?.href || '',
+        canonical,
+        href: window.location.href,
+      };
+    }).catch(() => ({
+      siteStripeDetected: false,
+      shortVal: '',
+      fullVal: '',
+      taggedHref: '',
+      canonical: '',
+      href: currentUrl,
+    }));
+
+    if (result.shortVal && /^https?:\/\//i.test(result.shortVal)) {
+      return {
+        ok: true,
+        affiliateUrl: result.shortVal,
+        productUrl: result.canonical || result.href,
+        source: 'sitestripe_short',
+        siteStripeDetected: true,
+        note: 'Link curto de afiliado obtido diretamente da barra SiteStripe.',
+      };
+    }
+    if (result.fullVal && /^https?:\/\//i.test(result.fullVal)) {
+      return {
+        ok: true,
+        affiliateUrl: result.fullVal,
+        productUrl: result.canonical || result.href,
+        source: 'sitestripe_full',
+        siteStripeDetected: true,
+        note: 'Link completo de afiliado obtido diretamente da barra SiteStripe.',
+      };
+    }
+    if (result.taggedHref && /^https?:\/\//i.test(result.taggedHref)) {
+      return {
+        ok: true,
+        affiliateUrl: result.taggedHref,
+        productUrl: result.canonical || result.href,
+        source: 'page_tag',
+        siteStripeDetected: result.siteStripeDetected,
+        note: 'Link com tag de afiliado extraído diretamente da página atual.',
+      };
+    }
+    return {
+      ok: false,
+      productUrl: result.canonical || result.href,
+      source: 'product_canonical',
+      siteStripeDetected: result.siteStripeDetected,
+      note: result.siteStripeDetected
+        ? 'A barra SiteStripe foi detetada, mas o campo de link ainda não abriu. Abre uma página individual de produto (ex.: /dp/...) e tenta novamente.'
+        : 'A barra de afiliado SiteStripe não apareceu nesta página — é necessário estar com sessão iniciada na conta de Associados e numa página de produto.',
+    };
+  }
+
+  public async downloadFile(
+    tabId: string,
+    opts: { url?: string; elementId?: string; filename?: string }
+  ): Promise<{ ok: boolean; download?: BrowserDownloadItem; error?: string }> {
+    const page = this.pages.get(tabId);
+    if (!page || page.isClosed()) {
+      return { ok: false, error: 'Nenhuma aba ativa no navegador.' };
+    }
+
+    if (opts.url) {
+      const targetUrl = String(opts.url).trim();
+      if (!/^https?:\/\//i.test(targetUrl) || isBlockedLocalUrl(targetUrl)) {
+        return { ok: false, error: 'URL inválido ou bloqueado por segurança.' };
+      }
+      try {
+        const res = await page.context().request.get(targetUrl, { timeout: 20000 });
+        if (!res.ok()) {
+          return { ok: false, error: `Falha ao descarregar (HTTP ${res.status()}).` };
+        }
+        const body = await res.body();
+        if (body.byteLength > MAX_DOWNLOAD_BYTES) {
+          return { ok: false, error: 'Ficheiro excede o limite de 25 MB.' };
+        }
+        const ct = (res.headers()['content-type'] || 'application/octet-stream').split(';')[0].trim();
+        const urlPathName = (() => {
+          try {
+            return path.basename(new URL(targetUrl).pathname) || 'ficheiro';
+          } catch {
+            return 'ficheiro';
+          }
+        })();
+        const rawName = opts.filename || urlPathName;
+        const safeName = this.sanitizeDownloadFilename(rawName);
+        if (this.shieldSettings.safeBrowsingLevel === 'enhanced' && DANGEROUS_DOWNLOAD_EXT_RE.test(safeName)) {
+          return { ok: false, error: 'Tipo de ficheiro bloqueado pela Proteção Reforçada.' };
+        }
+        const dlId = `dl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        fs.mkdirSync(this.downloadsDir, { recursive: true });
+        const targetPath = path.join(this.downloadsDir, `${dlId}_${safeName}`);
+        fs.writeFileSync(targetPath, body);
+        this.downloadLocalPaths.set(dlId, targetPath);
+        const dl: BrowserDownloadItem = {
+          id: dlId,
+          filename: safeName,
+          url: targetUrl,
+          mimeType: ct,
+          timestamp: Date.now(),
+          status: 'completed',
+          sizeBytes: body.byteLength,
+          downloadUrl: `/api/browser/downloads/${dlId}/file`,
+        };
+        this.downloads.unshift(dl);
+        this.downloads = this.downloads.slice(0, 40);
+        return { ok: true, download: dl };
+      } catch (err: any) {
+        return { ok: false, error: err?.message || 'Erro ao transferir o ficheiro.' };
+      }
+    }
+
+    if (opts.elementId) {
+      try {
+        const downloadPromise = page.waitForEvent('download', { timeout: 12000 });
+        await this.clickElement(tabId, opts.elementId);
+        const dlObj = await downloadPromise;
+        const saved = await this.persistPlaywrightDownload(dlObj);
+        if (!saved || saved.status !== 'completed') {
+          return { ok: false, error: saved?.error || 'Download cancelado ou falhou.' };
+        }
+        return { ok: true, download: saved };
+      } catch (err: any) {
+        return { ok: false, error: err?.message || 'O botão clicado não iniciou nenhuma transferência de ficheiro.' };
+      }
+    }
+
+    return { ok: false, error: 'Indica um URL direto ou um element_id de download.' };
+  }
 }
+
 

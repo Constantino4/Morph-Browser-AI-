@@ -81,3 +81,53 @@ test('routes first-message commands for any public platform directly to browser 
   assert.equal(shouldRouteToBrowserAction({ text: 'como funciona o paypal?', activeUrl: 'about:blank' }), false);
 });
 
+test('routes exact Amazon screenshot follow-ups and download requests directly to browser executor', () => {
+  assert.equal(normalizeActionText('Ja iniciei a sensao'), 'ja iniciei a sessao');
+  assert.equal(
+    shouldRouteToBrowserAction({
+      text: 'Ja iniciei a sensao , podes me sugerir alguns produtos que veres',
+      activeUrl: 'https://associados.amazon.com.br/home',
+    }),
+    true
+  );
+  assert.equal(
+    shouldRouteToBrowserAction({
+      text: 'Produtos de cozinha',
+      activeUrl: 'https://associados.amazon.com.br/home',
+      lastAssistantText: 'Diz-me qual é o nicho ou a categoria em que te queres focar — tecnologia, livros ou cozinha?',
+    }),
+    true
+  );
+  assert.equal(
+    shouldRouteToBrowserAction({
+      text: 'Sim',
+      activeUrl: 'https://associados.amazon.com.br/home',
+      lastAssistantText: 'Posso abrir a página de mais vendidos da Amazon.com.br nessa categoria agora mesmo.',
+    }),
+    true
+  );
+  assert.equal(
+    shouldRouteToBrowserAction({
+      text: 'Vc gera links?',
+      activeUrl: 'https://www.amazon.com.br/dp/B08EXAMPLE',
+    }),
+    true
+  );
+  assert.equal(
+    shouldRouteToBrowserAction({
+      text: 'baixa esse pdf da fatura',
+      activeUrl: 'about:blank',
+    }),
+    true
+  );
+  assert.equal(
+    shouldRouteToBrowserAction({
+      text: 'Sim',
+      activeUrl: 'about:blank',
+      lastAssistantText: 'Olá! Como estás hoje?',
+    }),
+    false
+  );
+});
+
+

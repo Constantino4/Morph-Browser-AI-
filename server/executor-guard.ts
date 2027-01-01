@@ -35,6 +35,16 @@ const MANUAL_DELEGATION_PHRASES = [
   /\bvais\s+ver\s+uma\s+barra\b/i,
   /\bclick\s+the\s+(?:log\s*in|sign\s*in|create|button)\b/i,
   /\bfollow\s+these\s+steps\b/i,
+  /\bindico(?:\s+te)?\s+(?:exatamente\s+)?onde\s+clicar/i,
+  /\bpara\s+copiares\s+o\s+teu\s+link\b/i,
+  /\bqueres\s+que\s+eu\s+(?:entre|abra|va|procure|pesquise|clique|gere)\b/i,
+  /\bpreferes\s+que\s+eu\s+(?:faca|procure|abra|pesquise)\b/i,
+  /\bpor\s+qual\s+destes\b/i,
+  /\bqual\s+destes\s+(?:produtos|caminhos|opcoes)\b/i,
+  /\bdiz\s+me\s+qual\s+(?:e\s+o\s+nicho|categoria|destes|te\s+agrada)\b/i,
+  /\bassim\s+que\s+me\s+disseres\s+(?:o\s+tema|a\s+categoria|o\s+nicho|qual)\b/i,
+  /\bposso\s+navegar\s+contigo\b/i,
+  /\babro\s+a\s+pagina\s+exata\s+e\s+indico\b/i,
 ];
 
 const NUMBERED_ACTION_CHECKLIST =
@@ -64,7 +74,7 @@ const REAL_BLOCKER_PATTERNS = [
 ];
 
 const ACTION_OBJECTIVE_PATTERN =
-  /\b(?:abre|abra|abrir|entra|entrar|acede|aceder|acessa|acessar|login|loguin|signin|signup|criar|cria|crie|create|nova\s+conta|conta|registar|registrar|cadastrar|configura|configurar|setup|gera|gerar|chave|api\s*key|token|secret|bot|chatbot|typebot|manychat|automacao|workflow|painel|dashboard|afiliado|associado|sitestripe|link\s+de|links\s+de|clica|clicar|preenche|preencher|submete|submeter|envia|enviar|ativa|ativar|liga|ligar|conecta|conectar|conectar)\b/i;
+  /\b(?:abre|abra|abrir|entra|entrar|acede|aceder|acessa|acessar|login|loguin|signin|signup|criar|cria|crie|create|nova\s+conta|conta|registar|registrar|cadastrar|configura|configurar|setup|gera|gerar|chave|api\s*key|token|secret|bot|chatbot|typebot|manychat|automacao|workflow|painel|dashboard|afiliado|associado|sitestripe|link\s+de|links\s+de|gera\s+links|produto|produtos|cozinha|baixa|baixar|descarrega|descarregar|download|transferir|ficheiro|arquivo|pdf|clica|clicar|preenche|preencher|submete|submeter|envia|enviar|ativa|ativar|liga|ligar|conecta|conectar|sessao|logado|logada|que\s+veres|sugere|sugerir|mostra|mostrar)\b/i;
 
 const NOISE_ELEMENT_PATTERN =
   /\b(?:cookie|cookies|consent|privacy|privacidade|politica|terms|termos|legal|gdpr|careers|carreiras|jobs|press|imprensa|about\s+us|sobre\s+nos|skip\s+to|voltar\s+ao\s+topo|back\s+to\s+top|language|idioma|newsletter|unsubscribe|cancelar\s+subscricao|sair|log\s*out|logout|sign\s*out|delete\s+account|apagar\s+conta|excluir\s+conta)\b/i;
@@ -73,7 +83,7 @@ const AUTH_ENTRY_PATTERN =
   /\b(?:continue\s+with\s+google|sign\s+in\s+with\s+google|log\s+in\s+with\s+google|entrar\s+com\s+(?:o\s+)?google|continuar\s+com\s+(?:o\s+)?google|iniciar\s+sessao\s+com\s+(?:o\s+)?google|google\s+sso|log\s*in|login|sign\s*in|signin|entrar|iniciar\s+sessao|acessar\s+conta|aceder\s+a\s+conta|sign\s*up|signup|criar\s+conta|create\s+account|registar|registrar|cadastrar|get\s+started|start\s+free|start\s+now|try\s+now|try\s+free|comecar|dashboard|painel|open\s+dashboard|go\s+to\s+dashboard)\b/i;
 
 const KEY_OR_CREATE_PATTERN =
-  /\b(?:api\s*keys?|chaves?\s+de\s+api|create\s+new\s+secret\s+key|create\s+key|nova\s+chave|create\s+a\s+typebot|create\s+from\s+scratch|create\s+new|create\s+bot|criar\s+bot|novo\s+bot|criar\s+projeto|new\s+project|criar|create|settings|definicoes|configuracoes|workspace|sitestripe|texto|associados|afiliados|affiliates|gerar\s+link|get\s+link)\b/i;
+  /\b(?:api\s*keys?|chaves?\s+de\s+api|create\s+new\s+secret\s+key|create\s+key|nova\s+chave|create\s+a\s+typebot|create\s+from\s+scratch|create\s+new|create\s+bot|criar\s+bot|novo\s+bot|criar\s+projeto|new\s+project|criar|create|settings|definicoes|configuracoes|workspace|sitestripe|obter\s+link|texto|text|associados|afiliados|affiliates|gerar\s+link|get\s+link|mais\s+vendidos|best\s+sellers|download|baixar|descarregar)\b/i;
 
 const STOP_WORDS = new Set([
   'para', 'como', 'mais', 'pelo', 'pela', 'com', 'sem', 'uma', 'uns', 'umas',

@@ -126,3 +126,14 @@ test('shouldBlockPrematureFinish allows exit on real blocker, user denial, educa
     false
   );
 });
+
+test('detects Amazon screenshot passive deflection replies instead of extracting real links', () => {
+  const amazonReply1 =
+    'Como estou com o navegador pronto, diz-me: queres que procuremos utensílios inovadores? Posso abrir a página de mais vendidos da Amazon.com.br. Por qual destes dois caminhos arrancamos?';
+  const amazonReply2 =
+    'Eu encontro o produto perfeito, abro a página exata e indico-te exatamente onde clicares na barra para copiares o teu link de afiliado num segundo. Qual dos produtos anteriores queres que eu abra agora?';
+
+  assert.equal(looksLikeManualInstructionDelegation(amazonReply1), true);
+  assert.equal(looksLikeManualInstructionDelegation(amazonReply2), true);
+});
+

@@ -50,6 +50,9 @@ import {
   readPublishedAppHtml,
   readPublishedAppMeta,
   isValidPublishedSlug,
+  readStudioProjectData,
+  writeStudioProjectData,
+  deleteStudioProjectData,
 } from './server/studio-publish.js';
 import {
   WorkspaceAuthError,
@@ -143,6 +146,7 @@ import {
   sanitizeSketchPayload,
   sanitizeSelectedElementPayload,
 } from './server/studio-service.js';
+import { studioJobStore } from './server/studio-jobs.js';
 import { normalizeServerFilePath } from './server/studio-bundler.js';
 import { getGame3DEngineCatalog, getGame3DEngineFiles } from './server/game-engine/core.js';
 import {
@@ -840,6 +844,19 @@ app.post('/api/browser/cookies/clear', async (req, res) => {
 app.get('/api/browser/downloads', (req, res) => {
   const { browser } = getSession(req, res);
   return res.json({ downloads: browser.getDownloads() });
+});
+
+app.get('/api/browser/downloads/:id/file', (req, res) => {
+  const { browser } = getSession(req, res);
+  const found = browser.getDownloadFileById(String(req.params.id || ''));
+  if (!found) {
+    return res.status(404).json({ error: 'Ficheiro descarregado não encontrado nesta sessão.' });
+  }
+  const safeDownloadName = found.item.filename.replace(/["\\\r\n]/g, '_');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Content-Type', found.item.mimeType || 'application/octet-stream');
+  res.setHeader('Content-Disposition', `attachment; filename="${safeDownloadName}"`);
+  return res.sendFile(found.filePath);
 });
 
 // ==================== ENCRYPTED CREDENTIAL & SESSION VAULT + MULTI-TAB BACKGROUND ====================
@@ -2384,6 +2401,50 @@ app.get('/api/studio/analytics/:slug', (req, res) => {
   return res.json({ ok: true, app: out.app, stats: out.stats });
 });
 
+// Session-scoped persistent backend data store for Studio apps across edits and reloads
+app.get('/api/studio/data/:projectId', (req, res) => {
+  const session = getSession(req, res);
+  const out = readStudioProjectData(String(req.params.projectId || ''), session.id);
+  if (!out.ok) {
+    return res.status(out.status).json({ error: out.error });
+  }
+  return res.json({
+    ok: true,
+    projectId: out.projectId,
+    updatedAt: out.updatedAt,
+    storage: out.storage,
+  });
+});
+
+app.put('/api/studio/data/:projectId', (req, res) => {
+  const session = getSession(req, res);
+  const out = writeStudioProjectData({
+    projectId: String(req.params.projectId || ''),
+    ownerSessionId: session.id,
+    storage: req.body?.storage,
+    explicitClear: Boolean(req.body?.explicitClear),
+    removedKeys: req.body?.removedKeys,
+  });
+  if (!out.ok) {
+    return res.status(out.status).json({ error: out.error });
+  }
+  return res.json({
+    ok: true,
+    projectId: out.projectId,
+    updatedAt: out.updatedAt,
+    storage: out.storage,
+  });
+});
+
+app.delete('/api/studio/data/:projectId', (req, res) => {
+  const session = getSession(req, res);
+  const out = deleteStudioProjectData(String(req.params.projectId || ''), session.id);
+  if (!out.ok) {
+    return res.status(out.status).json({ error: out.error });
+  }
+  return res.json({ ok: true });
+});
+
 // Public live hosting for published Studio apps (with SPA deep-link fallback)
 const servePublishedApp = (req: express.Request, res: express.Response) => {
   const slug = String(req.params.slug || '').trim().toLowerCase();
@@ -2456,7 +2517,7 @@ app.post('/api/studio/agent', async (req, res) => {
 });
 
 app.post('/api/studio/agent/stream', async (req, res) => {
-  getSession(req, res);
+  const session = getSession(req, res);
   const prompt = String(req.body?.prompt || '').trim();
   const preferredRuntime = req.body?.runtime === 'auto' || !req.body?.runtime
     ? 'auto'
@@ -2486,56 +2547,105 @@ app.post('/api/studio/agent/stream', async (req, res) => {
     return res.status(400).json({ error: 'Descreve o programa, app, UI ou jogo a criar ou envia um esboço.' });
   }
 
+  req.setTimeout(0);
+  res.setTimeout(0);
   res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
   res.setHeader('Cache-Control', 'no-cache, no-transform');
   res.setHeader('Connection', 'keep-alive');
   res.setHeader('X-Accel-Buffering', 'no');
   res.flushHeaders?.();
 
+  const job = studioJobStore.createJob({
+    sessionId: session.id,
+    prompt: prompt || 'Esboço no Estúdio',
+  });
+
   let clientClosed = false;
+  const writeSse = (event: string, data: any) => {
+    if (clientClosed || res.writableEnded) return;
+    try {
+      res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+    } catch {
+      clientClosed = true;
+    }
+  };
+
+  const keepAlive = setInterval(() => {
+    if (!clientClosed && !res.writableEnded) {
+      try {
+        res.write(': keepalive\n\n');
+      } catch {
+        clientClosed = true;
+      }
+    }
+  }, 5000);
+
+  const unsubscribe = studioJobStore.subscribe(job.id, (ev) => {
+    if (ev.type === 'progress') {
+      writeSse('progress', ev.ev);
+    } else if (ev.type === 'completed') {
+      writeSse('result', ev.result);
+      clearInterval(keepAlive);
+      if (!clientClosed && !res.writableEnded) res.end();
+    } else if (ev.type === 'error') {
+      writeSse('error', { status: ev.statusCode, error: ev.error });
+      clearInterval(keepAlive);
+      if (!clientClosed && !res.writableEnded) res.end();
+    }
+  });
+
   res.on('close', () => {
     if (!res.writableFinished) {
       clientClosed = true;
     }
+    clearInterval(keepAlive);
+    unsubscribe();
   });
 
-  const keepAlive = setInterval(() => {
-    if (!clientClosed && !res.writableEnded) {
-      res.write(': keepalive\n\n');
+  // Immediately emit jobId so mobile/proxy clients can always recover the build if SSE drops
+  writeSse('job', { jobId: job.id });
+
+  // Run generation independently of the HTTP socket lifetime
+  void (async () => {
+    try {
+      const result = await generateAndValidateStudioProject({
+        prompt,
+        preferredRuntime,
+        existingCode,
+        existingFiles,
+        existingEntryFile,
+        existingRuntime,
+        stdin,
+        sketch,
+        selectedElement,
+        protectedFeatures,
+        onProgress: (ev) => {
+          studioJobStore.updateProgress(job.id, ev);
+        },
+      });
+      studioJobStore.completeJob(job.id, result);
+    } catch (err: any) {
+      const status = typeof err?.statusCode === 'number' ? err.statusCode : 500;
+      const message = err?.message || 'Erro ao gerar projeto no Estúdio.';
+      console.info(`[StudioAgentStream] Job ${job.id} failed (${status}): ${message}`);
+      studioJobStore.failJob(job.id, message, status);
     }
-  }, 8000);
+  })();
+});
 
-  const writeSse = (event: string, data: any) => {
-    if (clientClosed || res.writableEnded) return;
-    res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
-  };
-
-  try {
-    const result = await generateAndValidateStudioProject({
-      prompt,
-      preferredRuntime,
-      existingCode,
-      existingFiles,
-      existingEntryFile,
-      existingRuntime,
-      stdin,
-      sketch,
-      selectedElement,
-      protectedFeatures,
-      onProgress: (ev) => {
-        writeSse('progress', ev);
-      },
-    });
-    writeSse('result', result);
-    if (!clientClosed && !res.writableEnded) res.end();
-  } catch (err: any) {
-    const status = typeof err?.statusCode === 'number' ? err.statusCode : 500;
-    console.info(`[StudioAgentStream] Status ${status}: ${err?.message || 'Erro ao gerar projeto.'}`);
-    writeSse('error', { status, error: err?.message || 'Erro ao gerar projeto no Estúdio.' });
-    if (!clientClosed && !res.writableEnded) res.end();
-  } finally {
-    clearInterval(keepAlive);
+app.get('/api/studio/jobs/:jobId', (req, res) => {
+  const session = getSession(req, res);
+  const jobId = String(req.params.jobId || '').trim();
+  if (!jobId) {
+    return res.status(400).json({ error: 'ID de tarefa inválido.' });
   }
+  const lookup = studioJobStore.getSnapshotForSession(jobId, session.id);
+  if (!lookup.ok) {
+    return res.status(lookup.status).json({
+      error: lookup.status === 403 ? 'Sem permissão para aceder a esta tarefa.' : 'Tarefa não encontrada ou expirada.',
+    });
+  }
+  return res.json(lookup.job);
 });
 
 app.post('/api/studio/fix', async (req, res) => {
@@ -2931,6 +3041,7 @@ async function startServer() {
     });
   }
 
+  server.requestTimeout = 0;
   server.listen(PORT, '0.0.0.0', () => {
     console.log(`[Morph Browser AI] Server running on http://0.0.0.0:${PORT}`);
   });

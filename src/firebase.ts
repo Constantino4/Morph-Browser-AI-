@@ -44,7 +44,7 @@ export const db = (() => {
         ? persistentLocalCache({ tabManager: persistentMultipleTabManager() })
         : memoryLocalCache();
     const settings = {
-      experimentalForceLongPolling: true,
+      experimentalAutoDetectLongPolling: true,
       localCache,
     };
     return configuredDbId
@@ -52,7 +52,7 @@ export const db = (() => {
       : initializeFirestore(app, settings);
   } catch {
     try {
-      const fallbackSettings = { experimentalForceLongPolling: true };
+      const fallbackSettings = { experimentalAutoDetectLongPolling: true };
       return configuredDbId
         ? initializeFirestore(app, fallbackSettings, configuredDbId)
         : initializeFirestore(app, fallbackSettings);
@@ -216,15 +216,24 @@ export function isFirestoreOfflineError(error: unknown): boolean {
 }
 
 let lastEnableNetworkAttemptAt = 0;
+let inFlightEnableNetwork: Promise<void> | null = null;
 
 export async function ensureFirestoreOnline(): Promise<void> {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  if (inFlightEnableNetwork) return inFlightEnableNetwork;
   const now = Date.now();
-  if (now - lastEnableNetworkAttemptAt < 8000) return;
+  // Avoid resetting Firestore's built-in exponential backoff on rapid transient errors
+  if (now - lastEnableNetworkAttemptAt < 30000) return;
   lastEnableNetworkAttemptAt = now;
-  try {
-    await enableNetwork(db);
-  } catch {}
+  inFlightEnableNetwork = (async () => {
+    try {
+      await enableNetwork(db);
+    } catch {
+    } finally {
+      inFlightEnableNetwork = null;
+    }
+  })();
+  return inFlightEnableNetwork;
 }
 
 if (typeof window !== 'undefined') {
@@ -235,6 +244,10 @@ if (typeof window !== 'undefined') {
 }
 
 export async function testConnection(): Promise<void> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return;
+  }
+
   const probe = async () => {
     await getDocFromServer(doc(db, 'test', 'connection'));
   };
@@ -242,12 +255,14 @@ export async function testConnection(): Promise<void> {
   try {
     await probe();
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
+    if (isFirestoreOfflineError(error)) {
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         return;
       }
-      await ensureFirestoreOnline();
-      await new Promise((resolve) => setTimeout(resolve, 2000));
+      await new Promise((resolve) => setTimeout(resolve, 2500));
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        return;
+      }
       try {
         await probe();
       } catch (retryError) {

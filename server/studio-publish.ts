@@ -1,6 +1,13 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import * as crypto from 'crypto';
+import {
+  STUDIO_STORAGE_MAX_BYTES,
+  isValidStudioProjectId,
+  mergeStoredStateSafely,
+  sanitizeStorageSnapshot,
+  type StudioStorageSnapshot,
+} from '../src/utils/studioStorageMerge';
 
 export type AnalyticsEventType = 'pageview' | 'route_change' | 'click' | 'form_submit' | 'error';
 
@@ -344,10 +351,12 @@ export function stripSrcdocOnlyNavGuard(html: string): string {
 const STORE_ROOT = path.resolve(process.cwd(), '.morph-published');
 const APPS_DIR = path.join(STORE_ROOT, 'apps');
 const ANALYTICS_DIR = path.join(STORE_ROOT, 'analytics');
+const PROJECT_DATA_DIR = path.join(STORE_ROOT, 'data');
 
 function ensureStoreDirs(): void {
   fs.mkdirSync(APPS_DIR, { recursive: true });
   fs.mkdirSync(ANALYTICS_DIR, { recursive: true });
+  fs.mkdirSync(PROJECT_DATA_DIR, { recursive: true });
 }
 
 function getAppMetaPath(slug: string): string {
@@ -551,3 +560,137 @@ export function unpublishStudioApp(
   }
   return { ok: true };
 }
+
+// ============================================================================
+// Session-scoped persistent backend data store (.morph-published/data/)
+// ============================================================================
+
+interface StoredProjectDataFile {
+  projectId: string;
+  ownerSessionId: string;
+  updatedAt: number;
+  storage: StudioStorageSnapshot;
+}
+
+function getProjectDataPath(projectId: string): string {
+  return path.join(PROJECT_DATA_DIR, `${projectId}.json`);
+}
+
+function readRawProjectDataFile(projectId: string): StoredProjectDataFile | null {
+  if (!isValidStudioProjectId(projectId)) return null;
+  const filePath = getProjectDataPath(projectId);
+  if (!fs.existsSync(filePath)) return null;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8')) as Partial<StoredProjectDataFile>;
+    if (!parsed || typeof parsed !== 'object') return null;
+    const cleanStorage = sanitizeStorageSnapshot(parsed.storage ?? {}, STUDIO_STORAGE_MAX_BYTES) || {};
+    return {
+      projectId: String(parsed.projectId || projectId),
+      ownerSessionId: String(parsed.ownerSessionId || 'default'),
+      updatedAt: Number(parsed.updatedAt) || 0,
+      storage: cleanStorage,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function readStudioProjectData(
+  projectId: string,
+  ownerSessionId: string
+):
+  | { ok: true; projectId: string; updatedAt: number; storage: StudioStorageSnapshot }
+  | { ok: false; status: number; error: string } {
+  const cleanId = String(projectId || '').trim();
+  if (!isValidStudioProjectId(cleanId)) {
+    return { ok: false, status: 400, error: 'Identificador de projeto inválido.' };
+  }
+  const cleanOwner = String(ownerSessionId || 'default').trim() || 'default';
+  const existing = readRawProjectDataFile(cleanId);
+  if (!existing) {
+    return { ok: true, projectId: cleanId, updatedAt: 0, storage: {} };
+  }
+  if (existing.ownerSessionId !== cleanOwner) {
+    return { ok: false, status: 403, error: 'Sem permissão para aceder aos dados deste projeto.' };
+  }
+  return {
+    ok: true,
+    projectId: cleanId,
+    updatedAt: existing.updatedAt,
+    storage: existing.storage,
+  };
+}
+
+export function writeStudioProjectData(params: {
+  projectId: string;
+  ownerSessionId: string;
+  storage: unknown;
+  explicitClear?: boolean;
+  removedKeys?: unknown;
+}):
+  | { ok: true; projectId: string; updatedAt: number; storage: StudioStorageSnapshot }
+  | { ok: false; status: number; error: string } {
+  const cleanId = String(params.projectId || '').trim();
+  if (!isValidStudioProjectId(cleanId)) {
+    return { ok: false, status: 400, error: 'Identificador de projeto inválido.' };
+  }
+  const cleanOwner = String(params.ownerSessionId || 'default').trim() || 'default';
+  const incoming = sanitizeStorageSnapshot(params.storage, STUDIO_STORAGE_MAX_BYTES);
+  if (!incoming) {
+    return { ok: false, status: 413, error: 'Os dados da aplicação excedem o limite de 256 KB ou têm formato inválido.' };
+  }
+
+  const existing = readRawProjectDataFile(cleanId);
+  if (existing && existing.ownerSessionId !== cleanOwner) {
+    return { ok: false, status: 403, error: 'Sem permissão para atualizar os dados deste projeto.' };
+  }
+
+  const removedKeys = Array.isArray(params.removedKeys)
+    ? params.removedKeys.filter((k): k is string => typeof k === 'string' && k.length > 0 && k.length <= 160)
+    : [];
+
+  const merged = mergeStoredStateSafely(existing?.storage ?? {}, incoming, {
+    explicitClear: Boolean(params.explicitClear),
+    removedKeys,
+    maxBytes: STUDIO_STORAGE_MAX_BYTES,
+  });
+
+  const now = Date.now();
+  const payload: StoredProjectDataFile = {
+    projectId: cleanId,
+    ownerSessionId: cleanOwner,
+    updatedAt: now,
+    storage: merged,
+  };
+  writeAtomic(getProjectDataPath(cleanId), JSON.stringify(payload));
+  return {
+    ok: true,
+    projectId: cleanId,
+    updatedAt: now,
+    storage: merged,
+  };
+}
+
+export function deleteStudioProjectData(
+  projectId: string,
+  ownerSessionId: string
+): { ok: true } | { ok: false; status: number; error: string } {
+  const cleanId = String(projectId || '').trim();
+  if (!isValidStudioProjectId(cleanId)) {
+    return { ok: false, status: 400, error: 'Identificador de projeto inválido.' };
+  }
+  const cleanOwner = String(ownerSessionId || 'default').trim() || 'default';
+  const existing = readRawProjectDataFile(cleanId);
+  if (!existing) return { ok: true };
+  if (existing.ownerSessionId !== cleanOwner) {
+    return { ok: false, status: 403, error: 'Sem permissão para apagar os dados deste projeto.' };
+  }
+  try {
+    const filePath = getProjectDataPath(cleanId);
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  } catch {
+    // ignore cleanup failures
+  }
+  return { ok: true };
+}
+

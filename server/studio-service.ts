@@ -33,6 +33,17 @@ import {
   type ProtectedFeature,
 } from '../src/utils/studioProtection';
 import {
+  auditBackendPersistenceAfterEdit,
+  buildBackendPersistenceContractBlock,
+  findBackendFiles,
+  restoreDroppedBackendFiles,
+} from './studio-persistence-guard';
+import {
+  detectErrorRequiresBackendChange,
+  evaluateRepairOutcome,
+  filterAllowedRepairPatches,
+} from './studio-repair-guard';
+import {
   formatVisualDefectsForPrompt,
   runStudioVisualQa,
   shouldRunVisualPolish,
@@ -153,6 +164,9 @@ export interface StudioAgentResponse {
   visualQa?: StudioVisualQaReport;
   functionalQa?: StudioFunctionalQaReport;
   functionalContract?: StudioFunctionalContract;
+  rejected?: boolean;
+  improved?: boolean;
+  reason?: string;
 }
 
 export interface StudioTemplate {
@@ -2237,6 +2251,8 @@ export async function generateAndValidateStudioProject(params: {
   protectedFeatures?: ProtectedFeature[];
   onProgress?: (ev: StudioProgressEvent) => void;
 }): Promise<StudioAgentResponse> {
+  const buildStartedAt = Date.now();
+  const DEEP_QA_BUDGET_MS = 165_000;
   const sketch = params.sketch;
   const selectedElement = params.selectedElement;
   const rawPrompt = String(params.prompt || '').trim();
@@ -2429,6 +2445,13 @@ export async function generateAndValidateStudioProject(params: {
       }
     }
 
+    // Always inspect compact backend/persistence files so edits preserve exact storage keys and CRUD exports
+    for (const backendPath of findBackendFiles(existingWorkspace.files)) {
+      if ((existingWorkspace.files[backendPath]?.length || 0) < 45000) {
+        targetFilesToInspect.add(backendPath);
+      }
+    }
+
     const selectedTargetSection = selectedElement
       ? `\n\nALVO VISUAL CLICADO NO PREVIEW:
 - Seletor CSS: ${selectedElement.selector}
@@ -2439,13 +2462,14 @@ export async function generateAndValidateStudioProject(params: {
       : '';
 
     const protectedBlock = buildProtectedFeaturesPromptBlock(effectiveProtectedFeatures);
+    const persistenceContractBlock = buildBackendPersistenceContractBlock(existingWorkspace.files);
 
     const editPrompt = `PEDIDO EXATO DE ALTERAÇÃO DO UTILIZADOR:
 ${userPrompt}
 
 Runtime: ${params.existingRuntime || plan.runtime}${selectedTargetSection}${sketchSection}
 
-${protectedBlock ? `${protectedBlock}\n\n` : ''}MODO DE EDIÇÃO CIRÚRGICA MULTI-FICHEIRO:
+${protectedBlock ? `${protectedBlock}\n\n` : ''}${persistenceContractBlock ? `${persistenceContractBlock}\n\n` : ''}MODO DE EDIÇÃO CIRÚRGICA MULTI-FICHEIRO:
 ESTRUTURA COMPLETA DO PROJETO ATUAL:
 ${buildFileManifestSummary(existingWorkspace.files, existingWorkspace.entryFile)}
 
@@ -2542,23 +2566,47 @@ REGRAS CIRÚRGICAS INVIOLÁVEIS:
       }
     }
 
-    // Post-edit regression audit against locked protected features
-    if (!explicitRedesign && effectiveProtectedFeatures.length > 0) {
-      let audit = auditProtectedFeatures(
-        existingWorkspace.files,
-        mergedFiles,
-        effectiveProtectedFeatures
-      );
-      if (!audit.ok) {
-        const missingDesc = audit.missingFeatures
-          .map(
-            (mf) =>
-              `- ${mf.feature.label} (marcadores em falta: ${mf.missingMarkers.join(', ')})`
-          )
-          .join('\n');
+    // Automatically restore deleted or emptied backend/storage modules on non-redesign edits
+    if (!explicitRedesign) {
+      const backendRestore = restoreDroppedBackendFiles(existingWorkspace.files, mergedFiles);
+      if (backendRestore.restoredPaths.length > 0) {
+        mergedFiles = backendRestore.files;
+        touchedFiles = Array.from(new Set([...touchedFiles, ...backendRestore.restoredPaths]));
+      }
+    }
+
+    // Post-edit regression audit against locked protected features + backend persistence contract
+    const backendAuditInitial = !explicitRedesign
+      ? auditBackendPersistenceAfterEdit(existingWorkspace.files, mergedFiles)
+      : { ok: true, checkedBackendFiles: [], checkedStorageKeys: [], checkedExports: [], missingBackendFiles: [], emptiedBackendFiles: [], missingStorageKeys: [], missingExports: [] };
+
+    if (!explicitRedesign && (effectiveProtectedFeatures.length > 0 || !backendAuditInitial.ok)) {
+      let audit = effectiveProtectedFeatures.length > 0
+        ? auditProtectedFeatures(existingWorkspace.files, mergedFiles, effectiveProtectedFeatures)
+        : { ok: true, checkedCount: 0, missingFeatures: [] };
+      let backendAudit = backendAuditInitial;
+
+      if (!audit.ok || !backendAudit.ok) {
+        const missingLines: string[] = [];
+        for (const mf of audit.missingFeatures) {
+          missingLines.push(
+            `- ${mf.feature.label} (marcadores em falta: ${mf.missingMarkers.join(', ')})`
+          );
+        }
+        if (backendAudit.missingStorageKeys.length > 0) {
+          missingLines.push(
+            `- Chaves de localStorage renomeadas ou apagadas (OBRIGATÓRIO restaurar exatamente): ${backendAudit.missingStorageKeys.join(', ')}`
+          );
+        }
+        if (backendAudit.missingExports.length > 0) {
+          missingLines.push(
+            `- Funções/exports de backend em falta (OBRIGATÓRIO restaurar): ${backendAudit.missingExports.join(', ')}`
+          );
+        }
+        const missingDesc = missingLines.join('\n');
         params.onProgress?.({
           phase: 'repairing',
-          detail: 'A restaurar funções protegidas perdidas na edição...',
+          detail: 'A restaurar funções protegidas e persistência do backend...',
           steps: plannedSteps,
         });
         try {
@@ -2566,16 +2614,16 @@ REGRAS CIRÚRGICAS INVIOLÁVEIS:
             .filter((f) => f in existingWorkspace.files)
             .map((f) => `=== ANTES: ${f} ===\n\`\`\`\n${existingWorkspace.files[f].slice(0, 35000)}\n\`\`\``)
             .join('\n\n');
-          const afterContext = Array.from(new Set([...touchedFiles, existingWorkspace.entryFile]))
+          const afterContext = Array.from(new Set([...touchedFiles, existingWorkspace.entryFile, ...findBackendFiles(mergedFiles)]))
             .filter((f) => f in mergedFiles && f !== PROTECTED_FEATURES_FILE_PATH)
             .map((f) => `=== DEPOIS: ${f} ===\n\`\`\`\n${mergedFiles[f].slice(0, 35000)}\n\`\`\``)
             .join('\n\n');
-          const preservePrompt = `AUDITORIA DE REGRESSÃO — FUNÇÕES PROTEGIDAS DESAPARECERAM!
+          const preservePrompt = `AUDITORIA DE REGRESSÃO — FUNÇÕES PROTEGIDAS OU PERSISTÊNCIA DO BACKEND FORAM ALTERADAS!
 
 PEDIDO ORIGINAL DO UTILIZADOR (MANTÉM ESTA NOVA FUNCIONALIDADE!):
 ${userPrompt}
 
-FUNÇÕES PROTEGIDAS QUE TÊM DE SER RESTAURADAS:
+ITENS OBRIGATÓRIOS A RESTAURAR:
 ${missingDesc}
 
 CÓDIGO ANTES DA EDIÇÃO:
@@ -2586,7 +2634,7 @@ ${afterContext}
 
 INSTRUÇÃO OBRIGATÓRIA:
 - Emite <MORPH_FILE path="..."> apenas para os ficheiros corrigidos.
-- Restaura 100% das funções protegidas em falta (com os mesmos IDs, controlos, sliders, variáveis e listeners do ANTES) SEM apagar o que acabaste de adicionar para o utilizador.`;
+- Restaura 100% das chaves de localStorage, exports do backend e funções protegidas do ANTES (usando valores por omissão seguros para campos novos) SEM apagar o que acabaste de adicionar para o utilizador.`;
 
           const preservedBuild = await streamStudioMultiFileBuild(preservePrompt, {
             fallbackRuntime: generatedRuntime,
@@ -2597,17 +2645,28 @@ INSTRUÇÃO OBRIGATÓRIA:
             if (k === PROTECTED_FEATURES_FILE_PATH) continue;
             mergedFiles[k] = v;
           }
-          touchedFiles = Array.from(new Set([...touchedFiles, ...Object.keys(preservedBuild.files)]));
-          audit = auditProtectedFeatures(
-            existingWorkspace.files,
-            mergedFiles,
-            effectiveProtectedFeatures
-          );
+          const postRepairRestore = restoreDroppedBackendFiles(existingWorkspace.files, mergedFiles);
+          mergedFiles = postRepairRestore.files;
+          touchedFiles = Array.from(new Set([...touchedFiles, ...Object.keys(preservedBuild.files), ...postRepairRestore.restoredPaths]));
+          audit = effectiveProtectedFeatures.length > 0
+            ? auditProtectedFeatures(existingWorkspace.files, mergedFiles, effectiveProtectedFeatures)
+            : { ok: true, checkedCount: 0, missingFeatures: [] };
+          backendAudit = auditBackendPersistenceAfterEdit(existingWorkspace.files, mergedFiles);
         } catch {}
       }
 
+      const warnLabels: string[] = [];
       if (!audit.ok) {
-        missingProtectedFeatureLabels = audit.missingFeatures.map((mf) => mf.feature.label);
+        warnLabels.push(...audit.missingFeatures.map((mf) => mf.feature.label));
+      }
+      if (backendAudit.missingStorageKeys.length > 0) {
+        warnLabels.push(`Chaves de dados: ${backendAudit.missingStorageKeys.slice(0, 3).join(', ')}`);
+      }
+      if (backendAudit.missingExports.length > 0) {
+        warnLabels.push(`Exports de backend: ${backendAudit.missingExports.slice(0, 3).join(', ')}`);
+      }
+      if (warnLabels.length > 0) {
+        missingProtectedFeatureLabels = Array.from(new Set(warnLabels));
       }
     }
 
@@ -2815,7 +2874,7 @@ ${surfaceRequirementsBlock}`;
           : `REGRAS DE QUALIDADE INVIOLÁVEIS (ARQUITETURA MULTI-PÁGINA + BACKEND LOCAL REAL + ZERO BOTÕES MORTOS):
 1. Confirma cada id="..." e class="..." existente no index.html acima e liga 100% deles em ${stageBFiles.join(', ')} (zero botões sem handler, zero modais sem abrir/fechar, zero formulários sem submit).
 2. ARQUITETURA MULTI-PÁGINA CONECTADA (PROIBIDO DESPEJAR TUDO NUMA ÚNICA PÁGINA MONOLÍTICA):
-   - src/api/localServer.js: camada backend local limpa com validação de campos, erros estruturados ({ ok, data, error }), CRUD completo por entidade (list, get, create, update, remove, search/filter), dados iniciais ricos em Português e persistência síncrona em localStorage seguro (try/catch).
+   - src/api/localServer.js: camada backend local limpa com validação de campos, erros estruturados ({ ok, data, error }), CRUD completo por entidade (list, get, create, update, remove, search/filter), dados iniciais ricos em Português, UMA constante STORAGE_KEY estável (nunca mudes em edições futuras!) e persistência síncrona em localStorage seguro (try/catch) com normalização defensiva (se já existirem registos guardados, NUNCA os sobrescrevas com os dados de exemplo iniciais; aplica valores por omissão seguros para campos opcionais novos).
    - src/pages/views.js: vistas/páginas dedicadas e ligadas ao mesmo layout/cabeçalho partilhado (ex.: Início/Visão Geral #/, Catálogo ou Entidade Principal #/produtos ou #/registos, Detalhe/Modal, Carrinho/Pedidos ou Relatórios/Métricas #/metricas, Definições/Conta #/definicoes) — com estados reais (normal, vazio, erro inline, sucesso) e ZERO caixas vazias.
    - src/router.js: roteador por hash limpo (hashchange + navegação por data-route / links #/...) que troca apenas o conteúdo principal sem recarregar a página, atualiza o link ativo no menu e faz scroll ao topo.
    - src/app.js: shell principal que inicializa o roteador, mantém cabeçalho/navegação/contadores sincronizados entre TODAS as páginas, faz delegação de eventos, toasts e refresh automático após cada mutação no localServer.js.
@@ -3102,35 +3161,64 @@ INSTRUÇÃO OBRIGATÓRIA:
         }
       );
 
-      const repairedFiles: StudioFileMap = {
-        ...normalizedWorkspace.files,
-      };
-      for (const [k, v] of Object.entries(fixed.files)) {
-        if (generatedRuntime === 'game3d' && /^(?:\.\/)?src\/engine\//i.test(k)) continue;
-        repairedFiles[k] = v;
+      const filteredRepair = filterAllowedRepairPatches({
+        beforeFiles: normalizedWorkspace.files,
+        patchFiles: fixed.files,
+        runtime: generatedRuntime,
+        allowBackendChange: detectErrorRequiresBackendChange(errorMsg),
+      });
+      if (filteredRepair.acceptedPaths.length === 0) {
+        autoRepairs.push({
+          attempt,
+          errorSummary: errorMsg.slice(0, 300),
+          fixed: false,
+        });
+        break;
       }
-      normalizedWorkspace = normalizeServerFileMap(
-        repairedFiles,
+
+      const candidateWorkspace = normalizeServerFileMap(
+        filteredRepair.files,
         entryCode,
         generatedRuntime,
         normalizedWorkspace.entryFile
       );
-      entryCode = normalizedWorkspace.files[normalizedWorkspace.entryFile] || entryCode;
+      const candidateEntry = candidateWorkspace.files[candidateWorkspace.entryFile] || entryCode;
       const nextRun = await runCodeInSandbox({
         runtime: generatedRuntime,
-        code: entryCode,
-        files: normalizedWorkspace.files,
-        entryFile: normalizedWorkspace.entryFile,
+        code: candidateEntry,
+        files: candidateWorkspace.files,
+        entryFile: candidateWorkspace.entryFile,
         stdin: fixed.stdin ?? stdinToUse,
+      });
+      const backendCheck = auditBackendPersistenceAfterEdit(
+        normalizedWorkspace.files,
+        candidateWorkspace.files
+      );
+      const evalOutcome = evaluateRepairOutcome({
+        beforeOk: runResult.ok,
+        afterOk: nextRun.ok,
+        beforeAuditErrors: (runResult.auditIssues || []).filter((i) => i.severity === 'error').length,
+        afterAuditErrors: (nextRun.auditIssues || []).filter((i) => i.severity === 'error').length,
+        backendAuditOk: backendCheck.ok,
+        mode: 'compile',
       });
 
       autoRepairs.push({
         attempt,
-        errorSummary: errorMsg.slice(0, 300),
-        fixed: nextRun.ok,
+        errorSummary: evalOutcome.accept
+          ? errorMsg.slice(0, 300)
+          : `${errorMsg.slice(0, 180)} — ${evalOutcome.reason}`,
+        fixed: evalOutcome.accept && nextRun.ok,
       });
-      runResult = nextRun;
-      touchedFiles = Array.from(new Set([...touchedFiles, ...Object.keys(fixed.files)]));
+
+      if (evalOutcome.accept) {
+        normalizedWorkspace = candidateWorkspace;
+        entryCode = candidateEntry;
+        runResult = nextRun;
+        touchedFiles = Array.from(new Set([...touchedFiles, ...filteredRepair.acceptedPaths]));
+      } else {
+        break;
+      }
     } catch {
       autoRepairs.push({
         attempt,
@@ -3162,7 +3250,9 @@ INSTRUÇÃO OBRIGATÓRIA:
       const firstScore = currentQaExec.report.score;
       visualQaReport = currentQaExec.report;
 
-      for (let polishPass = 1; polishPass <= 2; polishPass++) {
+      const maxVisualPolishPasses = Date.now() - buildStartedAt > 75_000 ? 1 : 2;
+      for (let polishPass = 1; polishPass <= maxVisualPolishPasses; polishPass++) {
+        if (Date.now() - buildStartedAt > DEEP_QA_BUDGET_MS) break;
         if (!shouldRunVisualPolish(currentQaExec.report)) break;
         const passBeforeScore = currentQaExec.report.score;
         const hadCriticalBefore =
@@ -3226,23 +3316,14 @@ INSTRUÇÃO CIRÚRGICA DE POLIMENTO:
             }
           );
 
-          const candidateFiles: StudioFileMap = { ...normalizedWorkspace.files };
-          let changedCount = 0;
-          for (const [patchPath, patchContent] of Object.entries(polished.files)) {
-            if (patchPath === PROTECTED_FEATURES_FILE_PATH || patchPath.includes('assets/media.')) continue;
-            const prevContent = normalizedWorkspace.files[patchPath] || '';
-            const shrunkSignificantly =
-              prevContent.length > 900 && patchContent.length < prevContent.length * 0.72;
-            const looksAbbreviated =
-              shrunkSignificantly ||
-              (prevContent.length > 1500 &&
-                patchContent.length < prevContent.length * 0.85 &&
-                /reutilizando|existentes|resto\s+do\s+c[óo]digo|\.\.\./i.test(patchContent));
-            if (!looksAbbreviated && patchContent !== prevContent) {
-              candidateFiles[patchPath] = patchContent;
-              changedCount++;
-            }
-          }
+          const filteredPolish = filterAllowedRepairPatches({
+            beforeFiles: normalizedWorkspace.files,
+            patchFiles: polished.files,
+            runtime: generatedRuntime,
+            allowBackendChange: false,
+          });
+          const candidateFiles: StudioFileMap = { ...filteredPolish.files };
+          const changedCount = filteredPolish.acceptedPaths.length;
 
           if (injectedAssetsModule) {
             candidateFiles['src/assets/media.js'] = injectedAssetsModule;
@@ -3282,17 +3363,28 @@ INSTRUÇÃO CIRÚRGICA DE POLIMENTO:
             afterQa.report.metrics.rawButtons > 0 ||
             afterQa.report.metrics.darkHeaderLowContrast > 0 ||
             afterQa.report.metrics.largeSvgPlaceholders > 0;
-          const improved =
-            afterQa.report.score > passBeforeScore ||
-            (hadCriticalBefore && !hasCriticalAfter) ||
-            (afterQa.report.score >= passBeforeScore - 1 && afterQa.report.defects.length < currentQaExec.report.defects.length);
+          const backendCheck = auditBackendPersistenceAfterEdit(
+            normalizedWorkspace.files,
+            candidateWorkspace.files
+          );
+          const polishEval = evaluateRepairOutcome({
+            beforeOk: runResult.ok,
+            afterOk: candidateRun.ok,
+            backendAuditOk: backendCheck.ok,
+            beforeScore: passBeforeScore,
+            afterScore: afterQa.report.score,
+            beforeDefects: currentQaExec.report.defects.length,
+            afterDefects: afterQa.report.defects.length,
+            criticalFixed: hadCriticalBefore && !hasCriticalAfter,
+            mode: 'visual_polish',
+          });
 
-          if (improved) {
+          if (polishEval.accept) {
             normalizedWorkspace = candidateWorkspace;
             entryCode = candidateEntry;
             runResult = candidateRun;
             currentQaExec = afterQa;
-            touchedFiles = Array.from(new Set([...touchedFiles, ...Object.keys(polished.files)]));
+            touchedFiles = Array.from(new Set([...touchedFiles, ...filteredPolish.acceptedPaths]));
             visualQaReport = {
               ...afterQa.report,
               initialScore: firstScore,
@@ -3338,7 +3430,9 @@ INSTRUÇÃO CIRÚRGICA DE POLIMENTO:
       const firstFuncScore = currentFuncReport.score;
       functionalQaReport = currentFuncReport;
 
-      for (let fixPass = 1; fixPass <= 2; fixPass++) {
+      const maxFuncRepairPasses = Date.now() - buildStartedAt > 95_000 ? 1 : 2;
+      for (let fixPass = 1; fixPass <= maxFuncRepairPasses; fixPass++) {
+        if (Date.now() - buildStartedAt > DEEP_QA_BUDGET_MS) break;
         if (!shouldRunFunctionalRepair(currentFuncReport)) break;
         const passBeforeScore = currentFuncReport.score;
         const hadCriticalBefore =
@@ -3388,23 +3482,16 @@ INSTRUÇÃO CIRÚRGICA:
             thinkingLevel: ThinkingLevel.MEDIUM,
           });
 
-          const candidateFiles: StudioFileMap = { ...normalizedWorkspace.files };
-          let changedCount = 0;
-          for (const [patchPath, patchContent] of Object.entries(repaired.files)) {
-            if (patchPath === PROTECTED_FEATURES_FILE_PATH || patchPath.includes('assets/media.')) continue;
-            const prevContent = normalizedWorkspace.files[patchPath] || '';
-            const shrunkSignificantly =
-              prevContent.length > 900 && patchContent.length < prevContent.length * 0.72;
-            const looksAbbreviated =
-              shrunkSignificantly ||
-              (prevContent.length > 1500 &&
-                patchContent.length < prevContent.length * 0.85 &&
-                /reutilizando|existentes|resto\s+do\s+c[óo]digo|\.\.\./i.test(patchContent));
-            if (!looksAbbreviated && patchContent !== prevContent) {
-              candidateFiles[patchPath] = patchContent;
-              changedCount++;
-            }
-          }
+          const funcAllowBackend =
+            !currentFuncReport.metrics.persistenceWorks && currentFuncReport.metrics.persistenceTested;
+          const filteredFuncRepair = filterAllowedRepairPatches({
+            beforeFiles: normalizedWorkspace.files,
+            patchFiles: repaired.files,
+            runtime: generatedRuntime,
+            allowBackendChange: funcAllowBackend,
+          });
+          const candidateFiles: StudioFileMap = { ...filteredFuncRepair.files };
+          const changedCount = filteredFuncRepair.acceptedPaths.length;
 
           if (injectedAssetsModule) {
             candidateFiles['src/assets/media.js'] = injectedAssetsModule;
@@ -3439,17 +3526,28 @@ INSTRUÇÃO CIRÚRGICA:
             (afterFuncReport.metrics.formTested && !afterFuncReport.metrics.formWorks) ||
             (afterFuncReport.metrics.persistenceTested && !afterFuncReport.metrics.persistenceWorks);
 
-          const improved =
-            afterFuncReport.score > passBeforeScore ||
-            (hadCriticalBefore && !hasCriticalAfter) ||
-            (afterFuncReport.score >= passBeforeScore && afterFuncReport.defects.length < currentFuncReport.defects.length);
+          const backendCheck = auditBackendPersistenceAfterEdit(
+            normalizedWorkspace.files,
+            candidateWorkspace.files
+          );
+          const funcEval = evaluateRepairOutcome({
+            beforeOk: runResult.ok,
+            afterOk: candidateRun.ok,
+            backendAuditOk: backendCheck.ok,
+            beforeScore: passBeforeScore,
+            afterScore: afterFuncReport.score,
+            beforeDefects: currentFuncReport.defects.length,
+            afterDefects: afterFuncReport.defects.length,
+            criticalFixed: hadCriticalBefore && !hasCriticalAfter,
+            mode: 'functional_repair',
+          });
 
-          if (improved) {
+          if (funcEval.accept) {
             normalizedWorkspace = candidateWorkspace;
             entryCode = candidateEntry;
             runResult = candidateRun;
             currentFuncReport = afterFuncReport;
-            touchedFiles = Array.from(new Set([...touchedFiles, ...Object.keys(repaired.files)]));
+            touchedFiles = Array.from(new Set([...touchedFiles, ...filteredFuncRepair.acceptedPaths]));
             functionalQaReport = {
               ...afterFuncReport,
               initialScore: firstFuncScore,
@@ -3548,14 +3646,34 @@ export async function repairStudioProjectError(params: {
     throw new StudioApiError(400, 'Código vazio para reparar.');
   }
 
+  const beforeEntryCode = workspace.files[workspace.entryFile] || String(params.code || '');
+  const beforeRun = await runCodeInSandbox({
+    runtime,
+    code: beforeEntryCode,
+    files: workspace.files,
+    entryFile: workspace.entryFile,
+    stdin: params.stdin,
+  });
+
+  const allowBackendChange = detectErrorRequiresBackendChange(errorTrace);
+  const backendContractBlock = buildBackendPersistenceContractBlock(workspace.files);
+
   const filesText = Object.entries(workspace.files)
-    .filter(([p]) => !p.includes('assets/media.'))
+    .filter(([p]) => {
+      if (p.includes('assets/media.') || p === PROTECTED_FEATURES_FILE_PATH) return false;
+      if (!allowBackendChange && /^(?:\.\/)?src\/(api|data)\//i.test(p)) return false;
+      return true;
+    })
     .map(([p, c]) => `<MORPH_FILE path="${p}">\n${c.slice(0, 40000)}\n</MORPH_FILE>`)
     .join('\n\n')
     .slice(0, 110000);
 
+  const layerScopeRule = allowBackendChange
+    ? '- O erro envolve dados/backend. Podes corrigir o ficheiro de backend com o erro, MAS NÃO renomeies chaves de localStorage, NÃO apagues exports e NÃO redesenhes CSS, cores ou layout do frontend.'
+    : '- O erro é APENAS de frontend/runtime. PROIBIDO tocar ou reescrever ficheiros de backend/API/storage/dados (src/api/*, src/data/*, localServer.js).';
+
   const fixed = await streamStudioMultiFileBuild(
-    `Detetámos os seguintes problemas neste projeto multi-ficheiro (${runtime}).\n\nPROBLEMAS / ERROS DETETADOS:\n${errorTrace || 'Erro desconhecido'}\n\nCONTEXTO DO PROJETO:\n${params.originalPrompt || 'Projeto Morph Studio'}\n\nFICHEIROS ATUAIS:\n${filesText}\n\nINSTRUÇÃO OBRIGATÓRIA:\n- Diagnostica TODOS os problemas listados acima (CSS em falta, botões sem estilos, imagens quebradas, erros de JS, simulações falsas de IA em vez de window.MorphAI.ask, ou layout cortado).\n- Devolve APENAS os blocos <MORPH_FILE path="..."> corrigidos.\n- Mantém o título, marca e restante código intactos sem reinventar outra aplicação.`,
+    `ATUA COMO ENGENHEIRO DE REPARAÇÃO CIRÚRGICA MÍNIMA (${runtime}).\n\nERRO ESPECÍFICO A CORRIGIR:\n${errorTrace || 'Erro desconhecido'}\n\nCONTEXTO DO PROJETO:\n${params.originalPrompt || 'Projeto Morph Studio'}\n\n${backendContractBlock}\n\nFICHEIROS ATUAIS:\n${filesText}\n\nREGRAS ESTRITAS (PROIBIDO VIOLAR):\n- Corrige APENAS a causa exata do erro listado acima.\n- ${layerScopeRule}\n- PROIBIDO redesenhar o app, mudar paleta, alterar textos, apagar funcionalidades ou abreviar ficheiros.\n- Emite em <MORPH_FILE path="..."> SOMENTE os ficheiros estritamente necessários, 100% completos.`,
     {
       fallbackRuntime: runtime,
       fallbackTitle: 'Projeto Reparado',
@@ -3563,14 +3681,40 @@ export async function repairStudioProjectError(params: {
     }
   );
 
-  const nextFiles: StudioFileMap = {
-    ...workspace.files,
-    ...fixed.files,
-  };
-  const nextNormalized = normalizeServerFileMap(nextFiles, params.code, runtime, workspace.entryFile);
-  const nextEntryCode = nextNormalized.files[nextNormalized.entryFile] || params.code;
+  const filtered = filterAllowedRepairPatches({
+    beforeFiles: workspace.files,
+    patchFiles: fixed.files,
+    runtime,
+    allowBackendChange,
+  });
 
-  const runResult = await runCodeInSandbox({
+  if (filtered.acceptedPaths.length === 0) {
+    return {
+      title: 'Projeto Preservado',
+      runtime,
+      code: beforeEntryCode,
+      entryFile: workspace.entryFile,
+      files: workspace.files,
+      touchedFiles: [],
+      explanation: 'Mantive a versão atual porque a correção sugerida afetava ficheiros protegidos ou abreviava código.',
+      stdin: params.stdin,
+      autoRepairs: [{ attempt: 1, errorSummary: errorTrace.slice(0, 300), fixed: false }],
+      runResult: beforeRun,
+      rejected: true,
+      improved: false,
+      reason: 'Nenhuma alteração segura e completa foi sugerida.',
+    };
+  }
+
+  const nextNormalized = normalizeServerFileMap(
+    filtered.files,
+    beforeEntryCode,
+    runtime,
+    workspace.entryFile
+  );
+  const nextEntryCode = nextNormalized.files[nextNormalized.entryFile] || beforeEntryCode;
+
+  const afterRun = await runCodeInSandbox({
     runtime,
     code: nextEntryCode,
     files: nextNormalized.files,
@@ -3578,23 +3722,54 @@ export async function repairStudioProjectError(params: {
     stdin: params.stdin ?? fixed.stdin,
   });
 
+  const backendAudit = auditBackendPersistenceAfterEdit(workspace.files, nextNormalized.files);
+  const outcome = evaluateRepairOutcome({
+    beforeOk: beforeRun.ok,
+    afterOk: afterRun.ok,
+    beforeAuditErrors: (beforeRun.auditIssues || []).filter((i) => i.severity === 'error').length,
+    afterAuditErrors: (afterRun.auditIssues || []).filter((i) => i.severity === 'error').length,
+    backendAuditOk: backendAudit.ok,
+    mode: 'runtime_fix',
+  });
+
+  if (!outcome.accept) {
+    return {
+      title: 'Projeto Preservado',
+      runtime,
+      code: beforeEntryCode,
+      entryFile: workspace.entryFile,
+      files: workspace.files,
+      touchedFiles: [],
+      explanation: `Mantive a versão anterior sem alterações: ${outcome.reason}`,
+      stdin: params.stdin,
+      autoRepairs: [{ attempt: 1, errorSummary: `${errorTrace.slice(0, 180)} — ${outcome.reason}`, fixed: false }],
+      runResult: beforeRun,
+      rejected: true,
+      improved: false,
+      reason: outcome.reason,
+    };
+  }
+
   return {
     title: fixed.title || 'Projeto Reparado',
     runtime,
     code: nextEntryCode,
     entryFile: nextNormalized.entryFile,
     files: nextNormalized.files,
-    touchedFiles: Object.keys(fixed.files),
-    explanation: fixed.explanation || 'Problemas diagnosticados e reparados cirurgicamente.',
+    touchedFiles: filtered.acceptedPaths,
+    explanation: fixed.explanation || outcome.reason,
     stdin: params.stdin ?? fixed.stdin,
     autoRepairs: [
       {
         attempt: 1,
         errorSummary: errorTrace.slice(0, 300),
-        fixed: runResult.ok,
+        fixed: afterRun.ok,
       },
     ],
-    runResult,
+    runResult: afterRun,
+    rejected: false,
+    improved: true,
+    reason: outcome.reason,
   };
 }
 

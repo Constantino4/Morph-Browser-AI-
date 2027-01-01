@@ -3549,6 +3549,27 @@ export class BrowserEngine {
     return this.chromium.getDownloads();
   }
 
+  public getDownloadFileById(id: string): { item: BrowserDownloadItem; filePath: string } | null {
+    return this.chromium.getDownloadFileById(id);
+  }
+
+  public async extractLinksAndProducts(tabId?: string) {
+    const targetId = tabId || this.activeTabId;
+    return this.chromium.extractLinksAndProducts(targetId);
+  }
+
+  public async extractAffiliateOrShortLink(tabId?: string) {
+    const targetId = tabId || this.activeTabId;
+    return this.chromium.extractAffiliateOrShortLink(targetId);
+  }
+
+  public async downloadFile(
+    opts: { url?: string; elementId?: string; filename?: string; tabId?: string }
+  ) {
+    const targetId = opts.tabId || this.activeTabId;
+    return this.chromium.downloadFile(targetId, opts);
+  }
+
   // ==================== CONCURRENT MULTI-TAB BACKGROUND ENGINE & ENCRYPTED VAULT ====================
 
   public async checkAndAutofillTab(

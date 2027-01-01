@@ -18,6 +18,11 @@ export function normalizeActionText(text: string): string {
     .replace(/\bcomess[ea]\b/g, 'comece')
     .replace(/\bcomec[ae]\s+a\b/g, 'comece a')
     .replace(/\bli\s+nks\b/g, 'links')
+    .replace(/\bliks\b/g, 'links')
+    .replace(/\blinke\b/g, 'link')
+    .replace(/\bsensao\b/g, 'sessao')
+    .replace(/\bsesao\b/g, 'sessao')
+    .replace(/\bsencao\b/g, 'sessao')
     .replace(/\bcomicao\b/g, 'comissao')
     .replace(/\bamazon\s*\.?\s*br\b/g, 'amazon brasil')
     .replace(/\bvc\b/g, 'voce')
@@ -64,6 +69,22 @@ export function hasAuthActionDirective(text: string): boolean {
   );
 }
 
+export function hasDownloadActionDirective(text: string): boolean {
+  const norm = normalizeActionText(text);
+  if (!norm || isEducationalAuthQuestion(text)) return false;
+  return /\b(?:baixa(?:r)?|descarrega(?:r)?|transferir|faz(?:er)?\s+(?:o\s+)?download|faca\s+(?:o\s+)?download|download\s+(?:d[aoe]|desse|dessa|disso|do|da)|salva(?:r)?\s+(?:esse|essa|este|esta|o|a)\s+(?:ficheiro|arquivo|pdf|imagem|foto|video|documento|planilha|relatorio|fatura|contrato|ebook|audio))\b/i.test(
+    norm
+  );
+}
+
+export function hasLoggedInFollowUpOrLinkDirective(text: string): boolean {
+  const norm = normalizeActionText(text);
+  if (!norm || isEducationalAuthQuestion(text)) return false;
+  return /\b(?:ja\s+iniciei\s+(?:a\s+)?sessao|ja\s+fiz\s+login|ja\s+entrei|estou\s+logad[oa]|sessao\s+iniciada|que\s+veres|o\s+que\s+ves|o\s+que\s+aparece|sugere(?:\s+me)?\s+(?:alguns\s+)?produtos|sugerir\s+(?:alguns\s+)?produtos|mostra(?:\s+me)?\s+(?:os\s+)?produtos|voce\s+gera\s+links?|gera(?:r)?\s+(?:o\s+|os\s+)?links?|pega(?:r)?\s+(?:o\s+|os\s+)?links?|tira(?:r)?\s+(?:o\s+|os\s+)?links?|obter\s+(?:o\s+|os\s+)?links?|copia(?:r)?\s+(?:o\s+|os\s+)?links?|link\s+de\s+afiliado|links\s+de\s+afiliado|link\s+do\s+produto|link\s+de\s+produto|links?\s+da\s+amazon|sitestripe|amzn\s*\.?\s*to)\b/i.test(
+    norm
+  );
+}
+
 export function hasNavigationOrExtractionDirective(text: string): boolean {
   const norm = normalizeActionText(text);
   if (!norm || isEducationalAuthQuestion(text)) return false;
@@ -101,9 +122,29 @@ export function hasButtonOrFormActionDirective(text: string): boolean {
 export function isShortFollowUpExecutionCommand(text: string): boolean {
   const norm = normalizeActionText(text);
   if (!norm) return false;
-  return /^(?:(?:sim|ok|vai|pode|por\s+favor)\s+)?(?:autorizacao|autorizo|podes?\s+avancar|pode\s+avancar|amazon\s+brasil|amazon\s+es|amazon\s+com|os\s+mais\s+vendidos|mais\s+vendidos|de\s+me\s+os\s+links|me\s+de\s+os\s+links|abre\s+ai|abre\s+la|abra\s+essa\s+aba|faca\s+isso(?:\s+voce|\s+por\s+mim|\s+ai|\s+agora|\s+mesmo)?|faz\s+isso(?:\s+voce|\s+por\s+mim|\s+ai|\s+agora|\s+mesmo)?|faca\s+voce(?:\s+mesmo)?|faz\s+voce(?:\s+mesmo)?|faca\s+por\s+mim|faz\s+por\s+mim|pode\s+fazer(?:\s+isso)?(?:\s+voce)?|pode\s+clicar(?:\s+nisso|\s+nele|\s+ai)?|pode\s+entrar|pode\s+continuar|pode\s+prosseguir|clica\s+ai|clica\s+nele|clica\s+nisso|carrega\s+ai|carrega\s+nele|carrega\s+nisso|continua(?:\s+ai|\s+isso)?|avanca|prossegue|executa(?:\s+isso)?|tenta\s+de\s+novo|tenta\s+novamente|tenta\s+outra\s+vez|tenta\s+fazer(?:\s+isso)?|com\s+o?\s*google|usa\s+o?\s*google|usar\s+o?\s*google|nao\s+por\s+email|sem\s+email|escolhe\s+google|vai\s+pelo\s+google|entrar\s+com\s+o?\s*google|continuar\s+com\s+o?\s*google|faca\s+login|faz\s+login|fazer\s+login|entra\s+ai|entra\s+logo|cria\s+a\s+conta|cria\s+conta|faca\s+a\s+conta|faz\s+a\s+conta)$/i.test(
+  return /^(?:(?:sim|ok|vai|pode|claro|certo|por\s+favor)\s+)?(?:sim|ok|vai|pode|claro|certo|avanca|prossegue|autorizacao|autorizo|podes?\s+avancar|pode\s+avancar|amazon\s+brasil|amazon\s+es|amazon\s+com|os\s+mais\s+vendidos|mais\s+vendidos|de\s+me\s+os\s+links|me\s+de\s+os\s+links|abre\s+ai|abre\s+la|abra\s+essa\s+aba|faca\s+isso(?:\s+voce|\s+por\s+mim|\s+ai|\s+agora|\s+mesmo)?|faz\s+isso(?:\s+voce|\s+por\s+mim|\s+ai|\s+agora|\s+mesmo)?|faca\s+voce(?:\s+mesmo)?|faz\s+voce(?:\s+mesmo)?|faca\s+por\s+mim|faz\s+por\s+mim|pode\s+fazer(?:\s+isso)?(?:\s+voce)?|pode\s+abrir|pode\s+clicar(?:\s+nisso|\s+nele|\s+ai)?|pode\s+entrar|pode\s+continuar|pode\s+prosseguir|clica\s+ai|clica\s+nele|clica\s+nisso|carrega\s+ai|carrega\s+nele|carrega\s+nisso|continua(?:\s+ai|\s+isso)?|executa(?:\s+isso)?|tenta\s+de\s+novo|tenta\s+novamente|tenta\s+outra\s+vez|tenta\s+fazer(?:\s+isso)?|com\s+o?\s*google|usa\s+o?\s*google|usar\s+o?\s*google|nao\s+por\s+email|sem\s+email|escolhe\s+google|vai\s+pelo\s+google|entrar\s+com\s+o?\s*google|continuar\s+com\s+o?\s*google|faca\s+login|faz\s+login|fazer\s+login|entra\s+ai|entra\s+logo|cria\s+a\s+conta|cria\s+conta|faca\s+a\s+conta|faz\s+a\s+conta|o\s+primeiro|o\s+segundo|o\s+terceiro|esse\s+mesmo|essa\s+mesma)$/i.test(
     norm
   );
+}
+
+/**
+ * Detects short topical replies (e.g., "Produtos de cozinha", "Eletronicos", "Air Fryer")
+ * directly answering the assistant's previous browser/platform prompt or offer.
+ */
+export function isContextualBrowserReply(text: string, lastAssistantText?: string): boolean {
+  const norm = normalizeActionText(text);
+  const lastNorm = normalizeActionText(lastAssistantText || '');
+  if (!norm || !lastNorm) return false;
+  const wordCount = norm.split(' ').length;
+  if (wordCount > 6) return false;
+  if (/^(?:nao|cancela|esquec|deixa|para|obrigad|obg|valeu|tchau|adeus)\b/i.test(norm)) {
+    return false;
+  }
+  const assistantOfferedAction =
+    /\b(?:qual\s+(?:e\s+)?(?:o\s+)?(?:nicho|categoria|tema|produto|item|marca|destes|deles)|por\s+qual\s+destes|queres\s+que\s+(?:eu\s+)?(?:abra|entre|procure|pesquise|clique|gere)|queres\s+que\s+procuremos|posso\s+(?:abrir|navegar|entrar|procurar|pesquisar|extrair|gerar)|diz\s+me\s+qual|assim\s+que\s+me\s+disseres|inicia(?:r)?\s+sessao|podes\s+iniciar\s+sessao|barra\s+de\s+ferramentas\s+do\s+associado|sitestripe|link\s+de\s+afiliado|mais\s+vendidos)\b/i.test(
+      lastNorm
+    );
+  return assistantOfferedAction;
 }
 
 export function hasBrowserOrAuthConversationContext(params: {
@@ -121,7 +162,7 @@ export function hasBrowserOrAuthConversationContext(params: {
   }
   const lastText = normalizeActionText(params.lastAssistantText || '');
   if (!lastText) return false;
-  return /\b(?:login|logar|signin|signup|criar\s+conta|nova\s+conta|registar|registrar|cadastrar|entrar\s+com\s+o?\s*google|continuar\s+com\s+o?\s*google|botao|formulario|carregar\s+nesse|clicar\s+no|clica\s+no|acede\s+a\s+pagina|pagina\s+de\s+login|sessao|autenticacao|sso|oauth|autoriz|amazon|associados|afiliado|mais\s+vendidos|hotmart|kiwify|stripe|canva|github|facebook|instagram|whatsapp|linkedin|shopify|wordpress)\b/i.test(
+  return /\b(?:login|logar|signin|signup|criar\s+conta|nova\s+conta|registar|registrar|cadastrar|entrar\s+com\s+o?\s*google|continuar\s+com\s+o?\s*google|botao|formulario|carregar\s+nesse|clicar\s+no|clica\s+no|acede\s+a\s+pagina|pagina\s+de\s+login|sessao|autenticacao|sso|oauth|autoriz|amazon|associados|afiliado|sitestripe|mais\s+vendidos|hotmart|kiwify|stripe|canva|github|facebook|instagram|whatsapp|linkedin|shopify|wordpress)\b/i.test(
     lastText
   );
 }
@@ -139,15 +180,27 @@ export function shouldRouteToBrowserAction(params: {
   if (
     hasAuthActionDirective(text) ||
     hasButtonOrFormActionDirective(text) ||
-    hasNavigationOrExtractionDirective(text)
+    hasNavigationOrExtractionDirective(text) ||
+    hasDownloadActionDirective(text)
   ) {
     return true;
   }
 
-  if (
-    isShortFollowUpExecutionCommand(text) &&
-    hasBrowserOrAuthConversationContext({ activeUrl, lastVisitedUrl, lastAssistantText })
-  ) {
+  const hasBrowserCtx = hasBrowserOrAuthConversationContext({
+    activeUrl,
+    lastVisitedUrl,
+    lastAssistantText,
+  });
+
+  if (hasBrowserCtx && hasLoggedInFollowUpOrLinkDirective(text)) {
+    return true;
+  }
+
+  if (hasBrowserCtx && isShortFollowUpExecutionCommand(text)) {
+    return true;
+  }
+
+  if (hasBrowserCtx && isContextualBrowserReply(text, lastAssistantText)) {
     return true;
   }
 
@@ -157,8 +210,9 @@ export function shouldRouteToBrowserAction(params: {
 export function isContinuationDirective(text: string): boolean {
   const norm = normalizeActionText(text);
   return (
-    /\b(?:continua|continuar|retoma|retomar|mesma\s+plataforma|plataforma\s+que\s+(?:eu\s+)?estava|nesta\s+pagina|na\s+aba\s+(?:atual|ativa)|mesmo\s+site|segue\s+daqui|volta\s+a\s+tentar|tenta\s+de\s+novo|tenta\s+novamente|tenta\s+outra\s+vez)\b/i.test(
+    /\b(?:continua|continuar|retoma|retomar|mesma\s+plataforma|plataforma\s+que\s+(?:eu\s+)?estava|nesta\s+pagina|na\s+aba\s+(?:atual|ativa)|mesmo\s+site|segue\s+daqui|volta\s+a\s+tentar|tenta\s+de\s+novo|tenta\s+novamente|tenta\s+outra\s+vez|ja\s+iniciei\s+(?:a\s+)?sessao|ja\s+fiz\s+login|ja\s+entrei|estou\s+logad[oa])\b/i.test(
       norm
     ) || isShortFollowUpExecutionCommand(text)
   );
 }
+

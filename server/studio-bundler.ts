@@ -699,8 +699,12 @@ export async function compileMultiFilePreviewHtml(params: {
 
   const safeStorageShim = `<script data-morph-safe-storage>
 (function(){
-  var MAX_SYNC_BYTES = 65536;
+  var MAX_SYNC_BYTES = 262144;
   var syncTimer = null;
+  var pendingExplicitClear = false;
+  var pendingRemovedKeys = {};
+  var activeStorageRef = null;
+  var isDirty = false;
   function readSeed(){
     try {
       var seed = window.__MORPH_INITIAL_STORAGE__;
@@ -713,29 +717,51 @@ export async function compileMultiFilePreviewHtml(params: {
     try {
       for (var i = 0; i < st.length; i++) {
         var k = st.key(i);
-        if (k !== null && k !== '__morph_storage_probe__') {
+        if (k !== null && k !== '__morph_storage_probe__' && k !== '__morph_pub_vid__') {
           out[String(k)] = String(st.getItem(k) || '');
         }
       }
     } catch (e) {}
     return out;
   }
+  function emitSyncNow(){
+    if (!isDirty || !activeStorageRef) return;
+    if (!window.parent || window.parent === window) return;
+    try {
+      var snap = snapshotFrom(activeStorageRef);
+      var removedKeys = Object.keys(pendingRemovedKeys);
+      var explicitClear = pendingExplicitClear;
+      var encoded = JSON.stringify(snap);
+      if (encoded.length <= MAX_SYNC_BYTES) {
+        window.parent.postMessage({
+          source: 'morph-studio-preview',
+          type: 'storage_sync',
+          storage: snap,
+          explicitClear: explicitClear,
+          removedKeys: removedKeys
+        }, '*');
+        pendingExplicitClear = false;
+        pendingRemovedKeys = {};
+        isDirty = false;
+      }
+    } catch (e) {}
+  }
   function scheduleSync(st){
     try {
+      activeStorageRef = st;
+      isDirty = true;
       if (!window.parent || window.parent === window) return;
       if (syncTimer) clearTimeout(syncTimer);
       syncTimer = setTimeout(function(){
         syncTimer = null;
-        try {
-          var snap = snapshotFrom(st);
-          var encoded = JSON.stringify(snap);
-          if (encoded.length <= MAX_SYNC_BYTES) {
-            window.parent.postMessage({ source: 'morph-studio-preview', type: 'storage_sync', storage: snap }, '*');
-          }
-        } catch (e) {}
-      }, 180);
+        emitSyncNow();
+      }, 60);
     } catch (e) {}
   }
+  try {
+    window.addEventListener('pagehide', emitSyncNow);
+    window.addEventListener('beforeunload', emitSyncNow);
+  } catch (e) {}
   function makeMemStorage(seed, notifyHost){
     var store = Object.create(null);
     if (seed) {
@@ -745,9 +771,30 @@ export async function compileMultiFilePreviewHtml(params: {
     }
     var api = {
       getItem: function(k){ return Object.prototype.hasOwnProperty.call(store, String(k)) ? store[String(k)] : null; },
-      setItem: function(k, v){ store[String(k)] = String(v); if (notifyHost) scheduleSync(api); },
-      removeItem: function(k){ delete store[String(k)]; if (notifyHost) scheduleSync(api); },
-      clear: function(){ store = Object.create(null); if (notifyHost) scheduleSync(api); },
+      setItem: function(k, v){
+        var key = String(k);
+        store[key] = String(v);
+        if (notifyHost) {
+          delete pendingRemovedKeys[key];
+          scheduleSync(api);
+        }
+      },
+      removeItem: function(k){
+        var key = String(k);
+        delete store[key];
+        if (notifyHost) {
+          pendingRemovedKeys[key] = true;
+          scheduleSync(api);
+        }
+      },
+      clear: function(){
+        store = Object.create(null);
+        if (notifyHost) {
+          pendingExplicitClear = true;
+          pendingRemovedKeys = {};
+          scheduleSync(api);
+        }
+      },
       key: function(i){ return Object.keys(store)[i] || null; },
       get length(){ return Object.keys(store).length; }
     };
@@ -770,9 +817,28 @@ export async function compileMultiFilePreviewHtml(params: {
         var origSet = st.setItem.bind(st);
         var origRemove = st.removeItem.bind(st);
         var origClear = st.clear.bind(st);
-        st.setItem = function(k, v){ origSet(k, v); scheduleSync(st); };
-        st.removeItem = function(k){ origRemove(k); scheduleSync(st); };
-        st.clear = function(){ origClear(); scheduleSync(st); };
+        st.setItem = function(k, v){
+          var key = String(k);
+          origSet(key, v);
+          if (key !== probe) {
+            delete pendingRemovedKeys[key];
+            scheduleSync(st);
+          }
+        };
+        st.removeItem = function(k){
+          var key = String(k);
+          origRemove(key);
+          if (key !== probe) {
+            pendingRemovedKeys[key] = true;
+            scheduleSync(st);
+          }
+        };
+        st.clear = function(){
+          origClear();
+          pendingExplicitClear = true;
+          pendingRemovedKeys = {};
+          scheduleSync(st);
+        };
       }
     } catch (err) {
       try {
