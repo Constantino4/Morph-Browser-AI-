@@ -2971,6 +2971,7 @@ function resolvePublicOrigin(req: express.Request): string {
 
 app.get('/robots.txt', (req, res) => {
   const origin = resolvePublicOrigin(req);
+  res.setHeader('Cache-Control', 'public, max-age=3600');
   res.type('text/plain; charset=utf-8');
   res.send(
     [
@@ -2984,8 +2985,14 @@ app.get('/robots.txt', (req, res) => {
 });
 
 app.get('/sitemap.xml', (req, res) => {
-  const origin = resolvePublicOrigin(req);
+  const origin = resolvePublicOrigin(req)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
   const lastmod = new Date().toISOString().split('T')[0];
+  res.setHeader('Cache-Control', 'public, max-age=3600');
   res.type('application/xml; charset=utf-8');
   res.send(
     [
