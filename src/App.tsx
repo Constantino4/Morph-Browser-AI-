@@ -272,6 +272,7 @@ export default function App() {
   const lastWorkspaceObjectiveRef = useRef<string | null>(null);
   const notifiedFinishedJobsRef = useRef<Set<string>>(new Set());
   const hasHydratedWorkspaceRef = useRef(false);
+  const inFlightBrowserStateRef = useRef<Promise<BrowserObservation | null> | null>(null);
   const latestStateRef = useRef<{
     messages: ChatMessage[];
     browserObservation: BrowserObservation | null;
@@ -1197,17 +1198,42 @@ export default function App() {
   ]);
 
   const refreshBrowserState = async (): Promise<BrowserObservation | null> => {
-    try {
-      const res = await apiFetch('/api/browser/state');
-      if (res.ok) {
-        const obs: BrowserObservation = await res.json();
-        setBrowserObservation(obs);
-        return obs;
-      }
-    } catch (err) {
-      console.error('Failed to fetch browser state:', err);
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return null;
     }
-    return null;
+    if (inFlightBrowserStateRef.current) {
+      return inFlightBrowserStateRef.current;
+    }
+    const task = (async (): Promise<BrowserObservation | null> => {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const res = await apiFetch('/api/browser/state');
+          if (res.ok) {
+            const obs: BrowserObservation = await res.json();
+            setBrowserObservation(obs);
+            return obs;
+          }
+          return null;
+        } catch (err) {
+          if (attempt === 0 && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+            await new Promise((resolve) => setTimeout(resolve, 800));
+            continue;
+          }
+          if (typeof navigator === 'undefined' || navigator.onLine !== false) {
+            console.warn('Browser state temporarily unavailable:', err instanceof Error ? err.message : String(err));
+          }
+        }
+      }
+      return null;
+    })();
+    inFlightBrowserStateRef.current = task;
+    try {
+      return await task;
+    } finally {
+      if (inFlightBrowserStateRef.current === task) {
+        inFlightBrowserStateRef.current = null;
+      }
+    }
   };
 
   const openLiveBrowserAtTarget = async (target?: { url?: string; tabId?: string }) => {
